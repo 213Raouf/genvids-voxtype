@@ -1,4 +1,4 @@
-// Tableau "audience1827": the fly-whisk incident, Kasbah of Algiers, 29 April 1827 (eve of the Bayram that ends
+// Tableau "audience1827": the fly-whisk incident, Kasbah of Algiers, end of April 1827 (29 or 30 by the sources; eve of the Bayram that ends
 // Ramadan), early afternoon. What is drawn, and where it comes from (episodes/001-.../facts.json, visual_notes):
 // - Hussein, dey since 1818, about 62: big wrapped turban with a small knob on top, full white beard, dark brows,
 //   white haik over an embroidered jacket: after Fernel, "Hussein Pacha, dessiné d'après nature à la Cassauba,

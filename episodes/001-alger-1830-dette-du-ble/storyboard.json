@@ -887,7 +887,7 @@
         {
           "kind": "note",
           "text": "et le roi ?",
-          "pos": "bottom-left",
+          "pos": "top-right",
           "dy": 60,
           "when": "@réponse du roi"
         }
@@ -906,7 +906,7 @@
         {
           "kind": "note",
           "text": "pas de réponse",
-          "pos": "bottom-left",
+          "pos": "top-right",
           "dy": 60,
           "color": "red",
           "underline": true,
