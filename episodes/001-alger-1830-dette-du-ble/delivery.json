@@ -1,0 +1,68 @@
+{
+  "lang": "fr",
+  "lines": {
+    "1": {
+      "beat": "hook",
+      "drop": {
+        "silence": 0.7
+      }
+    },
+    "2": {
+      "beat": "context"
+    },
+    "3": {
+      "beat": "context"
+    },
+    "4": {
+      "beat": "setup"
+    },
+    "5": {
+      "beat": "turn"
+    },
+    "6": {
+      "beat": "setup"
+    },
+    "7": {
+      "beat": "punch"
+    },
+    "8": {
+      "beat": "list"
+    },
+    "9": {
+      "beat": "figure"
+    },
+    "10": {
+      "beat": "figure"
+    },
+    "11": {
+      "beat": "turn"
+    },
+    "12": {
+      "beat": "reveal"
+    },
+    "13": {
+      "beat": "turn"
+    },
+    "14": {
+      "beat": "setup"
+    },
+    "15": {
+      "beat": "setup"
+    },
+    "16": {
+      "beat": "reveal"
+    },
+    "17": {
+      "beat": "setup"
+    },
+    "18": {
+      "beat": "punch"
+    },
+    "19": {
+      "beat": "setup"
+    },
+    "20": {
+      "beat": "close"
+    }
+  }
+}

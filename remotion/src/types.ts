@@ -17,6 +17,7 @@ export type MapSpec = {
   waterlines?: number; // engraved rings along the coasts (default 4, 0 = none)
   detail?: "auto" | "10m" | "50m" | "110m"; // coast scale (auto: 110m world, 50m region, 10m close-up)
   compass?: GeoRef | false; // compass rose drawn on the sea
+  lang?: "en" | "fr"; // language of the base decorations (ocean names, cartouche header); default "en"
   // old-map title box: pinned to a sea spot ("at", kept inside the safe area) or fixed on screen; t1 = frame it leaves
   cartouche?: { at?: GeoRef; title: string; sub?: string; t0?: number; t1?: number } | null;
 };

@@ -24,6 +24,16 @@ python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael --speed 1
 4. Télécharger le mp3 et les mots dans `episodes/<slug>/build/` (`voice_raw.mp3`, `words_raw.json`). Voix trop lente :
    `python3 scripts/tighten_voice.py <slug> build/voice_raw.mp3 build/words_raw.json --target 38`. Puis
    `python3 scripts/tts.py <slug> --import episodes/<slug>/build/voice.mp3 --words episodes/<slug>/build/words.json`.
+5. **Jeu de voix** : ElevenLabs lit tout d'une traite, sans le drop ni les silences de `delivery.json`. Les ajouter après coup,
+   sans toucher aux mots, avant l'import :
+   `python3 scripts/voice_pauses.py <slug> episodes/<slug>/build/voice_raw.mp3 episodes/<slug>/build/words_raw.json --target 90`
+   (coupe au milieu de chaque blanc entre deux lignes et le prolonge jusqu'à la pause du rôle ; `--target` ajuste le tempo
+   dans 0,92-1,12, hauteur conservée), puis l'import avec les `voice.mp3` / `words.json` produits.
+
+**Narration en français** : `"lang": "fr"` dans le storyboard (et `map.lang`). Les nombres s'écrivent en toutes lettres dans
+`narration.txt` (« quatorze millions de francs ») sauf les années ; les accents et les « : » isolés sont gérés par l'alignement,
+les sous-titres et `check_episode.py`. Pas de voix locale gratuite à l'accent voulu : la voix française passe par ElevenLabs.
+
 **Ne jamais relancer une génération pour « réessayer »** : chaque appel est facturé (compte gratuit ≈ 10 000 caractères/mois).
 Eleven v3 accepte des balises de jeu entre crochets ([curious], [deadpan]) mais l'alignement des mots n'est pas garanti : rester en v2.
 

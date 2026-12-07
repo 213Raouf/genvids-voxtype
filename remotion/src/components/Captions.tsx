@@ -6,7 +6,9 @@ import { C, EASE, SANS, SERIF, clamp, rand, type Layout } from "../theme";
 import type { Word } from "../types";
 
 type Chunk = { words: Word[]; s: number; e: number };
-const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9$.%]/g, "");
+// accents folded (French: "Régence" -> "regence"), punctuation dropped
+const norm = (w: string) =>
+  w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9$.%€]/g, "");
 
 const toChunks = (words: Word[]): Chunk[] => {
   const chunks: Chunk[] = [];

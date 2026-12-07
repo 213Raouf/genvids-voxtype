@@ -419,6 +419,28 @@ const OCEANS: [string, [number, number], "ocean" | "sea"][] = [
   ["English Channel", [-1.6, 50.1], "sea"],
 ];
 
+// French names of the OCEANS labels (map.lang = "fr")
+const OCEANS_FR: Record<string, string> = {
+  "Atlantic Ocean": "Océan Atlantique",
+  "Pacific Ocean": "Océan Pacifique",
+  "Indian Ocean": "Océan Indien",
+  "Mediterranean Sea": "Mer Méditerranée",
+  "North Sea": "Mer du Nord",
+  "Caribbean Sea": "Mer des Caraïbes",
+  "Gulf of Mexico": "Golfe du Mexique",
+  "Arabian Sea": "Mer d'Arabie",
+  "Bay of Bengal": "Golfe du Bengale",
+  "South China Sea": "Mer de Chine méridionale",
+  "Black Sea": "Mer Noire",
+  "Baltic Sea": "Mer Baltique",
+  "Sea of Japan": "Mer du Japon",
+  "Red Sea": "Mer Rouge",
+  "Gulf of Aden": "Golfe d'Aden",
+  "Persian Gulf": "Golfe Persique",
+  "English Channel": "La Manche",
+};
+const CARTOUCHE_HEAD: Record<string, string> = { en: "A NEW MAP OF", fr: "NOUVELLE CARTE DE" };
+
 const BaseDecor: React.FC<{ spec: MapSpec; c: Ctx; view: View; w: number; h: number }> = ({ spec, c, view, w, h }) => {
   const spanDeg = (view.w / PLATE) * 360;
   const out: React.ReactNode[] = [];
@@ -430,7 +452,7 @@ const BaseDecor: React.FC<{ spec: MapSpec; c: Ctx; view: View; w: number; h: num
       if (x < -300 || x > w + 300 || y < -100 || y > h + 100) return;
       const a = kind === "ocean" ? interpolate(spanDeg, [12, 22], [0, 1], clamp) : interpolate(spanDeg, [2, 4, 45, 70], [0, 1, 1, 0], clamp);
       if (a <= 0) return;
-      out.push(<Tag key={`o${i}`} x={x} y={y} text={name} style="ocean" size={kind === "ocean" ? 38 : 27} alpha={a} />);
+      out.push(<Tag key={`o${i}`} x={x} y={y} text={spec.lang === "fr" ? OCEANS_FR[name] ?? name : name} style="ocean" size={kind === "ocean" ? 38 : 27} alpha={a} />);
     });
   }
   if (spec.compass) {
@@ -469,7 +491,7 @@ const BaseDecor: React.FC<{ spec: MapSpec; c: Ctx; view: View; w: number; h: num
           boxShadow: "0 8px 18px rgba(40,30,10,0.25)",
         }}
       >
-        <div style={{ fontFamily: ENGRAVED, fontSize: 15, letterSpacing: "0.3em", color: C.inkSoft }}>A NEW MAP OF</div>
+        <div style={{ fontFamily: ENGRAVED, fontSize: 15, letterSpacing: "0.3em", color: C.inkSoft }}>{CARTOUCHE_HEAD[spec.lang ?? "en"] ?? CARTOUCHE_HEAD.en}</div>
         <div style={{ fontFamily: ENGRAVED, fontSize: 30, letterSpacing: "0.12em", color: C.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{ct.title}</div>
         {ct.sub ? <div style={{ fontFamily: ENGRAVED, fontStyle: "italic", fontSize: 18, color: C.inkSoft }}>{ct.sub}</div> : null}
       </div>,

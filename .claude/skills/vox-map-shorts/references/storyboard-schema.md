@@ -7,7 +7,8 @@
 ```json
 {
   "slug": "012-strait-of-hormuz",
-  "target": "short",                     // short | long (bornes de durée contrôlées)
+  "target": "short",                     // short | long | reel (~1 min 30, épisodes d'une série) : bornes de durée contrôlées
+  "lang": "fr",                          // facultatif, défaut "en" : nombres en toutes lettres, formules interdites (check_episode)
   "ambient": "pizz",                     // nappe en boucle : pizz (curieux, défaut) | drone (grave) | null
   "ambient_volume": 0.09,
   "captions": {"style": "paper"},        // paper (bande déchirée, défaut) | bold | false
@@ -33,6 +34,7 @@
   "waterlines": 4,                       // anneaux gravés le long des côtes (0 = aucun)
   "detail": "auto",                      // auto : 110m monde, 50m région, 10m gros plan (< 4,5°)
   "compass": [-38, 25],                  // rose des vents posée sur la mer (lon, lat) ou false
+  "lang": "fr",                          // noms des mers et en-tête du cartouche (« NOUVELLE CARTE DE ») ; défaut "en"
   "cartouche": {"title": "The Tea Trade", "sub": "in the year 1773", "at": [-45, 30],
                 "when": "s4", "until": "s5", "sfx": false}   // encadré titre d'ancienne carte ; sans "at" : fixé à l'écran
 }

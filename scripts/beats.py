@@ -32,7 +32,12 @@ def word_times(text: str, starts: list[float], ends: list[float]) -> list[dict]:
         j = i
         while j < n and not text[j].isspace():
             j += 1
-        out.append({"w": text[i:j], "s": round(starts[i], 3), "e": round(ends[j - 1], 3), "c": i})
+        w = text[i:j]
+        if out and not any(ch.isalnum() for ch in w):  # French " :" / " ?": glued to the previous word
+            out[-1]["w"] += ("\u202f" + w) if w[0] in ":;!?»" else w
+            out[-1]["e"] = round(ends[j - 1], 3)
+        else:
+            out.append({"w": w, "s": round(starts[i], 3), "e": round(ends[j - 1], 3), "c": i})
         i = j
     return out
 

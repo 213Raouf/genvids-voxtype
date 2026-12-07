@@ -77,6 +77,25 @@ def narration_lines(ed: Path) -> list[str]:
     return [norm_text(s["say"]) for s in read_json(ed / "storyboard.json")["scenes"] if s.get("say", "").strip()]
 
 
+def is_punct(tok: str) -> bool:
+    """A token with no letter or digit: French puts a space before ":", "?", "!", ";" and inside « ».
+    Such a token is not a spoken word: it sticks to the previous word (captions, word counts)."""
+    return not any(ch.isalnum() for ch in tok)
+
+
+def split_words(line: str) -> list[str]:
+    """Spoken words of a line (whitespace split, punctuation-only tokens merged into the previous word)."""
+    out: list[str] = []
+    for tok in line.split():
+        if out and is_punct(tok):
+            out[-1] += ("\u202f" + tok) if tok[0] in ":;!?»" else tok  # French spacing kept, unbreakable
+        elif is_punct(tok):
+            continue
+        else:
+            out.append(tok)
+    return out
+
+
 def norm_text(t: str) -> str:
     t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"\s+", " ", t).strip()

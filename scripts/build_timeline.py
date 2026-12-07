@@ -23,7 +23,7 @@ import re
 import shutil
 import sys
 
-from common import FPS, HEIGHT, WIDTH, SFX_DIR, ep_dir, master_text, narration, narration_lines, norm_text, pub_dir, read_json, write_json
+from common import FPS, HEIGHT, WIDTH, SFX_DIR, ep_dir, master_text, narration, narration_lines, is_punct, norm_text, pub_dir, read_json, split_words, write_json
 
 TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
@@ -71,7 +71,13 @@ def words_from(chars, starts, ends):
         prev_e = e
     if cur:
         words.append({"w": cur, "s": round(s0, 3), "e": round(prev_e, 3)})
-    return words
+    merged: list[dict] = []  # French " :" / " ?" tokens are not words: they stick to the previous one
+    for w in words:
+        if merged and is_punct(w["w"]):
+            merged[-1]["w"] += ("\u202f" + w["w"]) if w["w"][0] in ":;!?»" else w["w"]
+        elif not is_punct(w["w"]):
+            merged.append(w)
+    return merged
 
 
 def ambient_curve(total: int, words: list[dict], drops: list[tuple], ducking: bool = True):
@@ -320,7 +326,7 @@ def main() -> None:
     if dj.exists():
         spec, wi = read_json(dj).get("lines", {}), 0
         for n, ln in enumerate(narration_lines(ed), 1):
-            wi += len(ln.split())
+            wi += len(split_words(ln))
             d = spec.get(str(n), {}).get("drop") if isinstance(spec.get(str(n)), dict) else None
             if d and wi <= len(wlist):
                 d_f = int(round(wlist[wi - 1]["e"] * FPS))

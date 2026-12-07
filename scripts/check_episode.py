@@ -15,13 +15,20 @@ from common import FPS, HEIGHT, WIDTH, ep_dir, narration, norm_text, pub_dir, re
 TARGETS = {  # seconds (hard bounds / ideal) and words
     "short": {"sec": (25, 50), "ideal": (30, 45), "words": (65, 115)},
     "long": {"sec": (61, 92), "ideal": (61, 85), "words": (155, 215)},
+    "reel": {"sec": (75, 100), "ideal": (80, 95), "words": (195, 265)},  # ~1 min 30, episodes of a series
 }
 BANNED = ["in this video", "link in", "subscribe", "part 2", "part two", "comment below", "have you ever wondered",
           "let's dive", "you won't believe", "crazy", "insane", "smash that", "stay tuned", "full video"]
 LEGAL_WORDS = ["scammer", "thief", "fraudster", "criminal", "con man", "conman", "stole", "crook"]
+BANNED_FR = ["dans cette vidéo", "lien en bio", "abonne-toi", "abonnez-vous", "partie 2", "partie deux", "en commentaire",
+             "vous n'allez pas croire", "tu ne vas pas croire", "incroyable", "dingue", "restez connectés", "vidéo complète"]
+LEGAL_WORDS_FR = ["escroc", "voleur", "voleurs", "fraudeur", "criminel", "criminels", "malfaiteur", "a volé", "ont volé"]
 STATIC_ERR, STATIC_WARN = 4.0, 3.2  # seconds without any camera move or new element
 SAFE = {"left": 60, "right": WIDTH - 140, "top": 190, "bottom": 1190}  # visuals; captions sit at 1250
 UNITS = r"(?:pence|penny|pennies|pounds?|dollars?|shillings?|cents?|euros?|percent|%|thousand|million|billion|trillion)[.,!?]?"
+NUM_WORDS_FR = (r"(?:zéro|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|"
+                r"vingts|vingt|trente|quarante|cinquante|soixante|cents|cent|mille|millions|million|milliards|milliard|et|demi|virgule|-)")
+UNITS_FR = r"(?:francs?|euros?|dollars?|livres?|piastres?|pour|cent|%|mille|millions?|milliards?)[.,!?:;]?"
 NUM_WORDS = r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|and|a|half|point|-)"
 
 errors: list[str] = []
@@ -33,35 +40,86 @@ def digits(s: str) -> list[str]:
     return [n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,.]*", s)]
 
 
+LANG = "en"  # set by main() from storyboard "lang" (or map.lang): picks the number words, units and phrase lists
+
+
+def _unit_after(words: list[dict], j: int, units: str) -> int:
+    """Index of the last unit word glued to a number ending at j ("quatorze millions de francs", "three pence")."""
+    while True:
+        nxt = words[j + 1]["w"].lower() if j + 1 < len(words) else ""
+        if re.fullmatch(units, nxt):
+            j += 1
+        elif LANG == "fr" and nxt in ("de", "d'") and j + 2 < len(words) and re.fullmatch(units, words[j + 2]["w"].lower()):
+            j += 2
+        else:
+            return j
+
+
+_VAL = {"zero": 0, "zéro": 0, "one": 1, "un": 1, "une": 1, "two": 2, "deux": 2, "three": 3, "trois": 3, "four": 4, "quatre": 4,
+        "five": 5, "cinq": 5, "six": 6, "seven": 7, "sept": 7, "eight": 8, "huit": 8, "nine": 9, "neuf": 9, "ten": 10, "dix": 10,
+        "eleven": 11, "onze": 11, "twelve": 12, "douze": 12, "thirteen": 13, "treize": 13, "fourteen": 14, "quatorze": 14,
+        "fifteen": 15, "quinze": 15, "sixteen": 16, "seize": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+        "twenty": 20, "vingt": 20, "vingts": 20, "thirty": 30, "trente": 30, "forty": 40, "quarante": 40, "fifty": 50,
+        "cinquante": 50, "sixty": 60, "soixante": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_MUL = {"hundred": 100, "cent": 100, "cents": 100, "thousand": 1000, "mille": 1000, "million": 10**6, "millions": 10**6,
+        "billion": 10**9, "milliard": 10**9, "milliards": 10**9}
+
+
+def spelled_value(toks: list[str]) -> int | None:
+    """Value of a run of number words: "quatre-vingts" 80, "cent trois" 103, "quatorze millions" 14000000."""
+    parts = [p for tk in toks for p in re.split(r"-", re.sub(r"[.,!?:;\s\u202f]", "", tk.lower())) if p]
+    total, cur = 0, 0
+    for p in parts:
+        if p in ("et", "and", "a"):
+            continue
+        if p in _VAL:
+            v = _VAL[p]
+            cur = cur * v if v == 20 and cur == 4 else cur + v  # quatre-vingt(s) = 4 x 20
+        elif p in _MUL:
+            m = _MUL[p]
+            if m == 100:
+                cur = max(cur, 1) * 100
+            else:
+                total += max(cur, 1) * m
+                cur = 0
+        else:
+            return None
+    return total + cur
+
+
 def spoken_number_end(words: list[dict], value: str, t_from: float) -> float | None:
     """End time of the spoken number matching `value`, written with digits ("342", "$1.2") or in words
-    ("three hundred forty-two"), searched from t_from. Spelled numbers: end of the run of number words."""
+    ("three hundred forty-two", "quatorze millions de francs"), searched from t_from. Spelled numbers: end of the run
+    of number words."""
+    num, units = (NUM_WORDS_FR, UNITS_FR) if LANG == "fr" else (NUM_WORDS, UNITS)
+    starters_no = ("a", "and", "-") if LANG != "fr" else ("un", "une", "et", "-")  # articles are not figures
     for i, w in enumerate(words):
         if w["e"] < t_from - 0.05:
             continue
         tok = re.sub(r"[^\d.]", "", w["w"].replace(",", ""))
         if tok and tok.rstrip(".") == value:
-            j = i
-            while j + 1 < len(words) and re.fullmatch(UNITS, words[j + 1]["w"].lower()):
-                j += 1
-            return words[j]["e"]
-    # spelled out: first run of number words after t_from
+            return words[_unit_after(words, i, units)]["e"]
+    # spelled out: the first run of number words after t_from whose value matches (else the first run at all)
+    first = None
     for i, w in enumerate(words):
         if w["s"] < t_from - 0.05:
             continue
-        if re.fullmatch(rf"{NUM_WORDS}+[.,!?]?", w["w"].lower().replace("-", "")) and w["w"].lower().strip(".,!?") not in ("a", "and", "-"):
+        tok = lambda k: re.sub(r"[\s\u202f]", "", words[k]["w"].lower().replace("-", ""))
+        if re.fullmatch(rf"{num}+[.,!?:;]?", tok(i)) and w["w"].lower().strip(".,!?:; \u202f") not in starters_no:
             j = i
-            while j + 1 < len(words) and re.fullmatch(rf"{NUM_WORDS}+[.,!?]?", words[j + 1]["w"].lower().replace("-", "")):
+            while j + 1 < len(words) and re.fullmatch(rf"{num}+[.,!?:;]?", tok(j + 1)):
                 j += 1
-            while j + 1 < len(words) and re.fullmatch(UNITS, words[j + 1]["w"].lower()):  # "three pence": the unit is part of the figure
-                j += 1
-            return words[j]["e"]
-    return None
+            end = words[_unit_after(words, j, units)]["e"]  # "three pence": the unit is part of the figure
+            v = spelled_value([words[k]["w"] for k in range(i, j + 1)])
+            if v is None or str(v).startswith(value.replace(".", "")):  # "quatorze millions" matches "14"
+                return end
+            first = first if first is not None else end
+    return first
 
 
 def check_script(sb: dict, ed: Path, text: str) -> None:
     low = text.lower()
-    for b in BANNED:
+    for b in (BANNED_FR if LANG == "fr" else BANNED):
         if b in low:
             E(f"[script] formule interdite : '{b}'")
     facts_p = ed / "facts.json"
@@ -81,7 +139,7 @@ def check_script(sb: dict, ed: Path, text: str) -> None:
     for n in set(digits(text) + digits(" ".join(on_screen))):
         if n and n not in blob:
             W(f"[faits] chiffre '{n}' (voix ou écran) absent de facts.json")
-    for w in LEGAL_WORDS:
+    for w in (LEGAL_WORDS_FR if LANG == "fr" else LEGAL_WORDS):
         if re.search(rf"\b{w}\b", low) and not facts.get("convicted", False):
             E(f"[faits] '{w}' alors que facts.json ne dit pas « condamné » : écrire 'prosecutors alleged' / 'according to court filings'")
     rv = ed / "review.md"
@@ -95,7 +153,7 @@ def check_timing(sb: dict, ep: dict) -> None:
     words = ep["words"]
     target = sb.get("target", "short")
     if target not in TARGETS:
-        E(f"[durée] target '{target}' inconnu (short | long)")
+        E(f"[durée] target '{target}' inconnu (short | long | reel)")
         return
     tg = TARGETS[target]
     if not tg["sec"][0] <= dur <= tg["sec"][1]:
@@ -208,6 +266,8 @@ def main() -> None:
     slug = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: check_episode.py <slug>")
     ed = ep_dir(slug)
     sb = read_json(ed / "storyboard.json")
+    global LANG
+    LANG = sb.get("lang") or (sb.get("map") or {}).get("lang") or "en"
     text = norm_text(narration(sb))
     check_script(sb, ed, text)
     epj = pub_dir(slug) / "episode.json"

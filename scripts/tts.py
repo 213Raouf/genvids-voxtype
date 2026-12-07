@@ -113,7 +113,11 @@ def main() -> None:
 
 
 def _tok(w: str) -> str:
-    return re.sub(r"[^0-9a-z]", "", w.lower())
+    """Matching key of a word: lowercase, accents folded ("Régence" == "regence"), letters and digits only."""
+    import unicodedata
+
+    w = unicodedata.normalize("NFD", w.lower())
+    return re.sub(r"[^0-9a-z]", "", "".join(ch for ch in w if not unicodedata.combining(ch)))
 
 
 def import_voice(slug, ed, text, mp3: Path, words_file: Path) -> None:
