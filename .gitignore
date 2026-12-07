@@ -1,0 +1,14 @@
+node_modules/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+remotion/out/
+remotion/dist/
+# generated: episode.json, copied assets, placeholder voices (the source is episodes/<slug>/)
+remotion/public/episodes/
+# per-episode build products (voice files are kept with git add -f, see CLAUDE.md)
+episodes/*/build/
+episodes/*/out/
+remotion/public/sfx/
+episodes/*/gemini/*.prompt.md

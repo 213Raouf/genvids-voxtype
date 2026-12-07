@@ -1,0 +1,14 @@
+{
+  "lines": {
+    "1": {"beat": "hook"},
+    "2": {"beat": "setup"},
+    "3": {"beat": "punch", "drop": {"silence": 0.6}},
+    "4": {"beat": "context"},
+    "5": {"beat": "turn"},
+    "6": {"beat": "setup"},
+    "7": {"beat": "reveal"},
+    "8": {"beat": "punch"},
+    "9": {"beat": "setup"},
+    "10": {"beat": "close"}
+  }
+}

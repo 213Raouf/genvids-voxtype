@@ -1,0 +1,215 @@
+// episode.json, written by scripts/build_timeline.py from the storyboard (references/storyboard-schema.md).
+// Every frame here is ABSOLUTE (frame of the whole video): the map is one continuous world, not a list of shots.
+import type { Palette } from "./theme";
+
+export type Word = { w: string; s: number; e: number };
+export type LonLat = [number, number];
+// A place reference: a place id ("boston"), a region id ("colonies": its centroid), or raw [lon, lat].
+export type GeoRef = string | LonLat;
+
+export type MapSpec = {
+  projection?: "mercator" | "naturalEarth" | "equirectangular" | "conic" | "orthographic";
+  rotate?: [number, number] | [number, number, number]; // d3 rotate: [-centerLon, -centerLat]; for the antimeridian
+  parallels?: [number, number]; // conic
+  graticule?: number | false; // degrees between lines (default 10)
+  borders?: ("countries" | "states")[]; // default ["countries"]
+  oceanLabels?: boolean; // ATLANTIC OCEAN... (default true)
+  waterlines?: number; // engraved rings along the coasts (default 4, 0 = none)
+  detail?: "auto" | "10m" | "50m" | "110m"; // coast scale (auto: 110m world, 50m region, 10m close-up)
+  compass?: GeoRef | false; // compass rose drawn on the sea
+  // old-map title box: pinned to a sea spot ("at", kept inside the safe area) or fixed on screen; t1 = frame it leaves
+  cartouche?: { at?: GeoRef; title: string; sub?: string; t0?: number; t1?: number } | null;
+};
+
+export type Place = { at: LonLat; label?: string };
+
+export type RegionDef = {
+  countries?: string[]; // Natural Earth names ("United Kingdom") or ISO numeric ids ("826")
+  states?: string[]; // US states (us-atlas names)
+  polygon?: LonLat[]; // hand-traced outline (from a sourced map), closed automatically
+  geojson?: string; // public/ path to a GeoJSON file copied by build_timeline.py
+  label?: string;
+};
+
+export type CameraKey = {
+  at: number; // frame the move starts
+  dur: number; // frames of the move (0 = cut)
+  move: "fly" | "glide" | "cut";
+  fit?: GeoRef[]; // frame these places / regions
+  center?: GeoRef;
+  span?: number; // km visible across the focus area (with center)
+  pad?: number; // margin around a fit, fraction (default 0.18)
+  rotate?: number; // degrees, screen rotation of the map
+  drift?: number; // slow push-in after the move, fraction per second (default 0.012)
+};
+
+type Life = { id: string; t0: number; t1: number; scene: string }; // visible from t0, gone (after a short fade) at t1
+
+export type RegionLayer = Life & {
+  kind: "region";
+  region: string;
+  fill?: string; // palette name or CSS color (default "ochre")
+  hatch?: boolean; // diagonal engraved hatching over the fill (default true)
+  reveal?: "paint" | "fade" | "flash" | "none";
+  dur?: number;
+  opacity?: number;
+  landClip?: boolean; // clip the fill to the drawn land (default true; false for sea areas)
+};
+
+export type RouteLayer = Life & {
+  kind: "route";
+  from: GeoRef;
+  to: GeoRef;
+  via?: GeoRef[];
+  curve?: "arc" | "straight" | "great";
+  bend?: number; // arc bulge, fraction of the distance (default 0.18, negative = other side)
+  style?: "dashed" | "solid" | "dotted" | "marker";
+  color?: string;
+  width?: number;
+  draw?: number; // frames to draw the line
+  arrow?: boolean;
+  traveler?: string; // icon riding the head of the line ("ship", "letter", "plane")
+  travelerSize?: number;
+  label?: string;
+};
+
+export type PinLayer = Life & {
+  kind: "pin";
+  at: GeoRef;
+  style?: "dot" | "x" | "star" | "ring" | "none";
+  label?: string;
+  labelStyle?: "tag" | "caps" | "marker" | "serif";
+  side?: "right" | "left" | "top" | "bottom";
+  color?: string;
+};
+
+export type LabelLayer = Life & {
+  kind: "label";
+  at: GeoRef;
+  text: string;
+  style?: "ocean" | "country" | "caps" | "tag" | "marker" | "serif";
+  size?: number;
+  rot?: number;
+  color?: string;
+};
+
+export type IconLayer = Life & {
+  kind: "icon";
+  at: GeoRef;
+  icon: string; // components/icons.tsx (ship, chest, crown, king...)
+  size?: number;
+  count?: number; // scatter several (chests in the harbour)
+  spread?: number; // px radius of the scatter
+  anim?: "pop" | "drop" | "splash" | "bob" | "shake" | "none";
+  style?: "cutout" | "ink";
+  rot?: number;
+  flip?: boolean;
+  dx?: number;
+  dy?: number;
+  label?: string;
+};
+
+export type ArrowLayer = Life & {
+  kind: "arrow";
+  from: GeoRef;
+  to: GeoRef;
+  color?: string;
+  bend?: number;
+  width?: number;
+  draw?: number;
+};
+
+export type CircleLayer = Life & {
+  kind: "circle";
+  at: GeoRef;
+  r?: number; // px
+  color?: string;
+  draw?: number;
+};
+
+export type ZoneLayer = Life & {
+  kind: "zone";
+  at: GeoRef;
+  km: number; // radius on the ground
+  color?: string;
+};
+
+export type LineLayer = Life & {
+  kind: "line";
+  points: GeoRef[];
+  style?: "dashed" | "solid" | "front";
+  color?: string;
+  width?: number;
+  draw?: number;
+  label?: string;
+};
+
+export type MapLayer = RegionLayer | RouteLayer | PinLayer | LabelLayer | IconLayer | ArrowLayer | CircleLayer | ZoneLayer | LineLayer;
+
+// Screen-space overlays (collage elements on top of the map).
+export type FigOverlay = Life & { kind: "fig"; n: number; text: string; sub?: string; mark?: string[]; markAt?: number; tag?: string };
+export type NoteOverlay = Life & {
+  kind: "note";
+  text: string;
+  pos?: [number, number] | string; // px or a named slot (see overlays/slots.ts)
+  near?: GeoRef; // write next to a place on the map
+  dx?: number;
+  dy?: number;
+  size?: number;
+  rot?: number;
+  color?: string;
+  underline?: boolean;
+};
+export type RansomOverlay = Life & {
+  kind: "ransom";
+  text: string;
+  pos?: [number, number] | string;
+  near?: GeoRef;
+  size?: number;
+  landAt?: number; // the last letter is down at this frame (numbers: at the end of the spoken number)
+  sub?: string; // small caption under it ("CHESTS OF TEA")
+  count?: boolean; // digits roll up to the value before landing
+};
+export type StampOverlay = Life & { kind: "stamp"; text: string; pos?: [number, number] | string; rot?: number; color?: string; size?: number };
+export type PaperOverlay = Life & {
+  kind: "paper";
+  title: string;
+  lines?: string[];
+  sign?: string;
+  pos?: [number, number] | string;
+  rot?: number;
+  width?: number;
+  stamp?: string;
+};
+export type FigureOverlay = Life & { kind: "figure"; icon: string; pos?: [number, number] | string; size?: number; label?: string; rot?: number; flip?: boolean };
+export type Overlay = FigOverlay | NoteOverlay | RansomOverlay | StampOverlay | PaperOverlay | FigureOverlay;
+
+export type SceneInfo = { id: string; from: number; dur: number; say: string };
+export type SfxCue = { src: string; at: number; vol?: number };
+
+export type EpisodeData = {
+  slug: string;
+  fps: number;
+  width: number;
+  height: number;
+  durationInFrames: number;
+  voice: string;
+  ambient?: string | null;
+  ambientVolume?: number;
+  ambientGain?: [number, number][] | null;
+  words: Word[];
+  emphasis: string[];
+  captions: { style: "paper" | "bold" } | null;
+  stutter?: number; // graphics on twos (default 2)
+  palette?: Partial<Palette> | null;
+  map: MapSpec;
+  places: Record<string, Place>;
+  regions: Record<string, RegionDef>;
+  camera: CameraKey[];
+  layers: MapLayer[];
+  overlays: Overlay[];
+  scenes: SceneInfo[];
+  sfx: SfxCue[];
+};
+
+export type EpisodeProps = { slug: string; data?: EpisodeData };

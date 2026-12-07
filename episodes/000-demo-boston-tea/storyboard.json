@@ -1,0 +1,530 @@
+{
+  "slug": "000-demo-boston-tea",
+  "target": "short",
+  "ambient": "pizz",
+  "emphasis": [
+    "342",
+    "cheaper.",
+    "three",
+    "pence",
+    "tax"
+  ],
+  "map": {
+    "projection": "mercator",
+    "borders": [
+      "countries"
+    ],
+    "compass": [
+      -38,
+      25
+    ],
+    "cartouche": {
+      "title": "The Tea Trade",
+      "sub": "in the year 1773",
+      "when": "s4",
+      "until": "s5",
+      "sfx": false
+    }
+  },
+  "places": {
+    "boston": {
+      "at": [
+        -71.0524,
+        42.3536
+      ],
+      "label": "Boston"
+    },
+    "harbor": {
+      "at": [
+        -70.99,
+        42.335
+      ]
+    },
+    "london": {
+      "at": [
+        -0.12,
+        51.5
+      ],
+      "label": "London"
+    },
+    "canton": {
+      "at": [
+        113.26,
+        23.13
+      ],
+      "label": "Canton"
+    },
+    "amsterdam": {
+      "at": [
+        4.9,
+        52.37
+      ],
+      "label": "Amsterdam"
+    },
+    "newyork": {
+      "at": [
+        -74.0,
+        40.7
+      ],
+      "label": "New York"
+    },
+    "sunda": {
+      "at": [
+        105.0,
+        -7.5
+      ]
+    },
+    "indian": {
+      "at": [
+        70,
+        -30
+      ]
+    },
+    "cape": {
+      "at": [
+        19,
+        -37.5
+      ]
+    },
+    "sthelena": {
+      "at": [
+        -5.7,
+        -16
+      ]
+    },
+    "azores": {
+      "at": [
+        -24,
+        38
+      ]
+    }
+  },
+  "regions": {
+    "colonies": {
+      "states": [
+        "Maine",
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Pennsylvania",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "West Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia"
+      ],
+      "label": "13 colonies"
+    },
+    "china": {
+      "countries": [
+        "China"
+      ]
+    },
+    "britain": {
+      "countries": [
+        "United Kingdom"
+      ]
+    },
+    "netherlands": {
+      "countries": [
+        "Netherlands"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "say": "In 1773, protesters in Boston dumped 342 chests of tea into the harbor.",
+      "camera": {
+        "move": "cut",
+        "center": "boston",
+        "span": 150
+      },
+      "fig": {
+        "text": "Boston, 1773.",
+        "mark": [
+          "1773."
+        ]
+      },
+      "map": [
+        {
+          "kind": "pin",
+          "at": "boston",
+          "label": "Boston",
+          "side": "left"
+        },
+        {
+          "kind": "icon",
+          "at": "harbor",
+          "icon": "chest",
+          "count": 5,
+          "spread": 80,
+          "anim": "splash",
+          "size": 84,
+          "when": "@dumped",
+          "until": "s3",
+          "dx": 70,
+          "dy": 30
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ransom",
+          "text": "342",
+          "count": true,
+          "pos": "top-right",
+          "sub": "CHESTS OF TEA",
+          "when": "@342",
+          "landAt": "@342|end",
+          "until": "s2"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Not because tea got expensive.",
+      "camera": {
+        "move": "glide",
+        "center": "boston",
+        "span": 420
+      },
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "too expensive?",
+          "pos": "left",
+          "underline": true,
+          "when": "@expensive"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "Because it got cheaper.",
+      "overlays": [
+        {
+          "kind": "stamp",
+          "text": "CHEAPER",
+          "pos": "center",
+          "color": "red",
+          "when": "@cheaper"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "That tea came from China, shipped to London by the East India Company.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "canton",
+          "london",
+          "cape"
+        ],
+        "pad": 0.08
+      },
+      "fig": {
+        "text": "Tea: China to London.",
+        "mark": [
+          "China"
+        ]
+      },
+      "map": [
+        {
+          "kind": "region",
+          "region": "china",
+          "when": "@China",
+          "until": "s6"
+        },
+        {
+          "kind": "pin",
+          "at": "canton",
+          "label": "Canton",
+          "when": "@China",
+          "until": "s6",
+          "sfx": false
+        },
+        {
+          "kind": "route",
+          "from": "canton",
+          "to": "london",
+          "via": [
+            "sunda",
+            "indian",
+            "cape",
+            "sthelena",
+            "azores"
+          ],
+          "curve": "straight",
+          "traveler": "ship",
+          "draw": 60,
+          "when": "@shipped",
+          "until": "s6",
+          "label": "East India Co."
+        },
+        {
+          "kind": "region",
+          "region": "britain",
+          "fill": "red",
+          "when": "@London"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "But many colonists drank Dutch tea, smuggled in, with no British tax.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "amsterdam",
+          "newyork",
+          "boston"
+        ],
+        "pad": 0.14
+      },
+      "fig": {
+        "text": "Smuggled Dutch tea.",
+        "mark": [
+          "Smuggled"
+        ]
+      },
+      "map": [
+        {
+          "kind": "region",
+          "region": "netherlands",
+          "fill": "blue",
+          "when": "@Dutch",
+          "until": "s6"
+        },
+        {
+          "kind": "route",
+          "from": "amsterdam",
+          "to": "newyork",
+          "style": "dotted",
+          "color": "blue",
+          "traveler": "ship",
+          "bend": -0.2,
+          "draw": 45,
+          "when": "@smuggled",
+          "until": "s6"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "no tax!",
+          "near": "newyork",
+          "dx": -40,
+          "dy": 120,
+          "when": "@no British tax"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "say": "So in May 1773, Parliament's Tea Act let the Company ship straight to the colonies, and sell below the smugglers.",
+      "camera": [
+        {
+          "move": "fly",
+          "fit": [
+            "london",
+            "colonies"
+          ],
+          "pad": 0.1
+        },
+        {
+          "move": "glide",
+          "fit": [
+            "colonies",
+            "london"
+          ],
+          "pad": 0.04,
+          "rotate": -2,
+          "when": "@sell below"
+        }
+      ],
+      "fig": {
+        "text": "Tea Act, May 1773.",
+        "mark": [
+          "Tea",
+          "Act,"
+        ]
+      },
+      "map": [
+        {
+          "kind": "region",
+          "region": "colonies",
+          "when": "@colonies",
+          "until": "s9"
+        },
+        {
+          "kind": "label",
+          "at": "colonies",
+          "text": "13 colonies",
+          "style": "country",
+          "when": "@colonies",
+          "until": "s7"
+        },
+        {
+          "kind": "route",
+          "from": "london",
+          "to": "boston",
+          "style": "solid",
+          "color": "red",
+          "arrow": true,
+          "traveler": "ship",
+          "draw": 40,
+          "when": "@ship straight",
+          "until": "s9"
+        },
+        {
+          "kind": "icon",
+          "at": "newyork",
+          "icon": "coin",
+          "count": 3,
+          "spread": 50,
+          "anim": "drop",
+          "size": 70,
+          "dx": 120,
+          "dy": 60,
+          "when": "@sell below"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "say": "The catch: a tax of three pence was still inside the price.",
+      "camera": {
+        "move": "glide",
+        "center": "london",
+        "span": 2600
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "london",
+          "icon": "moneybag",
+          "size": 120,
+          "dy": -90,
+          "anim": "pop",
+          "when": "@tax"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ransom",
+          "text": "3 PENCE",
+          "pos": "center",
+          "sub": "TAX PER POUND OF TEA",
+          "when": "@three",
+          "landAt": "@three pence|end"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "say": "Buying that tea meant accepting Parliament's right to tax them.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "london",
+          "boston"
+        ],
+        "pad": 0.12
+      },
+      "fig": {
+        "text": "Pay the tax, accept the right to tax.",
+        "mark": [
+          "right"
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "london",
+          "icon": "crown",
+          "size": 110,
+          "dy": -80,
+          "when": "@Parliament's right"
+        },
+        {
+          "kind": "arrow",
+          "from": "london",
+          "to": "boston",
+          "color": "red",
+          "bend": 0.25,
+          "when": "@to tax them"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "say": "On December 16, three tea ships sat in Boston Harbor.",
+      "camera": {
+        "move": "fly",
+        "center": "harbor",
+        "span": 45
+      },
+      "fig": {
+        "text": "Boston Harbor, Dec. 16, 1773.",
+        "mark": [
+          "Dec.",
+          "16,"
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "harbor",
+          "icon": "ship",
+          "count": 3,
+          "spread": 110,
+          "anim": "bob",
+          "size": 130,
+          "when": "@three tea ships",
+          "until": "end",
+          "dx": 110,
+          "dy": 10
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "say": "That night, all of it went into the water.",
+      "camera": {
+        "move": "glide",
+        "center": "harbor",
+        "span": 30,
+        "drift": 0.02
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "harbor",
+          "icon": "chest",
+          "count": 7,
+          "spread": 140,
+          "anim": "splash",
+          "size": 80,
+          "dy": 60,
+          "when": "@went into",
+          "dx": 110
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "stamp",
+          "text": "OVERBOARD",
+          "pos": "bottom",
+          "color": "ink",
+          "when": "@water"
+        }
+      ]
+    }
+  ]
+}

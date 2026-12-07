@@ -1,0 +1,82 @@
+{
+  "topic": "Boston Tea Party (1773): the tea that got cheaper",
+  "convicted": false,
+  "facts": [
+    {
+      "claim": "Britain's thirteen colonies on the Atlantic coast of North America (the '13 colonies' label on the map)",
+      "value": "13 colonies",
+      "sources": [
+        "https://www.britannica.com/topic/thirteen-colonies"
+      ]
+    },
+    {
+      "claim": "On December 16, 1773, protesters in Boston threw 342 chests of East India Company tea into Boston Harbor",
+      "value": "342 chests; December 16, 1773",
+      "sources": [
+        "https://www.britannica.com/event/Boston-Tea-Party"
+      ],
+      "note": "Wikipedia gives '340 or 342'; Britannica, the stronger source here, says 342."
+    },
+    {
+      "claim": "The East India Company imported tea from China; in 1698 Parliament granted it the monopoly on tea imports into England",
+      "value": "China; 1698",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "Smuggled Dutch tea, untaxed, sold much cheaper than legal British tea in Britain and British America; smugglers dominated the New York and Philadelphia markets",
+      "value": "Dutch tea",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "The Tea Act, passed by Parliament on May 10, 1773, let the East India Company sell tea in the colonies directly, without the taxes other than the Townshend duty",
+      "value": "May 10, 1773",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party",
+        "https://www.britannica.com/event/Boston-Tea-Party"
+      ]
+    },
+    {
+      "claim": "After the Tea Act, consignees could sell legal tea at 2 shillings per pound, just under the smugglers' 2 shillings 1 penny: the price of legal tea went down",
+      "value": "2s vs 2s 1d",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "The Townshend duty of three pence (3d) per pound of tea stayed in place in the colonies",
+      "value": "three pence, 3d",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "The protesters objected to Parliament's right to tax colonists who were not represented in it ('no taxation without representation'), not to a high price",
+      "value": "principle",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "Three tea ships, the Dartmouth, the Eleanor and the Beaver, were in Boston Harbor; on the night of December 16 the protesters boarded all three and dumped all the chests in about three hours",
+      "value": "3 ships; Dartmouth, Eleanor, Beaver",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    },
+    {
+      "claim": "The site of the protest, Griffin's Wharf, Boston",
+      "value": "42.3536 N, 71.0524 W",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+      ]
+    }
+  ],
+  "visual_notes": [
+    "The '13 colonies' region uses modern US state lines (approximation; Maine counted with Massachusetts, Vermont left out). Shown as a zone, never with exact borders in the narration.",
+    "The China -> London route goes round the Cape of Good Hope (sailing route of East India Company ships), not over land."
+  ]
+}

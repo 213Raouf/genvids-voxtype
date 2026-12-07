@@ -1,0 +1,201 @@
+"""Builds the vox-map sound library in remotion/public/sfx/ (run once; free, offline, license-free: numpy synthesis).
+
+Paper & ink foley, one per kind of map action (build_timeline.py picks the default sound of each layer):
+  marker  felt-tip stroke (region painted, arrow, circle)      pencil  graphite line drawn (route, line)
+  brush   wide soft wash (zone)                                 snip    scissors cut (ransom letters)
+  paper   sheet slid onto the desk (FIG card, paper document)   page    page turn (cartouche)
+  pop     sticker landing (pin, icon, figure)                   stamp   rubber stamp slammed
+  splash  something dropped in water (icon anim "splash")       tick    tiny click (counters)
+  whoosh  soft air move (camera flights)                        thud    dull desk knock
+  inhale / hit / boom   the drop after the hook (delivery.json "drop")
+Ambient beds (seamless loops): pizz (curious pizzicato pulse, Vox-like explainer bed), drone (dark, for grave stories).
+"""
+from __future__ import annotations
+
+import wave
+
+import numpy as np
+
+from common import SFX_DIR
+
+SR = 48000
+r = np.random.default_rng(11)
+
+
+def sec(s: float) -> int:
+    return int(s * SR)
+
+
+def t(s: float) -> np.ndarray:
+    return np.arange(sec(s)) / SR
+
+
+def env(n, a=0.005, rel=0.2):
+    tt = np.arange(n) / SR
+    return np.minimum(1, tt / max(a, 1e-4)) * np.exp(-tt / max(rel, 1e-4))
+
+
+def lowpass(x, k):
+    k = max(1, int(k))
+    return np.convolve(x, np.ones(k) / k, mode="same")
+
+
+def band(x, lo_k, hi_k):
+    """Crude band-pass: difference of two moving averages."""
+    return lowpass(x, hi_k) - lowpass(x, lo_k)
+
+
+def save(name, x, gain=0.8):
+    x = np.asarray(x, dtype=np.float64)
+    x = x / (np.max(np.abs(x)) + 1e-9) * gain
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    SFX_DIR.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(SFX_DIR / f"{name}.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
+def scratch(dur, grit_k=(2, 9), rate=38.0, smooth=0.5):
+    """Tip dragged on paper: band noise with a fibrous, uneven pressure."""
+    n = r.standard_normal(sec(dur))
+    tex = band(n, grit_k[1], grit_k[0])
+    fib = lowpass(np.abs(r.standard_normal(len(n))), int(SR / rate))
+    fib = fib / (fib.max() + 1e-9)
+    shape = np.sin(np.linspace(0, np.pi, len(n))) ** smooth
+    return tex * (0.45 + 0.55 * fib) * shape
+
+
+def pluck(f, dur, decay=0.18):
+    """Pizzicato string: a few harmonics with a fast decay and a soft finger noise."""
+    tt = t(dur)
+    s = sum(a * np.sin(2 * np.pi * f * h * tt) for h, a in [(1, 1.0), (2, 0.45), (3, 0.2), (4, 0.08)])
+    s *= env(len(tt), 0.002, decay)
+    s[: sec(0.006)] += lowpass(r.standard_normal(sec(0.006)), 3) * 0.3
+    return s
+
+
+def build():
+    # marker: felt tip, two quick strokes (squeaky, mid band)
+    m = np.concatenate([scratch(0.26, (2, 7), 30, 0.6), np.zeros(sec(0.05)), scratch(0.18, (2, 7), 30, 0.6)])
+    save("marker", m, 0.35)
+
+    # pencil: graphite, thinner and grittier, longer stroke
+    save("pencil", scratch(0.55, (1, 4), 60, 0.3), 0.28)
+
+    # brush: soft wide wash
+    save("brush", band(r.standard_normal(sec(0.7)), 60, 6) * np.sin(np.linspace(0, np.pi, sec(0.7))) ** 1.5, 0.3)
+
+    # snip: two scissor cuts (sharp click + short shear)
+    sn = np.zeros(sec(0.32))
+    for at in (0.0, 0.15):
+        i = sec(at)
+        click = band(r.standard_normal(sec(0.02)), 6, 1) * env(sec(0.02), 0.0003, 0.004)
+        shear = band(r.standard_normal(sec(0.07)), 5, 1) * env(sec(0.07), 0.004, 0.02) * 0.5
+        sn[i: i + len(click)] += click
+        sn[i + sec(0.01): i + sec(0.01) + len(shear)] += shear
+    save("snip", sn, 0.45)
+
+    # paper: slide + settle
+    p = np.concatenate([lowpass(r.standard_normal(sec(0.18)), 3) * env(sec(0.18), 0.02, 0.06),
+                        np.zeros(sec(0.04)),
+                        lowpass(r.standard_normal(sec(0.12)), 5) * env(sec(0.12), 0.005, 0.03)])
+    save("paper", p, 0.5)
+
+    # page: page turn (rising then falling rustle, a flap at the end)
+    tp = t(0.5)
+    ru = band(r.standard_normal(len(tp)), 12, 2) * np.sin(np.linspace(0, np.pi, len(tp))) ** 2
+    ru[-sec(0.06):] += lowpass(r.standard_normal(sec(0.06)), 4) * env(sec(0.06), 0.002, 0.015) * 1.5
+    save("page", ru, 0.4)
+
+    # pop: sticker landing (bubbly sweep + soft thump)
+    tq = t(0.16)
+    sweep = np.sin(2 * np.pi * np.cumsum(1250 * np.exp(-tq * 14) + 300) / SR) * env(len(tq), 0.001, 0.045)
+    save("pop", sweep + np.sin(2 * np.pi * 110 * tq) * env(len(tq), 0.001, 0.035) * 0.6, 0.55)
+
+    # stamp: thud + paper slap
+    st = np.sin(2 * np.pi * 90 * t(0.35)) * env(sec(0.35), 0.001, 0.08)
+    st[: sec(0.05)] += lowpass(r.standard_normal(sec(0.05)), 2) * 0.8
+    save("stamp", st, 0.85)
+
+    # thud: dull knock on the desk
+    th = t(0.25)
+    save("thud", np.sin(2 * np.pi * np.cumsum(140 * np.exp(-th * 20) + 70) / SR) * env(len(th), 0.001, 0.05), 0.7)
+
+    # splash: plop (falling bubble tone) + water spray noise
+    ts = t(0.7)
+    plop = np.sin(2 * np.pi * np.cumsum(300 + 900 * np.exp(-ts * 30)) / SR) * env(len(ts), 0.001, 0.05)
+    spray = band(r.standard_normal(len(ts)), 8, 1) * env(len(ts), 0.01, 0.16)
+    save("splash", plop * 0.8 + spray, 0.5)
+
+    # tick: tiny click
+    save("tick", np.sin(2 * np.pi * 2400 * t(0.03)) * env(sec(0.03), 0.0005, 0.006), 0.5)
+
+    # whoosh: soft air move (gentler than a trailer whoosh: maps glide, they don't slam)
+    n = r.standard_normal(sec(0.7))
+    out = np.zeros_like(n)
+    for i, k in enumerate(np.linspace(70, 12, 8)):
+        seg = slice(i * len(n) // 8, (i + 1) * len(n) // 8)
+        out[seg] = lowpass(n, k)[seg]
+    save("whoosh", out * np.sin(np.linspace(0, np.pi, len(n))) ** 2, 0.45)
+
+    # inhale: noise that brightens and swells under a rising hum, cut dead (before the drop)
+    T = 0.6
+    ti = t(T)
+    nz = r.standard_normal(len(ti))
+    br = np.zeros_like(nz)
+    for i, k in enumerate(np.linspace(40, 2, 12)):
+        seg = slice(i * len(nz) // 12, (i + 1) * len(nz) // 12)
+        br[seg] = lowpass(nz, k)[seg]
+    inh = (br * 2.2 + np.sin(2 * np.pi * np.cumsum(70 + 110 * (ti / T) ** 2) / SR) * 0.8) * (ti / T) ** 2.4
+    inh[-sec(0.012):] *= np.linspace(1, 0, sec(0.012))
+    save("inhale", inh, 0.6)
+
+    # hit: short low impact; boom: longer sub drop
+    tt = t(0.4)
+    ht = np.sin(2 * np.pi * np.cumsum(46 + 26 * np.exp(-tt * 28)) / SR) * env(len(tt), 0.001, 0.11)
+    ht[: sec(0.008)] += lowpass(r.standard_normal(sec(0.008)), 2) * 0.5
+    save("hit", ht, 0.85)
+    tb = t(1.6)
+    boom = np.sin(2 * np.pi * np.cumsum(38 + 32 * np.exp(-tb * 4)) / SR) * env(len(tb), 0.003, 0.55)
+    boom[: sec(0.01)] += r.standard_normal(sec(0.01)) * 0.3
+    save("boom", boom, 0.9)
+
+    # pizz: 16 s seamless loop, 100 bpm, A minor-ish walking pizzicato + soft shaker on offbeats
+    bpm, bars = 100, 8
+    beat = 60 / bpm
+    L = sec(beat * 4 * bars)
+    bed = np.zeros(L + sec(1))
+    notes = [110, 130.8, 146.8, 164.8, 146.8, 130.8, 110, 98, 110, 130.8, 164.8, 196, 174.6, 164.8, 146.8, 130.8]
+    for b in range(4 * bars):
+        f = notes[b % len(notes)]
+        s = pluck(f, 0.5, 0.16) * (1.0 if b % 4 == 0 else 0.7)
+        i = sec(b * beat)
+        bed[i: i + len(s)] += s
+        if b % 2 == 1:  # a higher answering pluck
+            s2 = pluck(f * 2, 0.3, 0.09) * 0.35
+            j = sec(b * beat + beat / 2)
+            bed[j: j + len(s2)] += s2
+        sh = band(r.standard_normal(sec(0.05)), 3, 1) * env(sec(0.05), 0.002, 0.012) * 0.12
+        k = sec(b * beat + beat / 2)
+        bed[k: k + len(sh)] += sh
+    tail = bed[L:]
+    bed = bed[:L]
+    bed[: len(tail)] += tail  # wrap the ring-out to the start: seamless loop
+    save("pizz", bed, 0.5)
+
+    # drone: 48 s seamless dark bed
+    T = 48
+    ta = t(T)
+    lfo = 0.6 + 0.4 * np.sin(2 * np.pi * ta / 16)
+    dr = (np.sin(2 * np.pi * 55 * ta) + 0.7 * np.sin(2 * np.pi * 55.25 * ta) + 0.5 * np.sin(2 * np.pi * 82.5 * ta)) * lfo
+    dr += lowpass(r.standard_normal(len(ta)), 40) * (0.5 + 0.5 * np.sin(2 * np.pi * ta / 24)) * 2.5
+    fade = sec(2)
+    dr[:fade] = dr[:fade] * np.linspace(0, 1, fade) + dr[-fade:] * np.linspace(1, 0, fade)
+    save("drone", dr[:-fade], 0.5)
+
+
+if __name__ == "__main__":
+    build()
+    print(f"[ok] sounds written to {SFX_DIR}")

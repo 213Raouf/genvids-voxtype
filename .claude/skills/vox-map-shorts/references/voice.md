@@ -1,0 +1,33 @@
+# Voix
+
+**Toujours demander à l'utilisateur : A (ElevenLabs, payant) ou B (voix locale gratuite).** Choix habituel : B, Kokoro `am_michael`.
+La voix se fait juste après la validation du script, avant le storyboard (audio d'abord).
+Aperçu sans voix (gratuit, instantané) : `python3 scripts/tts.py <slug> --dry` (voix muette à 175 mots/min, minutage estimé) :
+sert à monter et contrôler le storyboard avant d'avoir la vraie voix ; tout se recale ensuite sur la vraie.
+
+## B : voix locale gratuite
+```bash
+bash scripts/setup_local_tts.sh
+python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael --speed 1.1 --target 38
+```
+- `--target` : durée visée en secondes (accélère la parole seule, pas les silences). Court : 30-40 ; long : 70-80.
+- Les modèles viennent de Hugging Face : l'environnement doit autoriser `huggingface.co`, `cdn-lfs.huggingface.co`,
+  `cdn-lfs-us-1.hf.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `transfer.xethub.hf.co`,
+  `us.aws.cdn.hf.co` (l'environnement cloud « genvids » les a ; l'environnement « Default » non).
+- Chatterbox (timbre copié d'un extrait dont l'utilisateur a les droits) : `--engine chatterbox --exaggeration 0.5 --cfg 0.4`.
+
+## A : ElevenLabs (connecteur MCP, pas de clé API)
+1. `python3 scripts/tts.py <slug> --print` → texte exact.
+2. `creative_generate_speech` avec ce texte mot pour mot, `voice_id` = `ELEVENLABS_VOICE_ID` de `.env`,
+   `model_id` = `eleven_multilingual_v2`, `generations_count: 1` ; attendre avec `creative_get_flow_run_status`.
+3. `creative_add_flow_asset_node` (generation_id) puis `creative_transcribe_audio` (`eleven_scribe_v1`) sur le même flow.
+4. Télécharger le mp3 et les mots dans `episodes/<slug>/build/` (`voice_raw.mp3`, `words_raw.json`). Voix trop lente :
+   `python3 scripts/tighten_voice.py <slug> build/voice_raw.mp3 build/words_raw.json --target 38`. Puis
+   `python3 scripts/tts.py <slug> --import episodes/<slug>/build/voice.mp3 --words episodes/<slug>/build/words.json`.
+**Ne jamais relancer une génération pour « réessayer »** : chaque appel est facturé (compte gratuit ≈ 10 000 caractères/mois).
+Eleven v3 accepte des balises de jeu entre crochets ([curious], [deadpan]) mais l'alignement des mots n'est pas garanti : rester en v2.
+
+## Après la voix
+`python3 scripts/beats.py <slug> --words` (temps de chaque mot), puis le storyboard.
+Garder `voice.mp3`/`voice.wav` et l'alignement dans git (`git add -f episodes/<slug>/build/alignment.json` et la voix) :
+une autre session refait le rendu sans refaire la voix.

@@ -1,0 +1,13 @@
+# Journal des épisodes
+
+Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du temps, et les chiffres de la vidéo quand ils arrivent
+(vues à J+1, J+7, rétention, taux de revisionnage). Sert à ajuster les règles du skill.
+
+## 000-demo-boston-tea (pilote du pipeline, court, 36,6 s, voix muette de test)
+- Angle : le Tea Act a rendu le thé moins cher ; la révolte vise la taxe cachée de 3 pence.
+- Go/No-Go : GO (Chine → Londres → Boston, contrebande Pays-Bas → New York, route directe du Tea Act).
+- Moteur : 10 beats, 10 clés de caméra, 17 couches, 12 collages ; check_episode : 0 erreur.
+- Leçons : le découpage `clipExtent` de d3 ajoutait un rectangle plein en gros plan 10m (mer remplie de terre) → sélection
+  des polygones par boîte lon/lat ; les icônes dispersées au hasard s'empilaient → dispersion en tournesol ; une région ocre
+  en plein cadre écrase les plans de port → la faire partir avant (`until`).
+- À faire : la vraie voix (Kokoro, environnement avec Hugging Face), puis valider le rythme à l'oreille.

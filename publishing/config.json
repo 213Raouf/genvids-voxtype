@@ -1,0 +1,17 @@
+{
+  "_doc": "Cadence et créneaux de publication. Heure locale du fuseau ci-dessous (Montréal : EST l'hiver, EDT l'été, décalage géré tout seul). Changer 'publish_days' pour changer la fréquence.",
+  "timezone": "America/Toronto",
+  "publish_days": ["mon", "wed", "fri", "sun"],
+  "slots": {
+    "mon": "12:00",
+    "tue": "12:00",
+    "wed": "12:00",
+    "thu": "12:00",
+    "fri": "16:00",
+    "sat": "11:30",
+    "sun": "11:30"
+  },
+  "lead_hours": 3,
+  "horizon_days": 60,
+  "runway_alert_days": 7
+}

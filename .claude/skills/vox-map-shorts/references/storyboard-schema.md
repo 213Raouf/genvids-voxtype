@@ -1,0 +1,118 @@
+# storyboard.json (vox-map)
+
+Écrit par Claude **sur la voix existante** (`beats.py --words`). Compilé par `scripts/build_timeline.py` en
+`remotion/public/episodes/<slug>/episode.json` (frames absolues). Modèle complet : `episodes/000-demo-boston-tea/storyboard.json`.
+
+## Racine
+```json
+{
+  "slug": "012-strait-of-hormuz",
+  "target": "short",                     // short | long (bornes de durée contrôlées)
+  "ambient": "pizz",                     // nappe en boucle : pizz (curieux, défaut) | drone (grave) | null
+  "ambient_volume": 0.09,
+  "captions": {"style": "paper"},        // paper (bande déchirée, défaut) | bold | false
+  "emphasis": ["342", "cheaper."],       // mots des sous-titres en rouge (avec la ponctuation telle que dite)
+  "stutter": 2,                          // graphismes « on twos » (2) ; caméra toujours fluide
+  "palette": {"ochre": "#D7A332"},       // facultatif : paper sea land ink inkSoft ochre marker red blue green card
+  "map": { ... },                        // le fond
+  "places": { ... },                     // les lieux nommés
+  "regions": { ... },                    // les zones à peindre
+  "scenes": [ ... ]                      // une par ligne de narration.txt
+}
+```
+
+## map
+```json
+{
+  "projection": "mercator",              // mercator (défaut) | naturalEarth | equirectangular | conic | orthographic
+  "rotate": [-10, 0],                    // d3 rotate ; utile pour l'antiméridien (Pacifique) ou un globe
+  "parallels": [30, 60],                 // conic
+  "graticule": 10,                       // pas en degrés, false = aucun
+  "borders": ["countries"],              // + "states" (États-Unis)
+  "oceanLabels": true,                   // ATLANTIC OCEAN, Caribbean Sea... selon le zoom
+  "waterlines": 4,                       // anneaux gravés le long des côtes (0 = aucun)
+  "detail": "auto",                      // auto : 110m monde, 50m région, 10m gros plan (< 4,5°)
+  "compass": [-38, 25],                  // rose des vents posée sur la mer (lon, lat) ou false
+  "cartouche": {"title": "The Tea Trade", "sub": "in the year 1773", "at": [-45, 30],
+                "when": "s4", "until": "s5", "sfx": false}   // encadré titre d'ancienne carte ; sans "at" : fixé à l'écran
+}
+```
+
+## places et regions
+```json
+"places": {"boston": {"at": [-71.0524, 42.3536], "label": "Boston"}},     // [lon, lat] vérifiés (facts.json)
+"regions": {
+  "colonies": {"states": ["Massachusetts", "Virginia"]},                    // États US (noms complets)
+  "britain": {"countries": ["United Kingdom"]},                             // pays Natural Earth (alias : uk, usa, drc...)
+  "zone": {"polygon": [[10, 50], [20, 50], [20, 40]]},                      // tracé à la main d'après une carte sourcée
+  "empire": {"geojson": "assets/empire_1914.geojson"}                       // fichier de l'épisode (licence notée)
+}
+```
+Un nom de pays inconnu fait échouer le rendu avec la liste des noms : `references/geo-data.md`.
+Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `near`), on met un id de place, un id de région
+(= son centroïde, ou sa boîte pour `fit`) ou `[lon, lat]`. Un id inconnu fait échouer `build_timeline.py`.
+
+## Le temps (`when`, `until`, `landAt`, `markAt`)
+- `"@phrase"` : début de la phrase dans la voix (cherchée à partir des mots de la scène) ; `"@phrase|end"` : sa fin ;
+  `"|+3"`, `"|-4"`, `"|end+2"` : décalage en frames ; `"@phrase#2"` : 2e occurrence dans toute la narration.
+- un nombre : frames après le début de la scène ; `"s4"` : début de la scène s4 ; `"scene"` : fin de cette scène ; `"end"` : fin.
+- `when` par défaut = début de la scène. `until` (ou `hold` en frames) par défaut :
+  la **géographie reste** (region, route, pin, label, zone, line : jusqu'à la fin), les **annotations partent avec leur scène**
+  (icon, arrow, circle et tous les overlays).
+- Ce qui est prévu à la frame 0 est déjà en place à l'image 0 (l'accroche n'est pas en train d'entrer).
+- **`at` désigne toujours un LIEU**, jamais un temps.
+
+## scenes
+```json
+{
+  "id": "s4",
+  "say": "That tea came from China, shipped to London by the East India Company.",   // mot pour mot = ligne de narration.txt
+  "camera": {"move": "fly", "fit": ["canton", "london", "cape"], "pad": 0.08},
+  "fig": {"text": "Tea: China to London.", "mark": ["China"]},
+  "map": [ ...couches... ],
+  "overlays": [ ...collages... ],
+  "sfx": [{"name": "thud", "when": "@London", "vol": 0.4}]
+}
+```
+
+### camera (objet ou liste)
+| clé | sens |
+|---|---|
+| `move` | `fly` (vol avec dézoom intermédiaire, van Wijk), `glide` (panoramique doux), `cut` (coupe sèche) |
+| `fit` | liste de lieux / régions à cadrer ; `pad` marge (défaut 0.18) |
+| `center` + `span` | centre et largeur visible en km (40 km = un port, 300 km = une région, 3000 km = un océan) |
+| `when` | début du mouvement (défaut : début de scène) ; `dur` : frames ou `"auto"` (0,7-2,4 s selon la distance) |
+| `rotate` | rotation écran en degrés (léger, -3 à 3, pour la vie) ; `drift` : poussée lente après le mouvement (défaut 0,012/s) |
+La première scène commence par une clé à frame 0 (souvent `cut`). Un `fly` a un whoosh doux par défaut (`"sfx": false` pour l'enlever).
+
+### map (couches dessinées SUR la carte, suivent le zoom)
+| kind | champs | son par défaut |
+|---|---|---|
+| `region` | `region`, `fill` (ochre, red, blue, green ou CSS), `hatch`, `reveal` (paint, fade, flash, none), `dur`, `opacity`, `landClip` | marker |
+| `route` | `from`, `to`, `via[]`, `curve` (arc, straight, great), `bend`, `style` (dashed, solid, dotted, marker), `color`, `width`, `draw` (frames), `arrow`, `traveler` (icône qui roule sur la tête), `travelerSize`, `label` | pencil |
+| `pin` | `at`, `style` (dot, x, star, ring, none), `label`, `labelStyle` (tag, caps, marker, serif), `side` (right, left, top, bottom), `color` | pop |
+| `label` | `at`, `text`, `style` (ocean, country, caps, tag, marker, serif), `size`, `rot`, `color` | — |
+| `icon` | `at`, `icon`, `size`, `count` + `spread` (dispersion en tournesol), `anim` (pop, drop, splash, bob, shake, none), `style` (cutout, ink), `dx`, `dy`, `rot`, `flip`, `label` | pop (splash : splash) |
+| `arrow` | `from`, `to`, `color`, `bend`, `width`, `draw` — flèche au feutre | marker |
+| `circle` | `at`, `r` (px), `color`, `draw` — entouré au feutre | marker |
+| `zone` | `at`, `km` (rayon au sol), `color` — disque hachuré | brush |
+| `line` | `points[]`, `style` (dashed, solid, front), `color`, `width`, `draw`, `label` — front, frontière, câble | pencil |
+Toutes : `when`, `until`/`hold`, `id` (facultatif), `sfx` (`false`, un nom, ou `{"name", "vol", "when"}`).
+
+### fig et overlays (collages en espace ÉCRAN, ne zooment pas)
+| kind | champs | son |
+|---|---|---|
+| `fig` (clé `fig` de la scène) | `text`, `mark[]` (mots surlignés au jaune), `markAt`, `sub`, `tag` ; numérotée FIG. 01, 02... | paper |
+| `ransom` | `text` (lettres découpées), `pos`/`near`, `size`, `sub` (bande dessous), `count` (les chiffres défilent), `landAt` (**obligatoire pour un chiffre**) | snip |
+| `note` | `text` (feutre écrit de gauche à droite), `pos`/`near`, `dx`, `dy`, `size`, `rot`, `color`, `underline` | marker |
+| `stamp` | `text`, `pos`, `rot`, `color`, `size` — tampon encreur | stamp |
+| `paper` | `title`, `lines[]`, `sign`, `stamp`, `pos`, `rot`, `width` — document qui glisse | paper |
+| `figure` | `icon`, `pos`, `size`, `label`, `rot`, `flip` — personnage découpé | pop |
+`pos` : `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right` (dans la zone de
+lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la carte (l'élément suit la caméra au moment de son entrée).
+
+## Icônes disponibles
+ship steamer chest crate container crown king queen soldier general president worker sailor merchant person crowd fish letter
+scroll cannon swords barrel derrick factory train plane tank castle capitol moneybag coin goldbar wheat anchor flag teapot bomb
+wall fire burst splash compass pin house mountain lock.
+Une icône manquante s'ajoute dans `remotion/src/components/icons.tsx` (viewBox 100 de large, `ratio`, `accent`, `tags`).
