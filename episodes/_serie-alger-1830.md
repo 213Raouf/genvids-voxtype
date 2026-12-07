@@ -26,9 +26,13 @@ et se termine en bouclant dessus ; la partie 3 referme la série sur la même da
 - La version YouTube réutilise les trois voix : aucun caractère en plus.
 
 ## Version YouTube intégrale
-- Les trois voix et leurs alignements bout à bout (≈ 4 min 30), une seule carte continue au format 16:9 (1920x1080),
-  chapitres « La dette du blé / Trois ans de blocus / Vingt et un jours ». Les triplets d'ouverture des parties 2 et 3
-  servent de cartons de chapitre.
+- Les trois voix et leurs alignements bout à bout (≈ 4 min 40), une seule carte continue au format 16:9 (1920x1080),
+  chapitres « La dette du blé / Trois ans de blocus / Vingt et un jours ». Carton « PARTIE II / III » dans un blanc de
+  2,4 s, puis le triplet d'ouverture de la partie.
+- Assemblage : `python3 scripts/combine.py 004-alger-1830-integrale 001-alger-1830-dette-du-ble 002-alger-1830-le-blocus
+  003-alger-1830-vingt-et-un-jours --chapters "La dette du blé|Trois ans de blocus|Vingt et un jours"`, retouches 16:9 dans
+  `episodes/004-alger-1830-integrale/patch.json` (déjà faites pour les parties 1 et 2), horodatages dans `chapters.txt`.
+- Aperçu avec les parties 1 et 2 (3 min 05) en attendant la voix de la partie 3.
 - Rendu ≈ 1 s par image dans le cloud : ≈ 45 min par reel, ≈ 2 h 15 pour l'intégrale (en arrière-plan).
 
 ## Pipeline adapté au français
