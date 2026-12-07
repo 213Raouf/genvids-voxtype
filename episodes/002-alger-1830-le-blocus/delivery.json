@@ -23,40 +23,67 @@
       "beat": "setup"
     },
     "7": {
-      "beat": "punch"
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.5
+      }
     },
     "8": {
-      "beat": "turn"
+      "beat": "turn",
+      "delivery": {
+        "pause_before": 0.5
+      }
     },
     "9": {
       "beat": "punch"
     },
     "10": {
-      "beat": "reveal"
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.6
+      }
     },
     "11": {
-      "beat": "punch"
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.45
+      }
     },
     "12": {
-      "beat": "bridge"
+      "beat": "bridge",
+      "delivery": {
+        "pause_before": 0.55
+      }
     },
     "13": {
-      "beat": "reveal"
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.4
+      }
     },
     "14": {
-      "beat": "turn"
+      "beat": "turn",
+      "delivery": {
+        "pause_before": 0.5
+      }
     },
     "15": {
       "beat": "setup"
     },
     "16": {
-      "beat": "figure"
+      "beat": "figure",
+      "delivery": {
+        "pause_before": 0.5
+      }
     },
     "17": {
       "beat": "setup"
     },
     "18": {
-      "beat": "close"
+      "beat": "close",
+      "delivery": {
+        "pause_before": 0.65
+      }
     }
   }
 }

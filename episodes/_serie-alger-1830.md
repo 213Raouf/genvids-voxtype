@@ -20,9 +20,9 @@ et se termine en bouclant dessus ; la partie 3 referme la série sur la même da
   du français (modèle `eleven_multilingual_v2`). Les extraits d'écoute sont probablement en arabe.
 
 ## Quota ElevenLabs (compte gratuit)
-- Restant ce mois-ci : 3 042 caractères (6 958 / 10 000 utilisés). Réinitialisation : 18 décembre 2026.
-- La série demande 4078 caractères : les parties 1 et 2 tiennent maintenant (≈ 2 660), la partie 3 attend le 18 décembre,
-  ou passe tout de suite avec une offre payante.
+- Parties 1 et 2 générées le 7 décembre 2026. Restant ce mois-ci : ≈ 381 caractères. Réinitialisation : 18 décembre 2026.
+- La partie 3 demande 1 419 caractères : elle attend le 18 décembre, ou passe tout de suite avec une offre payante.
+  Envoyer « Charles dix » dans le texte de la génération (« Charles X » reste dans `narration.txt`).
 - La version YouTube réutilise les trois voix : aucun caractère en plus.
 
 ## Version YouTube intégrale

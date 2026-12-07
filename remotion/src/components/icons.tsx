@@ -461,6 +461,34 @@ const ICONS: Record<string, Def> = {
       </g>
     ),
   },
+  moneybag_f: {
+    ratio: 1.05,
+    accent: "ochre",
+    tags: "money bag marked F: francs, 19th-century France",
+    render: (f) => (
+      <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
+        <path d="M36 20 L30 8 H70 L64 20 C88 34 96 62 88 84 C82 100 18 100 12 84 C4 62 12 34 36 20 Z" fill={f.accent} />
+        <path d="M36 20 H64" />
+        <text x={50} y={78} textAnchor="middle" fontSize={40} fontFamily="'Abril Fatface', serif" fill={f.ink} stroke="none">
+          F
+        </text>
+      </g>
+    ),
+  },
+  coin_f: {
+    ratio: 1,
+    accent: "ochre",
+    tags: "coin marked F: francs",
+    render: (f) => (
+      <g stroke={f.ink} strokeWidth={sw}>
+        <circle cx={50} cy={50} r={42} fill={f.accent} />
+        <circle cx={50} cy={50} r={32} fill="none" strokeWidth={2} />
+        <text x={50} y={64} textAnchor="middle" fontSize={38} fontFamily="'Abril Fatface', serif" fill={f.ink} stroke="none">
+          F
+        </text>
+      </g>
+    ),
+  },
   goldbar: {
     ratio: 0.55,
     accent: "ochre",
@@ -512,6 +540,18 @@ const ICONS: Record<string, Def> = {
       <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
         <path d="M18 118 V6" strokeWidth={5} />
         <path d="M20 10 C40 2 56 18 86 8 V54 C56 64 40 48 20 56 Z" fill={f.accent} />
+      </g>
+    ),
+  },
+  whiteflag: {
+    ratio: 1.2,
+    accent: "#FFFFFF",
+    tags: "white flag, truce, parley, negotiation",
+    render: (f) => (
+      <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
+        <path d="M18 118 V6" strokeWidth={5} />
+        <path d="M20 10 C40 2 56 18 86 8 V54 C56 64 40 48 20 56 Z" fill="#FFFFFF" />
+        <path d="M30 22 C44 18 56 28 74 22" fill="none" strokeWidth={1.6} />
       </g>
     ),
   },
@@ -647,6 +687,81 @@ const ICONS: Record<string, Def> = {
         <rect x={16} y={48} width={68} height={56} rx={6} fill={f.accent} />
         <circle cx={50} cy={72} r={7} fill={f.ink} />
         <path d="M50 76 V90" strokeWidth={6} />
+      </g>
+    ),
+  },
+  dey: {
+    ratio: 1.22,
+    accent: "red",
+    tags: "Ottoman-era ruler (dey, bey, pasha) with turban, beard and caftan",
+    render: (f) => (
+      <g>
+        <Bust
+          f={f}
+          coat={f.accent}
+          y={4}
+          collar={
+            <g fill="none" stroke={C.ochre} strokeLinecap="round">
+              <path d="M50 84 V120" strokeWidth={6} />
+              <path d="M28 88 C40 98 60 98 72 88" strokeWidth={4} />
+            </g>
+          }
+        />
+        <path d="M33 58 C34 84 66 84 67 58 C60 68 40 68 33 58 Z" fill={f.dark} stroke={f.ink} strokeWidth={2.4} />
+        <path d="M24 36 C20 8 80 8 76 36 C66 42 34 42 24 36 Z" fill="#FFFFFF" stroke={f.ink} strokeWidth={sw} />
+        <path d="M27 30 C40 23 60 23 73 30 M28 22 C40 15 60 15 72 22" fill="none" stroke={f.ink} strokeWidth={1.8} />
+        <path d="M43 12 C43 2 57 2 57 12 Z" fill={f.accent} stroke={f.ink} strokeWidth={2.4} />
+      </g>
+    ),
+  },
+  janissary: {
+    ratio: 1.24,
+    accent: "blue",
+    tags: "Ottoman janissary soldier with tall folded felt hat and moustache",
+    render: (f) => (
+      <g>
+        <Bust f={f} coat={f.accent} y={6} collar={<path d="M30 86 L50 104 L70 86" fill="none" stroke={C.ochre} strokeWidth={4} />} />
+        <path d="M40 62 C45 57 55 57 60 62" fill="none" stroke={f.dark} strokeWidth={4} strokeLinecap="round" />
+        <path d="M34 34 L38 6 C52 -2 76 6 80 26 L66 34 Z" fill="#FFFFFF" stroke={f.ink} strokeWidth={sw} strokeLinejoin="round" />
+        <rect x={30} y={28} width={40} height={10} fill={C.ochre} stroke={f.ink} strokeWidth={sw} />
+        <path d="M48 28 C48 20 52 16 56 18" fill="none" stroke={f.ink} strokeWidth={2} />
+      </g>
+    ),
+  },
+  consul: {
+    ratio: 1.18,
+    accent: "blue",
+    tags: "diplomat, consul, ambassador with bicorne hat and embroidered collar (early 19th century)",
+    render: (f) => (
+      <g>
+        <Bust
+          f={f}
+          coat={f.accent}
+          collar={
+            <g>
+              <path d="M36 78 L50 94 L64 78" fill="#FFFFFF" stroke={f.ink} strokeWidth={2} />
+              <path d="M26 84 C30 92 36 96 42 98 M74 84 C70 92 64 96 58 98" fill="none" stroke={C.ochre} strokeWidth={4} />
+            </g>
+          }
+        />
+        <path d="M14 34 C28 10 72 10 86 34 C68 27 32 27 14 34 Z" fill={f.dark} stroke={f.ink} strokeWidth={sw} strokeLinejoin="round" />
+        <circle cx={50} cy={22} r={5} fill="#FFFFFF" stroke={f.ink} strokeWidth={2} />
+      </g>
+    ),
+  },
+  fan: {
+    ratio: 1.15,
+    accent: "ochre",
+    tags: "hand fan, fly whisk (chasse-mouches), the 1827 fan affair",
+    render: (f) => (
+      <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
+        <path d="M50 70 L8 34 C24 6 76 6 92 34 Z" fill={f.accent} />
+        {[-56, -36, -18, 0, 18, 36, 56].map((a) => (
+          <path key={a} d="M50 70 V14" transform={`rotate(${a * 0.82} 50 70)`} fill="none" strokeWidth={2} />
+        ))}
+        <path d="M8 34 C24 6 76 6 92 34" fill="none" strokeWidth={sw} />
+        <rect x={45} y={66} width={10} height={48} rx={4} fill={f.dark} />
+        <circle cx={50} cy={70} r={5} fill={f.body} />
       </g>
     ),
   },

@@ -116,5 +116,6 @@ lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la car
 ## Icônes disponibles
 ship steamer chest crate container crown king queen soldier general president worker sailor merchant person crowd fish letter
 scroll cannon swords barrel derrick factory train plane tank castle capitol moneybag coin goldbar wheat anchor flag teapot bomb
-wall fire burst splash compass pin house mountain lock.
+wall fire burst splash compass pin house mountain lock dey janissary consul fan moneybag_f coin_f whiteflag
+(`moneybag_f` / `coin_f` : francs, pour toute histoire avant l'euro hors monde anglophone).
 Une icône manquante s'ajoute dans `remotion/src/components/icons.tsx` (viewBox 100 de large, `ratio`, `accent`, `tags`).

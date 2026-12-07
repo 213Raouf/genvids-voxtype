@@ -1,0 +1,1179 @@
+{
+  "slug": "001-alger-1830-dette-du-ble",
+  "target": "reel",
+  "lang": "fr",
+  "ambient": "drone",
+  "ambient_volume": 0.08,
+  "emphasis": [
+    "blé.",
+    "d'éventail.",
+    "colonisation.",
+    "crédit.",
+    "rien.",
+    "refuse.",
+    "blocus."
+  ],
+  "map": {
+    "projection": "mercator",
+    "borders": [],
+    "compass": [
+      -1.5,
+      39.2
+    ],
+    "lang": "fr"
+  },
+  "places": {
+    "alger": {
+      "at": [
+        3.06,
+        36.784
+      ],
+      "label": "Alger"
+    },
+    "paris": {
+      "at": [
+        2.3522,
+        48.8566
+      ],
+      "label": "Paris"
+    },
+    "istanbul": {
+      "at": [
+        28.9784,
+        41.0082
+      ],
+      "label": "Constantinople"
+    },
+    "frcoast": {
+      "at": [
+        5.2,
+        43.05
+      ]
+    },
+    "baie": {
+      "at": [
+        3.12,
+        36.93
+      ]
+    },
+    "front_est": {
+      "at": [
+        7.4,
+        48.7
+      ]
+    },
+    "front_nord": {
+      "at": [
+        3.3,
+        50.3
+      ]
+    }
+  },
+  "regions": {
+    "regence": {
+      "polygon": [
+        [
+          -2.2,
+          35.1
+        ],
+        [
+          -1.2,
+          35.6
+        ],
+        [
+          0.5,
+          36.2
+        ],
+        [
+          2.0,
+          36.65
+        ],
+        [
+          3.0,
+          36.85
+        ],
+        [
+          4.5,
+          36.95
+        ],
+        [
+          5.7,
+          36.9
+        ],
+        [
+          7.0,
+          37.1
+        ],
+        [
+          8.6,
+          36.95
+        ],
+        [
+          8.3,
+          35.5
+        ],
+        [
+          7.5,
+          34.5
+        ],
+        [
+          6.0,
+          34.0
+        ],
+        [
+          3.0,
+          33.6
+        ],
+        [
+          0.5,
+          33.6
+        ],
+        [
+          -1.5,
+          33.8
+        ],
+        [
+          -1.8,
+          34.6
+        ]
+      ]
+    },
+    "france": {
+      "polygon": [
+        [
+          -4.8,
+          48.4
+        ],
+        [
+          -1.6,
+          48.7
+        ],
+        [
+          1.5,
+          50.9
+        ],
+        [
+          2.6,
+          51.1
+        ],
+        [
+          4.2,
+          49.9
+        ],
+        [
+          5.9,
+          49.5
+        ],
+        [
+          8.2,
+          49.0
+        ],
+        [
+          7.6,
+          47.6
+        ],
+        [
+          6.1,
+          46.2
+        ],
+        [
+          6.8,
+          45.0
+        ],
+        [
+          7.0,
+          44.2
+        ],
+        [
+          5.0,
+          43.3
+        ],
+        [
+          3.2,
+          43.0
+        ],
+        [
+          3.1,
+          42.4
+        ],
+        [
+          1.7,
+          42.5
+        ],
+        [
+          -1.8,
+          43.4
+        ],
+        [
+          -1.2,
+          44.6
+        ],
+        [
+          -1.2,
+          46.2
+        ],
+        [
+          -2.3,
+          47.1
+        ],
+        [
+          -4.5,
+          47.9
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "say": "Une dette de blé. Un coup d'éventail. Et cent trente-deux ans de colonisation.",
+      "camera": {
+        "move": "cut",
+        "center": "alger",
+        "span": 120
+      },
+      "map": [
+        {
+          "kind": "pin",
+          "at": "alger",
+          "label": "Alger",
+          "labelStyle": "tag",
+          "side": "right",
+          "sfx": false
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "wheat",
+          "size": 120,
+          "dx": -150,
+          "dy": -150,
+          "anim": "pop",
+          "until": "s2"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "fan",
+          "size": 130,
+          "dx": 150,
+          "dy": -160,
+          "anim": "shake",
+          "when": "@coup",
+          "until": "s2"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ransom",
+          "text": "132 ANS",
+          "count": true,
+          "pos": "bottom",
+          "sub": "DE COLONISATION",
+          "when": "@cent trente-deux",
+          "landAt": "@cent trente-deux|end",
+          "until": "s2"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "say": "Tout commence à Alger, à la fin du dix-huitième siècle.",
+      "camera": {
+        "move": "glide",
+        "center": "alger",
+        "span": 900
+      },
+      "fig": {
+        "text": "Alger, fin du XVIIIe siècle.",
+        "mark": [
+          "XVIIIe"
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "castle",
+          "size": 90,
+          "dy": -80,
+          "anim": "pop",
+          "when": "@Alger",
+          "until": "s3"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "say": "C'est la capitale d'une Régence de l'Empire ottoman, qui se gouverne seule.",
+      "camera": [
+        {
+          "move": "glide",
+          "fit": [
+            "regence"
+          ],
+          "pad": 0.1
+        },
+        {
+          "move": "fly",
+          "fit": [
+            "regence",
+            "istanbul",
+            [
+              36.5,
+              38.0
+            ]
+          ],
+          "pad": 0.08,
+          "when": "@l'Empire"
+        }
+      ],
+      "map": [
+        {
+          "kind": "region",
+          "region": "regence",
+          "fill": "ochre",
+          "when": "@Régence",
+          "until": "s5"
+        },
+        {
+          "kind": "label",
+          "at": "regence",
+          "text": "Régence d'Alger",
+          "style": "country",
+          "when": "@Régence",
+          "until": "s5"
+        },
+        {
+          "kind": "pin",
+          "at": "istanbul",
+          "label": "Constantinople",
+          "when": "@l'Empire",
+          "until": "s4",
+          "side": "top"
+        },
+        {
+          "kind": "route",
+          "from": "istanbul",
+          "to": "alger",
+          "curve": "arc",
+          "bend": 0.15,
+          "style": "dotted",
+          "color": "red",
+          "draw": 30,
+          "when": "@ottoman",
+          "until": "s4"
+        },
+        {
+          "kind": "label",
+          "at": [
+            32.0,
+            38.7
+          ],
+          "text": "Empire ottoman",
+          "style": "caps",
+          "when": "@ottoman",
+          "until": "s4"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "autonome",
+          "near": "alger",
+          "dx": -60,
+          "dy": 140,
+          "when": "@se gouverne",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "say": "Son chef, élu par la milice des janissaires, s'appelle le dey.",
+      "camera": {
+        "move": "fly",
+        "center": "alger",
+        "span": 60
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "dey",
+          "size": 170,
+          "dy": -170,
+          "anim": "pop",
+          "when": "@Son chef",
+          "until": "s5"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "janissary",
+          "count": 5,
+          "spread": 110,
+          "size": 80,
+          "dy": 90,
+          "anim": "pop",
+          "when": "@milice",
+          "until": "s5"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "le dey",
+          "near": "alger",
+          "dx": 130,
+          "dy": -200,
+          "when": "@le dey",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "say": "En face, la France révolutionnaire est en guerre contre l'Europe. Ses armées ont faim.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "france",
+          "alger"
+        ],
+        "pad": 0.06
+      },
+      "fig": {
+        "text": "La France révolutionnaire.",
+        "mark": [
+          "révolutionnaire."
+        ]
+      },
+      "map": [
+        {
+          "kind": "region",
+          "region": "france",
+          "fill": "blue",
+          "when": "@France"
+        },
+        {
+          "kind": "icon",
+          "at": "front_est",
+          "icon": "swords",
+          "size": 80,
+          "anim": "shake",
+          "when": "@guerre",
+          "until": "s6"
+        },
+        {
+          "kind": "icon",
+          "at": "front_nord",
+          "icon": "swords",
+          "size": 70,
+          "anim": "shake",
+          "when": "@contre",
+          "until": "s6"
+        },
+        {
+          "kind": "icon",
+          "at": "paris",
+          "icon": "soldier",
+          "count": 3,
+          "spread": 60,
+          "size": 70,
+          "dy": 120,
+          "when": "@armées",
+          "until": "s6"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "la faim",
+          "near": "paris",
+          "dx": 40,
+          "dy": 250,
+          "when": "@faim",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "say": "Deux familles de marchands d'Alger, les Bacri et les Busnach, vendent du blé à la France, à crédit.",
+      "camera": [
+        {
+          "move": "fly",
+          "center": "alger",
+          "span": 300
+        },
+        {
+          "move": "fly",
+          "fit": [
+            "alger",
+            "frcoast"
+          ],
+          "pad": 0.14,
+          "when": "@vendent"
+        }
+      ],
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "merchant",
+          "count": 2,
+          "spread": 70,
+          "size": 100,
+          "dx": 120,
+          "dy": -90,
+          "anim": "pop",
+          "when": "@marchands",
+          "until": "s8"
+        },
+        {
+          "kind": "route",
+          "from": "alger",
+          "to": "frcoast",
+          "curve": "arc",
+          "bend": 0.12,
+          "style": "dashed",
+          "color": "ochre",
+          "traveler": "ship",
+          "draw": 50,
+          "when": "@vendent",
+          "until": "s9",
+          "label": "blé"
+        },
+        {
+          "kind": "icon",
+          "at": "frcoast",
+          "icon": "wheat",
+          "size": 90,
+          "dx": -130,
+          "dy": -30,
+          "anim": "drop",
+          "when": "@blé",
+          "until": "s8"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "Bacri & Busnach",
+          "near": "alger",
+          "dx": 60,
+          "dy": -250,
+          "when": "@Bacri",
+          "until": "@vendent"
+        },
+        {
+          "kind": "stamp",
+          "text": "À CRÉDIT",
+          "color": "red",
+          "rot": -6,
+          "when": "@crédit",
+          "pos": [
+            600,
+            820
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "say": "Et c'est le dey lui-même qui leur avance l'argent.",
+      "camera": {
+        "move": "glide",
+        "center": "alger",
+        "span": 420
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "dey",
+          "size": 150,
+          "dx": -140,
+          "dy": -90,
+          "anim": "pop",
+          "when": "@dey",
+          "until": "s8"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "moneybag_f",
+          "size": 80,
+          "dx": -10,
+          "dy": -40,
+          "anim": "drop",
+          "when": "@avance",
+          "until": "s8"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "say": "La France promet de payer. Puis repousse, encore et encore.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "paris",
+          "alger"
+        ],
+        "pad": 0.12
+      },
+      "map": [
+        {
+          "kind": "pin",
+          "at": "paris",
+          "label": "Paris",
+          "labelStyle": "tag",
+          "when": "@France"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "paper",
+          "title": "Dette de la France",
+          "lines": [
+            "Blé livré à crédit",
+            "Paiement promis"
+          ],
+          "pos": "bottom-left",
+          "rot": 3,
+          "when": "@promet"
+        },
+        {
+          "kind": "stamp",
+          "text": "REPORTÉ",
+          "pos": [
+            700,
+            620
+          ],
+          "color": "red",
+          "rot": -8,
+          "when": "@repousse"
+        },
+        {
+          "kind": "stamp",
+          "text": "REPORTÉ",
+          "pos": [
+            740,
+            800
+          ],
+          "color": "red",
+          "rot": 7,
+          "when": "@et encore"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "say": "Vingt ans plus tard, la facture atteint près de quatorze millions de francs.",
+      "camera": {
+        "move": "fly",
+        "center": "paris",
+        "span": 1500
+      },
+      "fig": {
+        "text": "Vingt ans plus tard.",
+        "mark": [
+          "Vingt",
+          "ans"
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "paris",
+          "icon": "scroll",
+          "size": 100,
+          "dx": -130,
+          "dy": -60,
+          "anim": "pop",
+          "when": "@facture",
+          "until": "s11"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "ransom",
+          "text": "14 MILLIONS",
+          "count": true,
+          "pos": "bottom",
+          "sub": "DE FRANCS, ENVIRON",
+          "when": "@quatorze",
+          "landAt": "@quatorze millions|end",
+          "until": "@coupe en deux|end",
+          "size": 92
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "say": "Paris la coupe en deux : sept millions, votés en 1820.",
+      "camera": {
+        "move": "glide",
+        "center": "paris",
+        "span": 1350,
+        "rotate": -1
+      },
+      "fig": {
+        "text": "Paris, 1820.",
+        "mark": [
+          "1820."
+        ]
+      },
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "÷ 2",
+          "pos": [
+            820,
+            700
+          ],
+          "size": 90,
+          "when": "@coupe en deux"
+        },
+        {
+          "kind": "ransom",
+          "text": "7 MILLIONS",
+          "count": true,
+          "pos": "bottom",
+          "sub": "DE FRANCS",
+          "when": "@sept",
+          "landAt": "@sept millions|end",
+          "until": "s11",
+          "size": 96
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "say": "Mais l'argent va aux marchands, et à leurs créanciers.",
+      "camera": {
+        "move": "glide",
+        "center": "paris",
+        "span": 1250,
+        "rotate": 1
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "paris",
+          "icon": "coin_f",
+          "count": 5,
+          "spread": 80,
+          "size": 60,
+          "dy": 60,
+          "anim": "drop",
+          "when": "@l'argent",
+          "until": "s12"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "figure",
+          "icon": "merchant",
+          "pos": "left",
+          "size": 220,
+          "label": "MARCHANDS",
+          "when": "@marchands"
+        },
+        {
+          "kind": "figure",
+          "icon": "crowd",
+          "pos": "right",
+          "size": 220,
+          "label": "CRÉANCIERS",
+          "when": "@créanciers"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "say": "Le dey, qui avait avancé les fonds, ne touche rien.",
+      "camera": {
+        "move": "fly",
+        "center": "alger",
+        "span": 250
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "dey",
+          "size": 190,
+          "dy": -140,
+          "anim": "pop",
+          "when": "@Le dey",
+          "until": "s13"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "stamp",
+          "text": "RIEN",
+          "pos": "bottom",
+          "color": "red",
+          "rot": -5,
+          "size": 104,
+          "when": "@rien"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "say": "Avril 1827. Le dey Hussein reçoit le consul de France, Pierre Deval.",
+      "camera": [
+        {
+          "move": "fly",
+          "center": "alger",
+          "span": 30
+        },
+        {
+          "move": "glide",
+          "center": "alger",
+          "span": 22,
+          "rotate": 1,
+          "when": "@consul"
+        }
+      ],
+      "fig": {
+        "text": "Alger, avril 1827.",
+        "mark": [
+          "avril",
+          "1827."
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "dey",
+          "size": 190,
+          "dx": -170,
+          "dy": -150,
+          "anim": "pop",
+          "label": "Hussein Dey",
+          "when": "@Hussein",
+          "until": "s17"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "consul",
+          "size": 180,
+          "dx": 170,
+          "dy": -150,
+          "anim": "pop",
+          "flip": true,
+          "label": "Pierre Deval",
+          "when": "@consul",
+          "until": "s17"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "say": "Il réclame son argent, et une réponse du roi à ses lettres.",
+      "camera": {
+        "move": "glide",
+        "center": "alger",
+        "span": 26,
+        "rotate": -1
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "moneybag_f",
+          "size": 80,
+          "dx": -170,
+          "dy": -330,
+          "anim": "drop",
+          "when": "@argent",
+          "until": "s15"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "letter",
+          "count": 3,
+          "spread": 60,
+          "size": 60,
+          "dx": -20,
+          "dy": 110,
+          "anim": "pop",
+          "when": "@lettres",
+          "until": "s16"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "et le roi ?",
+          "near": "alger",
+          "dx": -120,
+          "dy": 230,
+          "when": "@réponse du roi"
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "say": "Le consul répond que le roi ne peut pas lui répondre.",
+      "camera": {
+        "move": "glide",
+        "center": "alger",
+        "span": 20,
+        "rotate": 1
+      },
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "pas de réponse",
+          "near": "alger",
+          "dx": 120,
+          "dy": 200,
+          "color": "red",
+          "underline": true,
+          "when": "@ne peut pas"
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "say": "Furieux, le dey le frappe avec son chasse-mouches : c'est le coup d'éventail.",
+      "camera": [
+        {
+          "move": "glide",
+          "center": "alger",
+          "span": 18
+        },
+        {
+          "move": "cut",
+          "center": "alger",
+          "span": 14,
+          "rotate": 2,
+          "when": "@frappe"
+        }
+      ],
+      "fig": {
+        "text": "Le « coup d'éventail ».",
+        "mark": [
+          "d'éventail"
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "fan",
+          "size": 150,
+          "dx": -10,
+          "dy": -230,
+          "anim": "shake",
+          "when": "@frappe",
+          "until": "s17"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "burst",
+          "size": 110,
+          "dx": 90,
+          "dy": -170,
+          "anim": "pop",
+          "when": "@frappe|+4",
+          "until": "s17"
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "say": "Pour Paris, c'est une insulte au roi. La France exige des excuses publiques.",
+      "camera": {
+        "move": "fly",
+        "fit": [
+          "paris",
+          "alger"
+        ],
+        "pad": 0.12
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "paris",
+          "icon": "crown",
+          "size": 90,
+          "dy": -80,
+          "anim": "pop",
+          "when": "@insulte",
+          "until": "s18"
+        },
+        {
+          "kind": "arrow",
+          "from": "paris",
+          "to": "alger",
+          "color": "red",
+          "bend": 0.2,
+          "when": "@exige",
+          "until": "s18"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "note",
+          "text": "insulte !",
+          "near": "paris",
+          "dx": 140,
+          "dy": 40,
+          "color": "red",
+          "when": "@insulte"
+        },
+        {
+          "kind": "paper",
+          "title": "Paris exige",
+          "lines": [
+            "Des excuses publiques"
+          ],
+          "pos": "bottom-right",
+          "rot": -3,
+          "when": "@excuses"
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "say": "Le dey refuse.",
+      "camera": {
+        "move": "fly",
+        "center": "alger",
+        "span": 200
+      },
+      "overlays": [
+        {
+          "kind": "stamp",
+          "text": "REFUSÉ",
+          "pos": "center",
+          "color": "red",
+          "rot": -7,
+          "size": 104,
+          "when": "@refuse"
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "say": "En juin 1827, la flotte française ferme le port d'Alger : c'est le blocus.",
+      "camera": {
+        "move": "glide",
+        "center": [
+          3.08,
+          36.86
+        ],
+        "span": 75
+      },
+      "fig": {
+        "text": "Juin 1827 : le blocus.",
+        "mark": [
+          "blocus."
+        ]
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "baie",
+          "icon": "ship",
+          "count": 5,
+          "spread": 190,
+          "size": 90,
+          "dy": -50,
+          "anim": "bob",
+          "when": "@flotte",
+          "until": "s20"
+        },
+        {
+          "kind": "line",
+          "points": [
+            [
+              2.9,
+              36.86
+            ],
+            [
+              3.02,
+              36.94
+            ],
+            [
+              3.16,
+              36.96
+            ],
+            [
+              3.3,
+              36.89
+            ]
+          ],
+          "style": "front",
+          "color": "red",
+          "width": 5,
+          "when": "@ferme",
+          "until": "s20"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "lock",
+          "size": 90,
+          "dx": -70,
+          "dy": 90,
+          "anim": "pop",
+          "when": "@ferme",
+          "until": "s20"
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "say": "Une dette de blé. Un coup d'éventail. Il ne manque plus que la flotte.",
+      "camera": {
+        "move": "glide",
+        "center": "alger",
+        "span": 120
+      },
+      "map": [
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "wheat",
+          "size": 120,
+          "dx": -150,
+          "dy": -150,
+          "anim": "pop",
+          "when": "@blé"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "fan",
+          "size": 130,
+          "dx": 150,
+          "dy": -160,
+          "anim": "shake",
+          "when": "@d'éventail"
+        },
+        {
+          "kind": "icon",
+          "at": "alger",
+          "icon": "ship",
+          "size": 120,
+          "dy": -300,
+          "anim": "bob",
+          "when": "@la flotte"
+        }
+      ]
+    }
+  ]
+}

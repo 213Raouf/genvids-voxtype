@@ -2,7 +2,7 @@
 
 Usage:
   python3 scripts/produce.py <slug> --stills   # timeline + checks + QA stills and contact sheets
-  python3 scripts/produce.py <slug>            # same checks, then the final MP4 (run it in the background)
+  python3 scripts/produce.py <slug>            # same checks, then the final MP4 at -14 LUFS (run it in the background)
 The voice must exist first (tts_local.py or the ElevenLabs import through tts.py): it is never regenerated here.
 """
 from __future__ import annotations
@@ -36,6 +36,7 @@ def main() -> None:
         step("qa_stills.py", slug)
     else:
         step("render.py", slug)
+        step("loudnorm.py", slug)  # the render comes out near -23 LUFS; Shorts / Reels / TikTok expect -14
 
 
 if __name__ == "__main__":

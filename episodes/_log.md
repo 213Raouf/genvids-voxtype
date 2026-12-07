@@ -11,3 +11,14 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   des polygones par boîte lon/lat ; les icônes dispersées au hasard s'empilaient → dispersion en tournesol ; une région ocre
   en plein cadre écrase les plans de port → la faire partir avant (`until`).
 - À faire : la vraie voix (Kokoro, environnement avec Hugging Face), puis valider le rythme à l'oreille.
+
+## Série Alger 1830 (français, voix ElevenLabs « Ilyass » `jpofSqItAIlT4TLP5CrK`, reels ≈ 90 s)
+- 001-alger-1830-dette-du-ble : 88,1 s ; 002-alger-1830-le-blocus : 95,1 s ; 003 en attente du quota (18 décembre).
+- Première série en français : `lang: fr`, nombres en lettres dans la narration, « Charles dix » envoyé à la voix.
+- Carte historique : `borders: []` (pas de frontières modernes), Régence d'Alger et France métropolitaine en polygones
+  dessinés à la main (la « France » de Natural Earth inclut la Guyane).
+- Leçons : ElevenLabs laisse déjà des blancs ≈ 0,3 s → silences allongés ligne par ligne dans `delivery.json` ; `voice_pauses
+  --target` ralentissait la voix → `--tempo 1.0` ; tailles des tampons en px (pas un facteur) ; `landAt` vise le mot du
+  nombre (« @Deux|end ») ; les icônes à `spread` gardent leur écart en px quand la caméra dézoome (recouvrent les étiquettes) ;
+  un pin dont le lieu est dit doit être là au moment du mot. Le rendu sort à ≈ -23,6 LUFS → `scripts/loudnorm.py` (-14).
+- Icônes ajoutées : dey, janissary, consul, fan, moneybag_f, coin_f, whiteflag.

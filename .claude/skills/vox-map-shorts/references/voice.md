@@ -26,9 +26,16 @@ python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael --speed 1
    `python3 scripts/tts.py <slug> --import episodes/<slug>/build/voice.mp3 --words episodes/<slug>/build/words.json`.
 5. **Jeu de voix** : ElevenLabs lit tout d'une traite, sans le drop ni les silences de `delivery.json`. Les ajouter après coup,
    sans toucher aux mots, avant l'import :
-   `python3 scripts/voice_pauses.py <slug> episodes/<slug>/build/voice_raw.mp3 episodes/<slug>/build/words_raw.json --target 90`
-   (coupe au milieu de chaque blanc entre deux lignes et le prolonge jusqu'à la pause du rôle ; `--target` ajuste le tempo
-   dans 0,92-1,12, hauteur conservée), puis l'import avec les `voice.mp3` / `words.json` produits.
+   `python3 scripts/voice_pauses.py <slug> episodes/<slug>/build/voice_raw.mp3 episodes/<slug>/build/words_raw.json --tempo 1.0`
+   (coupe au milieu de chaque blanc entre deux lignes et le prolonge jusqu'à la pause du rôle), puis l'import avec les
+   `voice.mp3` / `words.json` produits. `--target 90` ajuste le tempo dans 0,92-1,12 (hauteur conservée) : à éviter quand la
+   voix est déjà au bon débit, il la ralentit (0,957 vu sur la série Alger 1830).
+   ElevenLabs laisse déjà ~0,3 s entre deux phrases : les silences des rôles par défaut sont trop courts pour s'entendre avant
+   une révélation. Les allonger ligne par ligne dans `delivery.json` : `"lines": {"12": {"beat": "turn", "delivery": {"pause_before": 0.6}}}` (0,45-0,65 s
+   avant un tournant, `pause_after` 0,2 après la chute).
+6. **Prononciation** : un mot que la voix risque de mal lire s'envoie réécrit dans le texte de la génération (« Charles dix »
+   pour « Charles X ») ; `narration.txt` et les sous-titres gardent la graphie normale, l'alignement interpole le mot qui
+   diffère.
 
 **Narration en français** : `"lang": "fr"` dans le storyboard (et `map.lang`). Les nombres s'écrivent en toutes lettres dans
 `narration.txt` (« quatorze millions de francs ») sauf les années ; les accents et les « : » isolés sont gérés par l'alignement,

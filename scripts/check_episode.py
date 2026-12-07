@@ -195,13 +195,21 @@ def check_timing(sb: dict, ep: dict) -> None:
     last15 = total - 15 * FPS
     pl = ep.get("places", {})
 
+    def lonlat(v):
+        """A place id or a [lon, lat] pair -> (lon, lat), or None (region id)."""
+        if isinstance(v, (list, tuple)) and len(v) == 2:
+            return float(v[0]), float(v[1])
+        return tuple(pl[v]["at"]) if v in pl else None
+
     def far_from(v, seen) -> bool:
-        if v not in pl:
+        p = lonlat(v)
+        if p is None:
             return v not in seen
-        lo, la = pl[v]["at"]
+        lo, la = p
         for u in seen:
-            if u in pl:
-                lo2, la2 = pl[u]["at"]
+            q = lonlat(u)
+            if q is not None:
+                lo2, la2 = q
                 if math.hypot((lo - lo2) * math.cos(math.radians((la + la2) / 2)), la - la2) * 111 < 300:
                     return False
         return True
@@ -209,6 +217,7 @@ def check_timing(sb: dict, ep: dict) -> None:
     seen: set = set()
     for k in sorted(ep["camera"], key=lambda k: k["at"]):
         for v in k.get("fit", []) + ([k["center"]] if "center" in k else []):
+            v = tuple(v) if isinstance(v, list) else v
             if k["at"] >= last15 and dur > 30 and far_from(v, seen):
                 W(f"[fin] nouveau lieu « {v} » à {k['at'] / FPS:.1f} s : rien de neuf dans les 15 dernières secondes")
             seen.add(v)
