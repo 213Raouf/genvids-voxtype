@@ -21,7 +21,14 @@
       -1.5,
       39.2
     ],
-    "lang": "fr"
+    "lang": "fr",
+    "relief": [
+      "med_z6",
+      "provence_z8",
+      "maghreb_z8",
+      "alger_z10",
+      "alger_z12"
+    ]
   },
   "places": {
     "alger": {

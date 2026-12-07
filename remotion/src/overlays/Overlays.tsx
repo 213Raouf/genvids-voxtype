@@ -7,6 +7,7 @@ import { C, ELITE, EASE, ENGRAVED, MARKER, RANSOM_FONTS, SERIF, TYPE, clamp, ran
 import type { FigOverlay, FigureOverlay, GeoRef, NoteOverlay, Overlay, PaperOverlay, RansomOverlay, StampOverlay } from "../types";
 import { IconArt } from "../components/icons";
 import { lifeAlpha } from "../map/Annotations";
+import { Tableau } from "../tableaux/Tableau";
 
 type Ctx = { frame: number; step: number; L: Layout; near: (ref: GeoRef) => [number, number] };
 
@@ -324,7 +325,8 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
     <div style={{ position: "absolute", inset: 0 }}>
       {overlays.map((o) => {
         // the FIG card is replaced by the next one: no fade, a hard cut like a new sheet laid on top
-        const a = o.kind === "fig" ? (frame >= o.t0 && frame < o.t1 ? 1 : 0) : lifeAlpha(frame, o.t0, o.t1);
+        // the FIG card and the tableau (it animates its own entrance and exit) are cut in and out
+        const a = o.kind === "fig" || o.kind === "tableau" ? (frame >= o.t0 && frame < o.t1 ? 1 : 0) : lifeAlpha(frame, o.t0, o.t1);
         if (a <= 0) return null;
         let el: React.ReactNode = null;
         if (o.kind === "fig") el = <Fig o={o} c={c} />;
@@ -333,6 +335,7 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
         else if (o.kind === "stamp") el = <Stamp o={o} c={c} />;
         else if (o.kind === "paper") el = <Paper o={o} c={c} />;
         else if (o.kind === "figure") el = <Figure o={o} c={c} />;
+        else if (o.kind === "tableau") el = <Tableau o={o} frame={frame} L={L} />;
         return (
           <div key={o.id} style={{ position: "absolute", inset: 0, opacity: a }}>
             {el}

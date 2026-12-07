@@ -20,7 +20,14 @@
       -1.5,
       39.2
     ],
-    "lang": "fr"
+    "lang": "fr",
+    "relief": [
+      "med_z6",
+      "provence_z8",
+      "maghreb_z8",
+      "alger_z10",
+      "alger_z12"
+    ]
   },
   "places": {
     "alger": {
@@ -841,38 +848,29 @@
           "when": "@consul"
         }
       ],
-      "fig": {
-        "text": "Alger, avril 1827.",
-        "mark": [
-          "avril",
-          "1827."
-        ]
-      },
-      "map": [
+      "overlays": [
         {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "dey",
-          "size": 190,
-          "dx": -170,
-          "dy": -150,
-          "anim": "pop",
-          "label": "Hussein Dey",
-          "when": "@Hussein",
-          "until": "s17"
+          "kind": "tableau",
+          "art": "audience1827",
+          "when": "@Le dey",
+          "until": "@Pour Paris|+12",
+          "cues": {
+            "hussein": "@Hussein",
+            "deval": "@consul",
+            "ask": "@Il réclame",
+            "answer": "@Le consul répond",
+            "rage": "@Furieux",
+            "strike": "@frappe",
+            "title": "@c'est le coup"
+          }
         },
         {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "consul",
-          "size": 180,
-          "dx": 170,
-          "dy": -150,
-          "anim": "pop",
-          "flip": true,
-          "label": "Pierre Deval",
-          "when": "@consul",
-          "until": "s17"
+          "kind": "fig",
+          "text": "Alger, avril 1827.",
+          "mark": [
+            "avril",
+            "1827."
+          ]
         }
       ]
     },
@@ -885,39 +883,12 @@
         "span": 26,
         "rotate": -1
       },
-      "map": [
-        {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "moneybag_f",
-          "size": 80,
-          "dx": -170,
-          "dy": -330,
-          "anim": "drop",
-          "when": "@argent",
-          "until": "s15"
-        },
-        {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "letter",
-          "count": 3,
-          "spread": 60,
-          "size": 60,
-          "dx": -20,
-          "dy": 110,
-          "anim": "pop",
-          "when": "@lettres",
-          "until": "s16"
-        }
-      ],
       "overlays": [
         {
           "kind": "note",
           "text": "et le roi ?",
-          "near": "alger",
-          "dx": -120,
-          "dy": 230,
+          "pos": "bottom-left",
+          "dy": 60,
           "when": "@réponse du roi"
         }
       ]
@@ -935,9 +906,8 @@
         {
           "kind": "note",
           "text": "pas de réponse",
-          "near": "alger",
-          "dx": 120,
-          "dy": 200,
+          "pos": "bottom-left",
+          "dy": 60,
           "color": "red",
           "underline": true,
           "when": "@ne peut pas"
@@ -965,32 +935,9 @@
         "text": "Le « coup d'éventail ».",
         "mark": [
           "d'éventail"
-        ]
-      },
-      "map": [
-        {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "fan",
-          "size": 150,
-          "dx": -10,
-          "dy": -230,
-          "anim": "shake",
-          "when": "@frappe",
-          "until": "s17"
-        },
-        {
-          "kind": "icon",
-          "at": "alger",
-          "icon": "burst",
-          "size": 110,
-          "dx": 90,
-          "dy": -170,
-          "anim": "pop",
-          "when": "@frappe|+4",
-          "until": "s17"
-        }
-      ]
+        ],
+        "when": "@c'est le coup"
+      }
     },
     {
       "id": "s17",

@@ -10,6 +10,7 @@ import { C, rand, tone } from "../theme";
 import type { MapSpec, RegionLayer } from "../types";
 import { countryBorders, land, landIn, landMin, stateBorders, type Detail } from "./geo";
 import { PLATE, type Geo, type Screen, type View } from "./camera";
+import { drawRelief, useReliefImages } from "./relief";
 
 // Water lines skip the islands that are small at this scale (buckets keep the path cache small).
 const ISLAND_KM2 = [30000, 3000, 300, 0];
@@ -90,6 +91,7 @@ export const BaseMap: React.FC<{
   const patterns = useRef<Patterns | null>(null);
   const specKey = useMemo(() => JSON.stringify({ p: spec.projection, r: spec.rotate, pa: spec.parallels }), [spec]);
   const path = useMemo(() => geoPath(geo.proj as GeoProjection), [geo]);
+  const reliefImgs = useReliefImages(spec.reliefLayers);
 
   useLayoutEffect(() => {
     const cv = ref.current;
@@ -211,6 +213,12 @@ export const BaseMap: React.FC<{
       ctx.lineWidth = px(2.2);
       ctx.stroke(rp);
       ctx.restore();
+    }
+
+    // 5b. engraved relief (hachures + shadows), over the land and the painted regions, under borders and coast
+    if (spec.reliefLayers?.length) {
+      ctx.setTransform(...screen.m);
+      drawRelief(ctx, spec.reliefLayers, reliefImgs, view, screen, landP, spec.reliefOpacity ?? 1);
     }
 
     // 6. borders (dashed), states if asked

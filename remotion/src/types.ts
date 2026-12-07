@@ -20,7 +20,12 @@ export type MapSpec = {
   lang?: "en" | "fr"; // language of the base decorations (ocean names, cartouche header); default "en"
   // old-map title box: pinned to a sea spot ("at", kept inside the safe area) or fixed on screen; t1 = frame it leaves
   cartouche?: { at?: GeoRef; title: string; sub?: string; t0?: number; t1?: number } | null;
+  relief?: string[]; // engraved relief layers, coarse to fine (scripts/make_relief.py names: "med_z6", "maghreb_z8"...)
+  reliefOpacity?: number; // default 1
+  reliefLayers?: ReliefLayer[]; // filled by build_timeline.py from public/relief/<name>.json
 };
+
+export type ReliefLayer = { name: string; src: string; size: [number, number]; plate: [number, number, number, number] };
 
 export type Place = { at: LonLat; label?: string };
 
@@ -183,7 +188,9 @@ export type PaperOverlay = Life & {
   stamp?: string;
 };
 export type FigureOverlay = Life & { kind: "figure"; icon: string; pos?: [number, number] | string; size?: number; label?: string; rot?: number; flip?: boolean };
-export type Overlay = FigOverlay | NoteOverlay | RansomOverlay | StampOverlay | PaperOverlay | FigureOverlay;
+// a drawn historical scene (remotion/src/tableaux): full frame, own camera, characters keyed on cues (absolute frames)
+export type TableauOverlay = Life & { kind: "tableau"; art: string; cues?: Record<string, number> };
+export type Overlay = FigOverlay | NoteOverlay | RansomOverlay | StampOverlay | PaperOverlay | FigureOverlay | TableauOverlay;
 
 export type SceneInfo = { id: string; from: number; dur: number; say: string };
 export type SfxCue = { src: string; at: number; vol?: number };

@@ -21,20 +21,21 @@ import difflib
 import math
 import re
 import shutil
+import subprocess
 import sys
 
-from common import FPS, SFX_DIR, frame_size, ep_dir, master_text, narration, narration_lines, is_punct, norm_text, pub_dir, read_json, split_words, write_json
+from common import FPS, ROOT, SFX_DIR, frame_size, ep_dir, master_text, narration, narration_lines, is_punct, norm_text, pub_dir, read_json, split_words, write_json
 
 TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
 LAYER_KINDS = PERSIST | {"icon", "arrow", "circle"}
-OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure"}
+OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau"}
 # default sound of each item (name, volume); "splash" icons use the splash sound
 SOUND = {
     "region": ("marker", 0.35), "route": ("pencil", 0.4), "pin": ("pop", 0.35), "label": None, "zone": ("brush", 0.35),
     "line": ("pencil", 0.4), "icon": ("pop", 0.4), "arrow": ("marker", 0.35), "circle": ("marker", 0.35),
     "fig": ("paper", 0.45), "note": ("marker", 0.3), "ransom": ("snip", 0.45), "stamp": ("stamp", 0.6),
-    "paper": ("paper", 0.5), "figure": ("pop", 0.4),
+    "paper": ("paper", 0.5), "figure": ("pop", 0.4), "tableau": ("paper", 0.5),
 }
 TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt")
 
@@ -283,6 +284,8 @@ def main() -> None:
             for k in ("landAt", "markAt"):
                 if k in item:
                     out[k] = cue(item[k], si, k)
+            if kind == "tableau":  # drawn scene: its animation cues are words of the narration
+                out["cues"] = {k: cue(v, si, f"cues.{k}") for k, v in item.get("cues", {}).items()}
             overlays.append(out)
             add_sound(item.get("sfx"), SOUND.get(kind), t0, si)
         for fx in s.get("sfx", []):
@@ -314,6 +317,15 @@ def main() -> None:
             r["geojson"] = copy_asset(r["geojson"])
         regions[rid] = r
     mp = dict(sb.get("map", {}))
+    if mp.get("relief"):  # engraved relief layers (scripts/make_relief.py), built on first use
+        metas = []
+        for name in mp["relief"]:
+            meta = ROOT / "remotion" / "public" / "relief" / f"{name}.json"
+            if not meta.exists():
+                print(f"[..] relief {name}: building it (scripts/make_relief.py)")
+                subprocess.run([sys.executable, str(ROOT / "scripts" / "make_relief.py"), "--layer", name], check=True)
+            metas.append(read_json(meta))
+        mp["reliefLayers"] = [{k: m[k] for k in ("name", "src", "size", "plate")} for m in metas]
     if mp.get("cartouche"):
         ct = dict(mp["cartouche"])
         ct["t0"] = cue(ct.pop("when", 0), 0, "cartouche when")
