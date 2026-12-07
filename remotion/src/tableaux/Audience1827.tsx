@@ -12,7 +12,7 @@
 //   courtyard of the deys' palace (Gadmer, Archives de la Planete, 1929, CC BY-SA).
 // Cues (all optional): hussein, deval, ask, answer, rage, strike, title.
 import React from "react";
-import { INK, Lines, type P, Shape, W, blink, blob, chain, kf, limb, mid, ramp, talk } from "./art";
+import { INK, Lines, type P, Shape, W, blink, blob, chain, curve, kf, limb, mid, ramp, talk } from "./art";
 import type { Box, TableauScene } from "./registry";
 
 const WORLD: [number, number] = [1600, 1600];
@@ -508,7 +508,7 @@ const Hussein: React.FC<{ p: Pose }> = ({ p }) => {
 
 /** World position of the tip of the whisk (for the impact). */
 const whiskTip = (p: Pose): P => {
-  const S: P = [p.x - 6 + SHOULDER_R[0], 1300 - 290 + SHOULDER_R[1]];
+  const S: P = [p.x - 6 + SHOULDER_R[0], 1300 - 290 + SHOULDER_R[1]]; // standing pose
   const j = arm(S, p.a1, p.a2, 96, 88);
   const a = (p.a2 * Math.PI) / 180;
   const l = 14 + 120 * 1.3;
@@ -594,37 +594,52 @@ const Courtier: React.FC<{ x: number; y: number; s?: number; coat: string; turba
   </g>
 );
 
-// impact: ink burst where the whisk lands
-const Impact: React.FC<{ at: P; t: number }> = ({ at, t }) => {
-  if (t <= 0 || t >= 1) return null;
-  const [x, y] = at;
-  const r0 = 14 + t * 34;
-  const r1 = r0 + 42 * (1 - t);
-  const rays = Array.from({ length: 9 }, (_, i) => {
-    const a = (i / 9) * Math.PI * 2 + 0.3;
-    return `M${x + Math.cos(a) * r0},${y + Math.sin(a) * r0} L${x + Math.cos(a) * r1},${y + Math.sin(a) * r1}`;
-  }).join(" ");
-  return <Lines d={rays} w={5 * (1 - t) + 1} o={1 - t * 0.6} />;
+// swish: the arc the plume cuts through the air (three motion lines along its path, no contact)
+const Swish: React.FC<{ pts: P[]; o: number }> = ({ pts, o }) => {
+  if (pts.length < 3 || o <= 0) return null;
+  const lines = [-16, 0, 16].map((off) => {
+    const q = pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)];
+      const b = pts[Math.min(pts.length - 1, i + 1)];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [p[0] - ((b[1] - a[1]) / len) * off, p[1] + ((b[0] - a[0]) / len) * off] as P;
+    });
+    return curve(q.slice(off === 0 ? 0 : 2));
+  });
+  return (
+    <g opacity={o}>
+      {lines.map((d, i) => (
+        <Lines key={i} d={d} w={i === 1 ? 3.2 : 1.8} o={0.75} />
+      ))}
+    </g>
+  );
 };
 
 // ------------------------------------------------------------------------------------------------ the scene
-const STRIKES = [0, 9, 18]; // three blows (Deval's letter: "trois coups"), from the strike cue
-const UP: [number, number] = [168, 192]; // arm raised (upper, forearm)
-const HIT: [number, number] = [96, 90]; // arm out at Deval's face
+// The gesture. Deval wrote of three violent blows with the handle; the dey, to the Grand Vizier, of "two or three
+// light blows"; others say the fly-whisk only cut the air in front of the consul. The tableau shows what every version
+// shares: the dey, standing, flicks his fly-whisk in the consul's face, in contempt, and orders him out. The plume
+// sweeps the air in front of Deval's face, without an impact.
+const FLICKS = [0, 7, 14]; // three flicks of the wrist, from the strike cue
+const WIND: [number, number] = [116, 156]; // whisk raised (upper arm, forearm)
+const SWEEP: [number, number] = [100, 82]; // whisk swept down in front of the consul's face
 const READY: [number, number] = [128, 140];
+const OUT: [number, number] = [100, 96]; // arm out towards the door: "retirez-vous"
+const STAND_X = 1088; // close enough to threaten, too far to touch: the plume stops short of the face
 
-/** Right arm during the blows: wind up, snap down (2 frames), hold, again. */
-const blowArm = (f: number, s: number): [number, number] => {
+/** Right arm during the flicks: wind up, sweep (2 frames), half back, again; then the arm stays out. */
+const flickArm = (f: number, s: number): [number, number] => {
   let a: [number, number] = READY;
-  for (const k of STRIKES) {
+  for (const k of FLICKS) {
     const t = f - (s + k);
-    if (t < -6) break;
-    if (t < 0) a = [kf(t, [[-6, k ? HIT[0] : READY[0]], [-1, UP[0]]]), kf(t, [[-6, k ? HIT[1] : READY[1]], [-1, UP[1]]])];
-    else if (t < 2) a = [kf(t, [[0, UP[0]], [2, HIT[0]]]), kf(t, [[0, UP[1]], [2, HIT[1]]])];
-    else a = HIT;
+    if (t < -3) break;
+    const from = k ? SWEEP : READY;
+    if (t < 0) a = [kf(t, [[-3, from[0]], [0, WIND[0]]]), kf(t, [[-3, from[1]], [0, WIND[1]]])];
+    else if (t < 2) a = [kf(t, [[0, WIND[0]], [2, SWEEP[0]]]), kf(t, [[0, WIND[1]], [2, SWEEP[1]]])];
+    else a = SWEEP;
   }
-  const last = s + STRIKES[STRIKES.length - 1] + 6;
-  if (f > last) a = [kf(f, [[last, HIT[0]], [last + 18, 112]]), kf(f, [[last, HIT[1]], [last + 18, 120]])];
+  const last = s + FLICKS[FLICKS.length - 1] + 3;
+  if (f > last) a = [kf(f, [[last, SWEEP[0]], [last + 10, OUT[0]]]), kf(f, [[last, SWEEP[1]], [last + 10, OUT[1]]])];
   return a;
 };
 
@@ -636,12 +651,12 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
   const answer = c("answer");
   // he rises on "Furieux" (drawings on twos), then steps towards the consul
   const rise = f >= rage + 8 ? 1 : 0;
-  const x = kf(f, [[rage + 8, 1110], [rage + 20, 1110], [strike - 8, 1044]]);
+  const x = kf(f, [[rage + 8, 1110], [rage + 20, 1110], [strike - 8, STAND_X]]);
   const askT = kf(f, [[ask, 0], [ask + 8, 1], [answer - 6, 1], [answer + 2, 0]]);
   let a: [number, number];
   if (!rise) a = [kf(askT, [[0, 22], [1, 52]]), kf(askT, [[0, -78], [1, 96]])]; // whisk across the lap -> pointed at the consul
   else if (f < strike - 6) a = [kf(f, [[rage + 8, 60], [rage + 16, READY[0]]]), kf(f, [[rage + 8, 70], [rage + 16, READY[1]]])];
-  else a = blowArm(f, strike);
+  else a = flickArm(f, strike);
   const angry = kf(f, [[answer, 0], [answer + 20, 0.35], [rage - 2, 0.35], [rage + 4, 1]]);
   const pose: Pose = {
     rise,
@@ -653,12 +668,12 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
     mouth: Math.max(talk(f, ask, answer - 6, 1), talk(f, rage + 2, rage + 16, 3) * 1.2),
     anger: angry,
     eyes: blink(f, 11),
-    lean: rise ? kf(f, [[strike - 6, 0], [strike, 6]]) : 0,
+    lean: rise ? kf(f, [[strike - 6, 0], [strike, 4]]) : 0,
   };
-  // the consul: he answers with a small open gesture, then shields his face and recoils at each blow
+  // the consul: he answers with a small open gesture; at each flick he starts back, then stands stiff, offended
   let recoil = 0;
-  if (f >= strike) for (const k of STRIKES) recoil = Math.max(recoil, kf(f - (strike + k), [[0, 0], [2, 1], [10, 0.4]]));
-  const shield = kf(f, [[strike - 3, 0], [strike + 2, 1]]);
+  if (f >= strike) for (const k of FLICKS) recoil = Math.max(recoil, kf(f - (strike + k), [[0, 0], [2, 0.55], [7, 0.25]]));
+  const shield = kf(f, [[strike - 2, 0], [strike + 3, 0.55]]);
   const gest = kf(f, [[answer, 0], [answer + 10, 1], [rage - 4, 1], [rage + 4, 0]]);
   const dpose: DPose = {
     mouth: talk(f, answer, rage - 8, 2),
@@ -666,11 +681,22 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
     f1: kf(shield, [[0, kf(gest, [[0, -6], [1, -34]])], [1, -150]]),
     f2: kf(shield, [[0, kf(gest, [[0, -14], [1, -96]])], [1, -178]]),
     eyes: blink(f, 47),
-    flinch: recoil,
+    flinch: recoil > 0.45 ? 0.5 : recoil,
     hand: "open",
   };
-  const impacts = STRIKES.map((k) => (f - (strike + k + 2)) / 9);
-  const tip = whiskTip({ ...pose, a1: HIT[0], a2: HIT[1], x: 1044 });
+  // the arc of the current sweep (from the wind-up to the end of the sweep), fading for 4 frames after it
+  let swish: { pts: P[]; o: number } = { pts: [], o: 0 };
+  if (rise)
+    for (const q of FLICKS) {
+      const t = f - (strike + q);
+      if (t < 0 || t > 5) continue;
+      const pts: P[] = [];
+      for (let g = 0; g <= Math.min(t, 2); g += 0.25) {
+        const ag = flickArm(strike + q + g, strike);
+        pts.push(whiskTip({ ...pose, a1: ag[0], a2: ag[1] }));
+      }
+      swish = { pts, o: t <= 2 ? 1 : 1 - (t - 2) / 3.5 };
+    }
   return (
     <g>
       <Background />
@@ -683,9 +709,7 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
       <path d="M520,1300 L1000,1300 L1120,1600 L360,1600 Z" fill="#FFF4CF" opacity={0.18} style={{ mixBlendMode: "screen" }} />
       <Deval p={dpose} />
       <Hussein p={pose} />
-      {impacts.map((t, i) => (
-        <Impact key={i} at={tip} t={t} />
-      ))}
+      <Swish pts={swish.pts} o={swish.o} />
       {/* foreground: the edge of a column, for depth */}
       <g>
         <rect x={1548} y={0} width={60} height={1600} fill="#3A2A1C" />
@@ -738,14 +762,4 @@ const camera = (f: number, cues: Record<string, number>): Box => {
   return box;
 };
 
-const shake = (f: number, cues: Record<string, number>): [number, number] => {
-  const s = cue(cues, "strike");
-  let a = 0;
-  for (const k of STRIKES) {
-    const t = f - (s + k + 2);
-    if (t >= 0 && t < 8) a = Math.max(a, (1 - t / 8) * 14);
-  }
-  return [Math.sin(f * 2.3) * a, Math.cos(f * 3.1) * a * 0.7];
-};
-
-export const audience1827: TableauScene = { world: WORLD, ground: W.lime, camera, shake, tags, Art };
+export const audience1827: TableauScene = { world: WORLD, ground: W.lime, camera, tags, Art };
