@@ -23,7 +23,7 @@ import re
 import shutil
 import sys
 
-from common import FPS, HEIGHT, WIDTH, SFX_DIR, ep_dir, master_text, narration, narration_lines, is_punct, norm_text, pub_dir, read_json, split_words, write_json
+from common import FPS, SFX_DIR, frame_size, ep_dir, master_text, narration, narration_lines, is_punct, norm_text, pub_dir, read_json, split_words, write_json
 
 TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
@@ -339,7 +339,7 @@ def main() -> None:
     amb = sb.get("ambient", "pizz")
     cap = sb.get("captions", {"style": "paper"})
     data = {
-        "slug": slug, "fps": FPS, "width": WIDTH, "height": HEIGHT, "durationInFrames": total,
+        "slug": slug, "fps": FPS, "width": frame_size(sb)[0], "height": frame_size(sb)[1], "durationInFrames": total,
         "voice": f"episodes/{slug}/" + ("voice.mp3" if (pd / "voice.mp3").exists() else "voice.wav"),
         "ambient": sfx_path(amb) if amb else None,
         "ambientVolume": sb.get("ambient_volume", 0.09),

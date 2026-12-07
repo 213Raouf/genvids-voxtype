@@ -1,0 +1,171 @@
+{
+  "lang": "fr",
+  "lines": {
+    "1": {
+      "beat": "hook",
+      "drop": {
+        "silence": 0.7
+      }
+    },
+    "2": {
+      "beat": "context"
+    },
+    "3": {
+      "beat": "context"
+    },
+    "4": {
+      "beat": "setup"
+    },
+    "5": {
+      "beat": "turn"
+    },
+    "6": {
+      "beat": "setup"
+    },
+    "7": {
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.45
+      }
+    },
+    "8": {
+      "beat": "list"
+    },
+    "9": {
+      "beat": "figure"
+    },
+    "10": {
+      "beat": "figure"
+    },
+    "11": {
+      "beat": "turn"
+    },
+    "12": {
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.6
+      }
+    },
+    "13": {
+      "beat": "turn",
+      "delivery": {
+        "pause_before": 0.5
+      }
+    },
+    "14": {
+      "beat": "setup"
+    },
+    "15": {
+      "beat": "setup"
+    },
+    "16": {
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.6
+      }
+    },
+    "17": {
+      "beat": "setup"
+    },
+    "18": {
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.55
+      }
+    },
+    "19": {
+      "beat": "setup",
+      "pause_after": 0.2
+    },
+    "20": {
+      "beat": "close",
+      "delivery": {
+        "pause_before": 0.65
+      }
+    },
+    "21": {
+      "beat": "hook",
+      "drop": {
+        "silence": 0.7
+      }
+    },
+    "22": {
+      "beat": "context"
+    },
+    "23": {
+      "beat": "setup"
+    },
+    "24": {
+      "beat": "turn"
+    },
+    "25": {
+      "beat": "setup"
+    },
+    "26": {
+      "beat": "setup"
+    },
+    "27": {
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.5
+      }
+    },
+    "28": {
+      "beat": "turn",
+      "delivery": {
+        "pause_before": 0.5
+      }
+    },
+    "29": {
+      "beat": "punch"
+    },
+    "30": {
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.6
+      }
+    },
+    "31": {
+      "beat": "punch",
+      "delivery": {
+        "pause_before": 0.45
+      }
+    },
+    "32": {
+      "beat": "bridge",
+      "delivery": {
+        "pause_before": 0.55
+      }
+    },
+    "33": {
+      "beat": "reveal",
+      "delivery": {
+        "pause_before": 0.4
+      }
+    },
+    "34": {
+      "beat": "turn",
+      "delivery": {
+        "pause_before": 0.5
+      }
+    },
+    "35": {
+      "beat": "setup"
+    },
+    "36": {
+      "beat": "figure",
+      "delivery": {
+        "pause_before": 0.5
+      }
+    },
+    "37": {
+      "beat": "setup"
+    },
+    "38": {
+      "beat": "close",
+      "delivery": {
+        "pause_before": 0.65
+      }
+    }
+  }
+}

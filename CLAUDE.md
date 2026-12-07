@@ -37,6 +37,9 @@ monétisable (61-85 s).
   Jamais relancer une génération ElevenLabs pour « réessayer » (chaque appel est facturé).
 - **Second avis Gemini** : `python3 scripts/gemini_review.py <slug> angle|script|plan|stills`, au moment le moins cher,
   jamais en pilote. Clé : secret réseau (cloud) ou `GEMINI_API_KEY` dans `.env` (PC).
+- **Version YouTube d'une série** : `python3 scripts/combine.py <slug> <reel1> <reel2> ... --chapters "A|B|C"` (16:9,
+  voix réutilisées, chapitres) ; retouches du 16:9 dans `episodes/<slug>/patch.json`. Le rendu sort à -14 LUFS
+  (`scripts/loudnorm.py`, enchaîné par `produce.py`).
 - **Sons** : `python3 scripts/sfx_library.py` (procédural, gratuit, sans droits). **Textures papier** : `scripts/make_textures.py`.
 - **Données géo** embarquées : Natural Earth (domaine public) via world-atlas, US Census via us-atlas. Pas de GPL
   (historical-basemaps exclu). `references/geo-data.md`.

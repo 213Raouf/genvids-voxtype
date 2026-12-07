@@ -13,7 +13,16 @@ REMOTION = ROOT / "remotion"
 PUBLIC = REMOTION / "public"
 SFX_DIR = PUBLIC / "sfx"
 FPS = 30
-WIDTH, HEIGHT = 1080, 1920
+WIDTH, HEIGHT = 1080, 1920  # vertical (Shorts / Reels / TikTok), the default
+FORMATS = {"9:16": (1080, 1920), "16:9": (1920, 1080)}
+
+
+def frame_size(storyboard: dict) -> tuple[int, int]:
+    """Frame size from the storyboard's "format": "9:16" (default) or "16:9" (YouTube, e.g. a combined series)."""
+    fmt = storyboard.get("format", "9:16")
+    if fmt not in FORMATS:
+        sys.exit(f"[x] format {fmt!r} unknown ({' | '.join(FORMATS)})")
+    return FORMATS[fmt]
 
 
 def load_env() -> None:

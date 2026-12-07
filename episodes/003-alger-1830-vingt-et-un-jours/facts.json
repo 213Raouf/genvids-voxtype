@@ -358,10 +358,17 @@
       "lat": 40.8518,
       "lon": 14.2681,
       "src": "Wikipedia"
+    },
+    "sidi_khalef": {
+      "name": "Sidi Khalef (plateau et marabout, sortie ouest de Chéraga)",
+      "lat": 36.765,
+      "lon": 2.935,
+      "src": "https://alger-roi.fr/Alger/alger_son_histoire/textes/5_journees_decisives_algerianiste17.htm",
+      "note": "Approximatif : le marabout est « à 1 km environ de Chéragas », le plateau « à la sortie ouest de Chéragas » vers le ravin de Beni Messous, « à deux ou trois kilomètres » du camp de Staouéli (G. Palisser, L'Algérianiste n° 17, 1982, d'après Camps et Valazé). Chéraga : 36,767 N, 2,95 E. Précision ±1 km, suffisante à l'échelle de la carte."
     }
   },
   "todo_places": [
-    "la_calle (El Kala) et sidi_khalef : coordonnées à vérifier au storyboard"
+    "la_calle (El Kala) : vérifiée dans 002 ([8.4405, 36.888])"
   ],
   "visual_notes": [
     "La Régence est peinte d'après la carte de 1795 de l'article Régence d'Alger : contours approximatifs, à dire tels (pas de frontière précise).",

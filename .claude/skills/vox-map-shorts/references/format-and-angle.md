@@ -9,6 +9,19 @@
 | Usage | une idée surprenante, un seul mouvement | une chaîne de 3-4 causes, deux ou trois mouvements |
 `check_episode.py` bloque hors bornes (short ≤ 50 s ; long 61-92 s).
 
+### Séries : reels et version YouTube intégrale
+- **reel** (75-100 s, idéal 80-95) : un épisode d'une série, chacun se comprend seul (hook, drop, boucle finale).
+- **youtube** (16:9, 1920x1080) : les reels d'une série mis bout à bout, sans nouvelle voix :
+  `python3 scripts/combine.py <slug-integrale> <slug1> <slug2> ... --chapters "Titre 1|Titre 2|..."`.
+  Le script joint les voix (blanc de 2,4 s entre deux parties), décale les temps, préfixe les scènes (`p1_`, `p2_`...),
+  met un carton « PARTIE II » en lettres découpées dans chaque blanc, arrête les couches durables d'une partie au chapitre
+  suivant et écrit `chapters.txt` (horodatages pour la description YouTube).
+  Le 16:9 place les choses autrement : relire les planches (`produce.py <slug> --stills`), puis corriger dans
+  `episodes/<slug-integrale>/patch.json` (jamais dans le storyboard généré, réécrit à chaque `combine.py`) :
+  `{"p1_s18": {"overlays.0": {"dy": 200}}}` (fusion dans le N-ième élément) ou `{"p2_s7": {"camera": {...}}}` (remplace).
+  Pièges vus : notes au-dessus d'un lieu (`dy` -300) coupées en haut du cadre 16:9 ; tampons en `pos` qui tombent sur
+  l'étiquette du lieu central.
+
 ## Le test Go/No-Go (écrit dans review.md, section « Go/No-Go »)
 Répondre honnêtement, avant d'écrire le script :
 1. **Mouvement** : quelle chose se déplace, s'étend, se coupe ou se compare dans l'espace ? (une route, une frontière, une zone,

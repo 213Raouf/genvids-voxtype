@@ -1,0 +1,657 @@
+{
+  "topic": "La dette du blé / Trois ans de blocus",
+  "lang": "fr",
+  "convicted": false,
+  "facts": [
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "La Régence d'Alger (1516-1830) est rattachée à l'Empire ottoman mais indépendante de fait (vassalité nominale envers Istanbul) ; elle dure environ trois siècles",
+      "value": "1516-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Statut : 1519 rattachement ottoman ; indépendance de fait à partir de 1659/1711 selon les sources. Dire « rattachée à l'Empire ottoman, mais qui se gouverne seule »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "De 1689 à 1830, le dey est choisi par l'odjak, la milice des janissaires (monarchie élective)",
+      "value": "1689-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ]
+    },
+    {
+      "episodes": [
+        1,
+        2,
+        3
+      ],
+      "claim": "Hussein Dey, dernier dey d'Alger, règne de 1818 à 1830",
+      "value": "1818-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger"
+      ]
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "Dans les années 1790, les maisons de commerce algéroises Bacri et Busnach (familles juives d'origine livournaise) vendent à crédit du blé à la France révolutionnaire pour ses armées ; le dey leur avance les fonds",
+      "value": "années 1790",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "Dates des livraisons selon les sources : 1793-1798 (hfw), 1795-1796 (exp_fr), campagne d'Égypte 1798-1799 (conquete, exp_en). D'où « fin du dix-huitième siècle » et « la France révolutionnaire »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "La créance est évaluée à 13 893 844 francs (près de quatorze millions) ; une commission la ramène à 7 millions (convention du 28 octobre 1819, paiement voté le 24 juillet 1820)",
+      "value": "≈14 millions -> 7 millions ; 1819-1820 ; 14 ; 7 ; 1820",
+      "sources": [
+        "https://shs.cairn.info/histoire-de-la-monarchie-de-juillet--9782262074814-page-25?lang=fr",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "« Vingt ans plus tard » : livraisons des années 1790 -> évaluation de 1819. L'article EN date la commission de 1826 : contredit par Charléty et hfw (1819-1820), on suit ces derniers."
+    },
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "Bacri et Busnach touchent environ 4,5 millions ; le reste est bloqué (Caisse des dépôts, oppositions de leurs créanciers) ; le dey, qui avait avancé les fonds, ne reçoit rien",
+      "value": "4,5 millions ; 0 pour le dey",
+      "sources": [
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair"
+      ]
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "En avril 1827, lors d'une audience, le dey Hussein réclame au consul Pierre Deval l'argent et la réponse du roi à ses lettres ; le consul répond que le roi ne peut lui répondre ; le dey le frappe de son chasse-mouches (« coup d'éventail »)",
+      "value": "avril 1827 ; 1827",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "https://en.wikipedia.org/wiki/Pierre_Deval_(diplomat)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "Date : 29 avril (Deval EN, algerie360) ou 30 avril (conquete, bakri, hfw) : l'écran dit seulement AVRIL 1827. Le geste : « deux ou trois légers coups » selon le dey, au visage selon d'autres ; on dit seulement « le frappe avec son chasse-mouches »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "La France exige des excuses publiques (grands de la Régence à bord d'un navire français, pavillon français sur les forts, salut au canon) ; le dey refuse ; blocus du port d'Alger à partir de juin 1827 (15/16 juin)",
+      "value": "juin 1827",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ]
+    },
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "Colonisation française de l'Algérie : 1830-1962, soit 132 ans ; l'indépendance est proclamée le 5 juillet 1962, jour anniversaire de la capitulation d'Alger du 5 juillet 1830",
+      "value": "132 ans ; 5 juillet 1962 ; 1962",
+      "sources": [
+        "https://cggeneva.mfa.gov.dz/fr/discover-algeria-1/history-of-algeria",
+        "https://orgm.dz/?p=4604",
+        "https://fr.wikipedia.org/wiki/Guerre_d%27Alg%C3%A9rie"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "Le blocus (1827-1830) échoue : de petites embarcations passent de nuit ; il nuit surtout aux marchands français",
+      "value": "1827-1830 ; trois ans",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "En représailles, le dey fait détruire les comptoirs français de l'Est (La Calle / El Kala)",
+      "value": "La Calle",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers",
+        "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/fly-whisk-incident-1827"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "Été 1829 : le vaisseau La Provence (commandant La Bretonnière) entre à Alger sous pavillon parlementaire ; le dey refuse les propositions ; le 3 août 1829, à son départ, les batteries d'Alger tirent plus de 80 coups de canon ; 11 boulets touchent, aucun blessé",
+      "value": "3 août 1829 ; 80 ; 1829",
+      "sources": [
+        "http://algeroisementvotre.free.fr/site0301/regence/regen022.html",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://commons.wikimedia.org/wiki/File:Bombardement_du_provence_1829_le_breton_louis.jpg",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ],
+      "note": "Qui a ordonné le tir est discuté (le dey invoque ensuite l'indiscipline de ses canonniers). Le script ne l'attribue pas au dey : « les canons du port ouvrent le feu »."
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "Charles X (roi 1824-1830) est impopulaire ; l'opposition libérale grandit ; le ministère Polignac (août 1829) voit dans l'expédition un moyen de redorer la monarchie et de détourner l'attention",
+      "value": "1824-1830 ; août 1829",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Trois_Glorieuses",
+        "https://shs.cairn.info/histoire-de-la-monarchie-de-juillet--9782262074814-page-25?lang=fr"
+      ]
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "En 1808, sur ordre de Napoléon, le commandant du génie Vincent-Yves Boutin espionne la côte d'Alger et désigne Sidi-Ferruch comme lieu de débarquement, avec un contournement d'Alger par Staouéli, Sidi Khalef et le Fort l'Empereur ; son plan sert en 1830",
+      "value": "1808",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "La flotte se rassemble à Toulon : 103 navires de guerre ; environ 37 000 soldats (37 612 ou 37 577 selon les sources) ; départ le 25 mai 1830",
+      "value": "103 ; 37 000 ; 25 mai 1830 ; 1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ],
+      "note": "Transports : 464 (EN), 350 (hfw), « près de 500 » (conquete), total 675 (exp_fr) : trop divergent, on ne cite que les 103 navires de guerre. Départ : 25 mai (exp_fr, conquete, hfw) ; l'article EN dit 16 mai, isolé."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Coup de vent les 27-28 mai ; relâche à Palma (Baléares) du 3 au 10 juin",
+      "value": "Palma",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Débarquement le 14 juin 1830 sur la presqu'île de Sidi-Ferruch (Sidi Fredj), à une vingtaine de kilomètres à l'ouest d'Alger",
+      "value": "14 juin 1830 ; ~20 km",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://en.wikipedia.org/wiki/Sidi_Fredj"
+      ],
+      "note": "Distance à vol d'oiseau Sidi Fredj -> Casbah : 19,5 km (coordonnées Wikipedia). EN dit 25 km, hfw 20 km : « une vingtaine de kilomètres »."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "L'armée du dey (janissaires, contingents des beys d'Oran, de Constantine et du Titteri, tribus kabyles), commandée par l'agha Ibrahim, campe sur le plateau de Staouéli ; effectif estimé entre 25 000 et 50 000",
+      "value": "Staouéli",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Effectif trop incertain : non cité."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "19 juin 1830 (Staouéli) : l'attaque algérienne est repoussée en quelques heures ; les Français prennent le camp. 24 juin (Sidi Khalef) : nouvelle attaque repoussée",
+      "value": "19 juin ; 24 juin",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Le Fort l'Empereur (Bordj Moulay Hassan) couvre Alger au sud ; le 4 juillet vers 4 h les batteries françaises ouvrent le feu ; vers 10 h le fort se tait ; ses défenseurs le font sauter et se replient",
+      "value": "4 juillet ; 4 h ; 10 h",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Fort_l%27Empereur"
+      ],
+      "note": "« avant l'aube » : 4 h du matin début juillet à Alger, le soleil se lève vers 5 h 30."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "5 juillet 1830 : le dey Hussein signe la capitulation (à El Biar) ; il part en exil à Naples. 21 jours séparent le débarquement (14 juin) de la capitulation",
+      "value": "5 juillet 1830 ; 21 jours",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Trésor de la Casbah : inventaire officiel 48 684 528 francs (or et argent) ; Bourmont avait annoncé au moins 80 puis 52 millions ; des estimations ultérieures vont de 150 à 240 millions ; 43 millions expédiés en France en un mois (McDougall)",
+      "value": "48 millions ; 48 684 528",
+      "sources": [
+        "https://cdha.fr/un-mystere-reste-entier-le-tresor-de-la-casbah-dalger",
+        "https://fr.le360.ma/monde/la-question-du-tresor-du-dey-dalger_CMRYUYWS65BGTPR5ERYLCCJIH4/",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Chiffre contesté : on dit « au moins quarante-huit millions » (l'inventaire officiel, plancher). « Presque sept fois la dette » : 48,68 / 7 = 6,95."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Le 9 juillet 1830, la nouvelle de la prise d'Alger arrive à Paris et conforte le roi ; ordonnances de Saint-Cloud (25-26 juillet) ; révolution des 27-29 juillet (Trois Glorieuses) ; Charles X perd son trône (abdication le 2 août)",
+      "value": "9 juillet ; 27-29 juillet 1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Trois_Glorieuses"
+      ]
+    },
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "La Régence d'Alger (1516-1830) est rattachée à l'Empire ottoman mais indépendante de fait (vassalité nominale envers Istanbul) ; elle dure environ trois siècles",
+      "value": "1516-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Statut : 1519 rattachement ottoman ; indépendance de fait à partir de 1659/1711 selon les sources. Dire « rattachée à l'Empire ottoman, mais qui se gouverne seule »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "De 1689 à 1830, le dey est choisi par l'odjak, la milice des janissaires (monarchie élective)",
+      "value": "1689-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ]
+    },
+    {
+      "episodes": [
+        1,
+        2,
+        3
+      ],
+      "claim": "Hussein Dey, dernier dey d'Alger, règne de 1818 à 1830",
+      "value": "1818-1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger"
+      ]
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "Dans les années 1790, les maisons de commerce algéroises Bacri et Busnach (familles juives d'origine livournaise) vendent à crédit du blé à la France révolutionnaire pour ses armées ; le dey leur avance les fonds",
+      "value": "années 1790",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "Dates des livraisons selon les sources : 1793-1798 (hfw), 1795-1796 (exp_fr), campagne d'Égypte 1798-1799 (conquete, exp_en). D'où « fin du dix-huitième siècle » et « la France révolutionnaire »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "La créance est évaluée à 13 893 844 francs (près de quatorze millions) ; une commission la ramène à 7 millions (convention du 28 octobre 1819, paiement voté le 24 juillet 1820)",
+      "value": "≈14 millions -> 7 millions ; 1819-1820 ; 14 ; 7 ; 1820",
+      "sources": [
+        "https://shs.cairn.info/histoire-de-la-monarchie-de-juillet--9782262074814-page-25?lang=fr",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "« Vingt ans plus tard » : livraisons des années 1790 -> évaluation de 1819. L'article EN date la commission de 1826 : contredit par Charléty et hfw (1819-1820), on suit ces derniers."
+    },
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "Bacri et Busnach touchent environ 4,5 millions ; le reste est bloqué (Caisse des dépôts, oppositions de leurs créanciers) ; le dey, qui avait avancé les fonds, ne reçoit rien",
+      "value": "4,5 millions ; 0 pour le dey",
+      "sources": [
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair"
+      ]
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "En avril 1827, lors d'une audience, le dey Hussein réclame au consul Pierre Deval l'argent et la réponse du roi à ses lettres ; le consul répond que le roi ne peut lui répondre ; le dey le frappe de son chasse-mouches (« coup d'éventail »)",
+      "value": "avril 1827 ; 1827",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "https://en.wikipedia.org/wiki/Pierre_Deval_(diplomat)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ],
+      "note": "Date : 29 avril (Deval EN, algerie360) ou 30 avril (conquete, bakri, hfw) : l'écran dit seulement AVRIL 1827. Le geste : « deux ou trois légers coups » selon le dey, au visage selon d'autres ; on dit seulement « le frappe avec son chasse-mouches »."
+    },
+    {
+      "episodes": [
+        1
+      ],
+      "claim": "La France exige des excuses publiques (grands de la Régence à bord d'un navire français, pavillon français sur les forts, salut au canon) ; le dey refuse ; blocus du port d'Alger à partir de juin 1827 (15/16 juin)",
+      "value": "juin 1827",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Bakri-Busnach_affair",
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm"
+      ]
+    },
+    {
+      "episodes": [
+        1,
+        3
+      ],
+      "claim": "Colonisation française de l'Algérie : 1830-1962, soit 132 ans ; l'indépendance est proclamée le 5 juillet 1962, jour anniversaire de la capitulation d'Alger du 5 juillet 1830",
+      "value": "132 ans ; 5 juillet 1962 ; 1962",
+      "sources": [
+        "https://cggeneva.mfa.gov.dz/fr/discover-algeria-1/history-of-algeria",
+        "https://orgm.dz/?p=4604",
+        "https://fr.wikipedia.org/wiki/Guerre_d%27Alg%C3%A9rie"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "Le blocus (1827-1830) échoue : de petites embarcations passent de nuit ; il nuit surtout aux marchands français",
+      "value": "1827-1830 ; trois ans",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "En représailles, le dey fait détruire les comptoirs français de l'Est (La Calle / El Kala)",
+      "value": "La Calle",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_blockade_of_Algiers",
+        "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/fly-whisk-incident-1827"
+      ]
+    },
+    {
+      "episodes": [
+        2
+      ],
+      "claim": "Été 1829 : le vaisseau La Provence (commandant La Bretonnière) entre à Alger sous pavillon parlementaire ; le dey refuse les propositions ; le 3 août 1829, à son départ, les batteries d'Alger tirent plus de 80 coups de canon ; 11 boulets touchent, aucun blessé",
+      "value": "3 août 1829 ; 80 ; 1829",
+      "sources": [
+        "http://algeroisementvotre.free.fr/site0301/regence/regen022.html",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://commons.wikimedia.org/wiki/File:Bombardement_du_provence_1829_le_breton_louis.jpg",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ],
+      "note": "Qui a ordonné le tir est discuté (le dey invoque ensuite l'indiscipline de ses canonniers). Le script ne l'attribue pas au dey : « les canons du port ouvrent le feu »."
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "Charles X (roi 1824-1830) est impopulaire ; l'opposition libérale grandit ; le ministère Polignac (août 1829) voit dans l'expédition un moyen de redorer la monarchie et de détourner l'attention",
+      "value": "1824-1830 ; août 1829",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France",
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Trois_Glorieuses",
+        "https://shs.cairn.info/histoire-de-la-monarchie-de-juillet--9782262074814-page-25?lang=fr"
+      ]
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "En 1808, sur ordre de Napoléon, le commandant du génie Vincent-Yves Boutin espionne la côte d'Alger et désigne Sidi-Ferruch comme lieu de débarquement, avec un contournement d'Alger par Staouéli, Sidi Khalef et le Fort l'Empereur ; son plan sert en 1830",
+      "value": "1808",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        2,
+        3
+      ],
+      "claim": "La flotte se rassemble à Toulon : 103 navires de guerre ; environ 37 000 soldats (37 612 ou 37 577 selon les sources) ; départ le 25 mai 1830",
+      "value": "103 ; 37 000 ; 25 mai 1830 ; 1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ],
+      "note": "Transports : 464 (EN), 350 (hfw), « près de 500 » (conquete), total 675 (exp_fr) : trop divergent, on ne cite que les 103 navires de guerre. Départ : 25 mai (exp_fr, conquete, hfw) ; l'article EN dit 16 mai, isolé."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Coup de vent les 27-28 mai ; relâche à Palma (Baléares) du 3 au 10 juin",
+      "value": "Palma",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Débarquement le 14 juin 1830 sur la presqu'île de Sidi-Ferruch (Sidi Fredj), à une vingtaine de kilomètres à l'ouest d'Alger",
+      "value": "14 juin 1830 ; ~20 km",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "http://www.histoire-france-web.fr/Documents/Conqu%C3%AAte%20de%20l'Alg%C3%A9rie.htm",
+        "https://en.wikipedia.org/wiki/Sidi_Fredj"
+      ],
+      "note": "Distance à vol d'oiseau Sidi Fredj -> Casbah : 19,5 km (coordonnées Wikipedia). EN dit 25 km, hfw 20 km : « une vingtaine de kilomètres »."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "L'armée du dey (janissaires, contingents des beys d'Oran, de Constantine et du Titteri, tribus kabyles), commandée par l'agha Ibrahim, campe sur le plateau de Staouéli ; effectif estimé entre 25 000 et 50 000",
+      "value": "Staouéli",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Effectif trop incertain : non cité."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "19 juin 1830 (Staouéli) : l'attaque algérienne est repoussée en quelques heures ; les Français prennent le camp. 24 juin (Sidi Khalef) : nouvelle attaque repoussée",
+      "value": "19 juin ; 24 juin",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Conqu%C3%AAte_de_l%27Alg%C3%A9rie_par_la_France"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Le Fort l'Empereur (Bordj Moulay Hassan) couvre Alger au sud ; le 4 juillet vers 4 h les batteries françaises ouvrent le feu ; vers 10 h le fort se tait ; ses défenseurs le font sauter et se replient",
+      "value": "4 juillet ; 4 h ; 10 h",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/Fort_l%27Empereur"
+      ],
+      "note": "« avant l'aube » : 4 h du matin début juillet à Alger, le soleil se lève vers 5 h 30."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "5 juillet 1830 : le dey Hussein signe la capitulation (à El Biar) ; il part en exil à Naples. 21 jours séparent le débarquement (14 juin) de la capitulation",
+      "value": "5 juillet 1830 ; 21 jours",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Exp%C3%A9dition_d%27Alger_(1830)",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)",
+        "https://fr.wikipedia.org/wiki/R%C3%A9gence_d%27Alger"
+      ]
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Trésor de la Casbah : inventaire officiel 48 684 528 francs (or et argent) ; Bourmont avait annoncé au moins 80 puis 52 millions ; des estimations ultérieures vont de 150 à 240 millions ; 43 millions expédiés en France en un mois (McDougall)",
+      "value": "48 millions ; 48 684 528",
+      "sources": [
+        "https://cdha.fr/un-mystere-reste-entier-le-tresor-de-la-casbah-dalger",
+        "https://fr.le360.ma/monde/la-question-du-tresor-du-dey-dalger_CMRYUYWS65BGTPR5ERYLCCJIH4/",
+        "https://en.wikipedia.org/wiki/Invasion_of_Algiers_(1830)"
+      ],
+      "note": "Chiffre contesté : on dit « au moins quarante-huit millions » (l'inventaire officiel, plancher). « Presque sept fois la dette » : 48,68 / 7 = 6,95."
+    },
+    {
+      "episodes": [
+        3
+      ],
+      "claim": "Le 9 juillet 1830, la nouvelle de la prise d'Alger arrive à Paris et conforte le roi ; ordonnances de Saint-Cloud (25-26 juillet) ; révolution des 27-29 juillet (Trois Glorieuses) ; Charles X perd son trône (abdication le 2 août)",
+      "value": "9 juillet ; 27-29 juillet 1830",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Trois_Glorieuses"
+      ]
+    }
+  ],
+  "places": {
+    "alger": {
+      "name": "Alger (Casbah)",
+      "lat": 36.784,
+      "lon": 3.06,
+      "src": "Wikipedia, Casbah d'Alger"
+    },
+    "sidi_ferruch": {
+      "name": "Sidi-Ferruch / Sidi Fredj",
+      "lat": 36.7611,
+      "lon": 2.8439,
+      "src": "https://en.wikipedia.org/wiki/Sidi_Fredj"
+    },
+    "staoueli": {
+      "name": "Staouéli",
+      "lat": 36.75,
+      "lon": 2.883,
+      "src": "https://en.wikipedia.org/wiki/Staou%C3%A9li"
+    },
+    "fort_empereur": {
+      "name": "Fort l'Empereur (Bordj Moulay Hassan)",
+      "lat": 36.77373,
+      "lon": 3.04591,
+      "src": "https://fr.wikipedia.org/wiki/Fort_l%27Empereur"
+    },
+    "toulon": {
+      "name": "Toulon",
+      "lat": 43.1242,
+      "lon": 5.928,
+      "src": "Wikipedia"
+    },
+    "marseille": {
+      "name": "Marseille",
+      "lat": 43.2965,
+      "lon": 5.3698,
+      "src": "Wikipedia"
+    },
+    "palma": {
+      "name": "Palma (Baléares)",
+      "lat": 39.5696,
+      "lon": 2.6502,
+      "src": "Wikipedia"
+    },
+    "paris": {
+      "name": "Paris",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "src": "Wikipedia"
+    },
+    "istanbul": {
+      "name": "Istanbul (Constantinople)",
+      "lat": 41.0082,
+      "lon": 28.9784,
+      "src": "Wikipedia"
+    },
+    "naples": {
+      "name": "Naples",
+      "lat": 40.8518,
+      "lon": 14.2681,
+      "src": "Wikipedia"
+    }
+  }
+}

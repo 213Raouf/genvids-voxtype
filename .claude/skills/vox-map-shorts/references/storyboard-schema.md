@@ -7,7 +7,8 @@
 ```json
 {
   "slug": "012-strait-of-hormuz",
-  "target": "short",                     // short | long | reel (~1 min 30, épisodes d'une série) : bornes de durée contrôlées
+  "target": "short",                     // short | long | reel (~1 min 30, épisodes d'une série) | youtube : bornes de durée contrôlées
+  "format": "9:16",                      // facultatif : 9:16 (défaut, 1080x1920) | 16:9 (1920x1080, version YouTube, combine.py)
   "lang": "fr",                          // facultatif, défaut "en" : nombres en toutes lettres, formules interdites (check_episode)
   "ambient": "pizz",                     // nappe en boucle : pizz (curieux, défaut) | drone (grave) | null
   "ambient_volume": 0.09,

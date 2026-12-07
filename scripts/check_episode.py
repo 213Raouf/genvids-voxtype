@@ -10,12 +10,13 @@ import re
 import sys
 from pathlib import Path
 
-from common import FPS, HEIGHT, WIDTH, ep_dir, narration, norm_text, pub_dir, read_json
+from common import FPS, ep_dir, narration, norm_text, pub_dir, read_json
 
 TARGETS = {  # seconds (hard bounds / ideal) and words
     "short": {"sec": (25, 50), "ideal": (30, 45), "words": (65, 115)},
     "long": {"sec": (61, 92), "ideal": (61, 85), "words": (155, 215)},
     "reel": {"sec": (75, 100), "ideal": (80, 95), "words": (195, 265)},  # ~1 min 30, episodes of a series
+    "youtube": {"sec": (150, 1200), "ideal": (240, 720), "words": (380, 3000)},  # 16:9, a series combined (combine.py)
 }
 BANNED = ["in this video", "link in", "subscribe", "part 2", "part two", "comment below", "have you ever wondered",
           "let's dive", "you won't believe", "crazy", "insane", "smash that", "stay tuned", "full video"]
@@ -24,7 +25,10 @@ BANNED_FR = ["dans cette vidéo", "lien en bio", "abonne-toi", "abonnez-vous", "
              "vous n'allez pas croire", "tu ne vas pas croire", "incroyable", "dingue", "restez connectés", "vidéo complète"]
 LEGAL_WORDS_FR = ["escroc", "voleur", "voleurs", "fraudeur", "criminel", "criminels", "malfaiteur", "a volé", "ont volé"]
 STATIC_ERR, STATIC_WARN = 4.0, 3.2  # seconds without any camera move or new element
-SAFE = {"left": 60, "right": WIDTH - 140, "top": 190, "bottom": 1190}  # visuals; captions sit at 1250
+SAFE_ZONES = {  # visuals; captions sit below (vertical: 1250, 16:9: 870)
+    (1080, 1920): {"left": 60, "right": 1080 - 140, "top": 190, "bottom": 1190},
+    (1920, 1080): {"left": 70, "right": 1920 - 70, "top": 60, "bottom": 860},
+}
 UNITS = r"(?:pence|penny|pennies|pounds?|dollars?|shillings?|cents?|euros?|percent|%|thousand|million|billion|trillion)[.,!?]?"
 NUM_WORDS_FR = (r"(?:zéro|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|"
                 r"vingts|vingt|trente|quarante|cinquante|soixante|cents|cent|mille|millions|million|milliards|milliard|et|demi|virgule|-)")
@@ -153,7 +157,7 @@ def check_timing(sb: dict, ep: dict) -> None:
     words = ep["words"]
     target = sb.get("target", "short")
     if target not in TARGETS:
-        E(f"[durée] target '{target}' inconnu (short | long | reel)")
+        E(f"[durée] target '{target}' inconnu ({' | '.join(TARGETS)})")
         return
     tg = TARGETS[target]
     if not tg["sec"][0] <= dur <= tg["sec"][1]:
@@ -239,6 +243,7 @@ def check_timing(sb: dict, ep: dict) -> None:
     for a, b in zip(figs, figs[1:]):
         if b["t0"] < a["t1"]:
             E(f"[mise en page] FIG {a['n']} et FIG {b['n']} se chevauchent ({b['t0'] / FPS:.1f} s)")
+    SAFE = SAFE_ZONES[(ep["width"], ep["height"])]
     for o in ep["overlays"]:
         p = o.get("pos")
         if isinstance(p, list) and not (SAFE["left"] <= p[0] <= SAFE["right"] and SAFE["top"] <= p[1] <= SAFE["bottom"]):
