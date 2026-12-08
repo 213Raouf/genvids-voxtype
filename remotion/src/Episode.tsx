@@ -4,12 +4,14 @@ import { Audio } from "@remotion/media";
 import type { FeatureCollection } from "geojson";
 import { C, EASE, applyPalette, clamp, layoutFor, stepped } from "./theme";
 import type { EpisodeData, EpisodeProps, RegionLayer } from "./types";
-import { buildTrack, makeGeo, screenFor, viewAt } from "./map/camera";
+import { buildTrack, makeGeo, screenFor, shiftScreen, viewAt } from "./map/camera";
 import { BaseMap, type RegionDraw } from "./map/BaseMap";
 import { Annotations, lifeAlpha } from "./map/Annotations";
 import { Overlays } from "./overlays/Overlays";
 import { Captions } from "./components/Captions";
 import { PaperTexture } from "./components/Texture";
+import { tiltCss, tiltFor, tiltPoint } from "./map/tilt";
+import { shakeAt } from "./overlays/Archive";
 
 type Props = EpisodeProps & { extra?: Record<string, FeatureCollection> };
 
@@ -54,11 +56,29 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
   const view = viewAt(track, frame, fps);
   const S = screenFor(view, L);
   const regions = (data.layers ?? []).filter((l): l is RegionLayer => l.kind === "region").map((l) => regionDraw(l, frame, step));
-  const near = (ref: Parameters<typeof geo.plate>[0]) => S.toScreen(geo.plate(ref));
+  const T = tiltFor(view.tilt ?? 0, L);
+  const padX = T.deg > 0.5 ? Math.round(width * 0.3) : 0;
+  const padT = T.deg > 0.5 ? Math.round(height * 0.7) : 0;
+  const SP = padX || padT ? shiftScreen(S, padX, padT) : S;
+  const near = (ref: Parameters<typeof geo.plate>[0]) => tiltPoint(T, S.toScreen(geo.plate(ref)));
+  // impacts (stamps, a tableau's blows): the whole sheet jolts, a few pixels, decaying fast
+  const [jx, jy] = shakeAt(data.overlays ?? [], frame);
+  const haze = Math.min(1, Math.max(0, (view.tilt ?? 0) / 35));
   return (
-    <AbsoluteFill style={{ background: C.sea, overflow: "hidden" }}>
-      <BaseMap geo={geo} spec={data.map ?? {}} view={view} screen={S} regions={regions} />
-      <Annotations geo={geo} S={S} view={view} spec={data.map ?? {}} layers={data.layers ?? []} frame={frame} step={step} w={width} h={height} />
+    <AbsoluteFill style={{ background: C.paper, overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `translate(${jx}px, ${jy}px)` }}>
+        <AbsoluteFill style={{ transform: tiltCss(T), transformOrigin: `${T.ox}px ${T.oy}px`, background: C.sea }}>
+          {/* tilted: the sheet is drawn larger than the frame (above and on the sides), so its far edge is off screen */}
+          <div style={{ position: "absolute", left: -padX, top: -padT, width: width + 2 * padX, height: height + padT }}>
+            <BaseMap geo={geo} spec={data.map ?? {}} view={view} screen={SP} regions={regions} size={[width + 2 * padX, height + padT]} />
+            <Annotations geo={geo} S={SP} view={view} spec={data.map ?? {}} layers={data.layers ?? []} frame={frame} step={step} w={width + 2 * padX} h={height + padT} />
+          </div>
+        </AbsoluteFill>
+        {haze > 0 ? (
+          // far edge of the tilted sheet: it fades into the paper, like atmospheric distance on an old panorama
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.paper} 0%, ${C.paper} ${6 * haze}%, transparent ${22 * haze}%, transparent 84%, ${C.paper} 100%)`, opacity: haze }} />
+        ) : null}
+      </AbsoluteFill>
       <PaperTexture />
       <Overlays overlays={data.overlays ?? []} frame={frame} step={step} L={L} near={near} />
       {data.captions ? <Captions words={data.words} emphasis={data.emphasis ?? []} style={data.captions.style} L={L} /> : null}

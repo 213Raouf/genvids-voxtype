@@ -85,8 +85,10 @@ export const BaseMap: React.FC<{
   view: View;
   screen: Screen;
   regions: RegionDraw[];
-}> = ({ geo, spec, view, screen, regions }) => {
-  const { width, height } = useVideoConfig();
+  size?: [number, number]; // canvas size when larger than the frame (tilted map: the far edge must exist)
+}> = ({ geo, spec, view, screen, regions, size }) => {
+  const vc = useVideoConfig();
+  const [width, height] = size ?? [vc.width, vc.height];
   const ref = useRef<HTMLCanvasElement>(null);
   const patterns = useRef<Patterns | null>(null);
   const specKey = useMemo(() => JSON.stringify({ p: spec.projection, r: spec.rotate, pa: spec.parallels }), [spec]);

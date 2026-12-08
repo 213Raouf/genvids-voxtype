@@ -86,6 +86,7 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 | `center` + `span` | centre et largeur visible en km (40 km = un port, 300 km = une région, 3000 km = un océan) |
 | `when` | début du mouvement (défaut : début de scène) ; `dur` : frames ou `"auto"` (0,7-2,4 s selon la distance) |
 | `rotate` | rotation écran en degrés (léger, -3 à 3, pour la vie) ; `drift` : poussée lente après le mouvement (défaut 0,012/s) |
+| `tilt` | 2,5D : la carte se couche comme une feuille sur un bureau (degrés, 25-45 ; 0 = à plat). Interpolé pendant le mouvement. Pour un blocus, une campagne, un trajet ; jamais deux plans inclinés de suite |
 La première scène commence par une clé à frame 0 (souvent `cut`). Un `fly` a un whoosh doux par défaut (`"sfx": false` pour l'enlever).
 
 ### map (couches dessinées SUR la carte, suivent le zoom)
@@ -111,6 +112,18 @@ Toutes : `when`, `until`/`hold`, `id` (facultatif), `sfx` (`false`, un nom, ou `
 | `stamp` | `text`, `pos`, `rot`, `color`, `size` — tampon encreur | stamp |
 | `paper` | `title`, `lines[]`, `sign`, `stamp`, `pos`, `rot`, `width` — document qui glisse | paper |
 | `figure` | `icon`, `pos`, `size`, `label`, `rot`, `flip` — personnage découpé | pop |
+| `tableau` | `art` (scène dessinée de `remotion/src/tableaux`), `cues{}` (mots qui déclenchent les gestes), `origin` (lieu : la scène s'ouvre en iris depuis ce point de la carte, raccord par le zoom) | paper |
+
+### Couche archives (`overlays/Archive.tsx`) : le bureau du chercheur
+| kind | champs | son |
+|---|---|---|
+| `document` | `look` (letter, ledger, gazette), `title`, `head` (lieu · date), `lines[]` (« gauche \| droite » = deux colonnes), `mark` (n° de ligne surlignée) + `markAt`, `sign`, `seal`, `pos`, `rot`, `width`, `label` (défaut RECONSTITUTION : un document dessiné n'est jamais présenté comme un original) | paper |
+| `portrait` | `who` (tête dessinée : hussein, deval) ou `icon`, `name`, `role`, `dates`, `pos`, `rot`, `stamp` + `stampAt` (tampon en travers, avec secousse) — fiche d'identité dès qu'un acteur est nommé | paper (+ stamp) |
+| `macro` | `icon`, `label`, `sub`, `rot` — gros plan d'objet plein cadre, la carte disparaît (coupe franche) | thud |
+| `coins` | `steps[]` : `{"at": "@mot", "landAt": "@nombre\|end", "v": [14, 0, 0], "labels": ["LA FACTURE", "", ""]}` ; `unit` (« MILLIONS » : valeur sous chaque pile, comptée pièce par pièce), `pos` (base des piles), `coin` (diamètre). Une pièce = une unité ; d'une étape à l'autre les pièces volent des piles qui perdent vers celles qui gagnent, les autres s'effacent ou tombent du haut | tick (à chaque étape) |
+| `calendar` | `from`, `to` (années), `landAt`, `label`, `pos`, `full` (gros plan plein cadre) — calendrier qui s'effeuille | page |
+| `wipe` | `dir` — feuille déchirée qui balaie l'écran ; elle couvre tout à `when` : y placer la coupe (changement de lieu, d'époque) | page |
+Un `stamp` secoue l'écran en tombant (`"impact": false` pour l'éviter).
 `pos` : `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right` (dans la zone de
 lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la carte (l'élément suit la caméra au moment de son entrée).
 

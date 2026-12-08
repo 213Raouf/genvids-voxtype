@@ -47,6 +47,7 @@ export type CameraKey = {
   pad?: number; // margin around a fit, fraction (default 0.18)
   rotate?: number; // degrees, screen rotation of the map
   drift?: number; // slow push-in after the move, fraction per second (default 0.012)
+  tilt?: number; // degrees: the map leans back like a sheet on a table (2.5D), 0 = flat (default)
 };
 
 type Life = { id: string; t0: number; t1: number; scene: string }; // visible from t0, gone (after a short fade) at t1
@@ -176,7 +177,7 @@ export type RansomOverlay = Life & {
   sub?: string; // small caption under it ("CHESTS OF TEA")
   count?: boolean; // digits roll up to the value before landing
 };
-export type StampOverlay = Life & { kind: "stamp"; text: string; pos?: [number, number] | string; rot?: number; color?: string; size?: number };
+export type StampOverlay = Life & { kind: "stamp"; text: string; pos?: [number, number] | string; rot?: number; color?: string; size?: number; impact?: boolean };
 export type PaperOverlay = Life & {
   kind: "paper";
   title: string;
@@ -189,8 +190,69 @@ export type PaperOverlay = Life & {
 };
 export type FigureOverlay = Life & { kind: "figure"; icon: string; pos?: [number, number] | string; size?: number; label?: string; rot?: number; flip?: boolean };
 // a drawn historical scene (remotion/src/tableaux): full frame, own camera, characters keyed on cues (absolute frames)
-export type TableauOverlay = Life & { kind: "tableau"; art: string; cues?: Record<string, number> };
-export type Overlay = FigOverlay | NoteOverlay | RansomOverlay | StampOverlay | PaperOverlay | FigureOverlay | TableauOverlay;
+export type TableauOverlay = Life & { kind: "tableau"; art: string; cues?: Record<string, number>; origin?: GeoRef }; // origin: match cut, the scene opens from this place on the map
+
+// ---- archive layer (overlays/Archive.tsx) ----
+// a reconstructed document (letter, ledger, gazette): lines typed or handwritten, a highlighter sweeps one line at markAt
+export type DocumentOverlay = Life & {
+  kind: "document";
+  look?: "letter" | "ledger" | "gazette";
+  title: string;
+  head?: string; // small line above the title (place, date)
+  lines: string[];
+  mark?: number; // index of the line to highlight
+  markAt?: number;
+  sign?: string;
+  seal?: boolean; // red wax seal
+  pos?: [number, number] | string;
+  rot?: number;
+  width?: number;
+  label?: string; // default "RECONSTITUTION"
+};
+// an identity card / medallion for a character as soon as they are named
+export type PortraitOverlay = Life & {
+  kind: "portrait";
+  who?: string; // a drawn head ("hussein", "deval"), else `icon`
+  icon?: string;
+  name: string;
+  role?: string;
+  dates?: string;
+  pos?: [number, number] | string;
+  rot?: number;
+  stamp?: string; // stamped across the card at stampAt
+  stampAt?: number;
+};
+// close-up on an object, full frame (the map dims behind it)
+export type MacroOverlay = Life & { kind: "macro"; icon: string; label?: string; sub?: string; rot?: number };
+// coins piled up: one coin per unit, piles change at each step (coins fly from the piles that lose to those that gain)
+export type CoinStep = { at: number; landAt?: number; v: number[]; labels?: string[] };
+export type CoinsOverlay = Life & {
+  kind: "coins";
+  steps: CoinStep[];
+  unit?: string; // value under each pile: "14 MILLIONS" (none: no number shown)
+  pos?: [number, number] | string;
+  coin?: number; // coin diameter, px
+  gold?: boolean;
+};
+// a wall calendar flipping its years (or months) from `from` to `to`, landing at landAt
+export type CalendarOverlay = Life & { kind: "calendar"; from: number; to: number; landAt?: number; label?: string; pos?: [number, number] | string; full?: boolean }; // full: close-up on the desk, the map hidden
+// physical transition: a torn sheet sweeps across the frame (the cut happens under it)
+export type WipeOverlay = Life & { kind: "wipe"; style?: "tear"; dir?: "left" | "right" | "up" };
+
+export type Overlay =
+  | FigOverlay
+  | NoteOverlay
+  | RansomOverlay
+  | StampOverlay
+  | PaperOverlay
+  | FigureOverlay
+  | TableauOverlay
+  | DocumentOverlay
+  | PortraitOverlay
+  | MacroOverlay
+  | CoinsOverlay
+  | CalendarOverlay
+  | WipeOverlay;
 
 export type SceneInfo = { id: string; from: number; dur: number; say: string };
 export type SfxCue = { src: string; at: number; vol?: number };

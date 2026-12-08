@@ -89,7 +89,7 @@ export const makeGeo = (
 };
 
 // A view: plate point under the focus centre, plate width shown across the focus area, screen rotation.
-export type View = { cx: number; cy: number; w: number; rot: number };
+export type View = { cx: number; cy: number; w: number; rot: number; tilt: number };
 
 const KM_PER_DEG = 111.32;
 const MIN_SPAN_KM = 40;
@@ -105,6 +105,7 @@ export const targetView = (key: CameraKey, geo: Geo, L: Layout): View => {
   const fw = L.focus.x1 - L.focus.x0;
   const fh = L.focus.y1 - L.focus.y0;
   const rot = key.rotate ?? 0;
+  const tilt = key.tilt ?? 0;
   if (key.fit?.length) {
     let x0 = Infinity,
       y0 = Infinity,
@@ -123,16 +124,16 @@ export const targetView = (key: CameraKey, geo: Geo, L: Layout): View => {
     const bh = y1 - y0;
     if (bw < 2 && bh < 2) {
       const at = geo.proj.invert?.([cx, cy]) as LonLat;
-      return { cx, cy, w: spanToWidth(geo, at, key.span ?? 900), rot };
+      return { cx, cy, w: spanToWidth(geo, at, key.span ?? 900), rot, tilt };
     }
     const pad = 1 + 2 * (key.pad ?? 0.18);
     // plate width across the focus area so that the box (with its margin) fits both ways
     const w = Math.max(bw * pad, (bh * pad * fw) / fh);
-    return { cx, cy, w, rot };
+    return { cx, cy, w, rot, tilt };
   }
   const center = key.center ?? [0, 20];
   const [cx, cy] = geo.plate(center);
-  return { cx, cy, w: spanToWidth(geo, geo.lonlat(center), key.span ?? 2500), rot };
+  return { cx, cy, w: spanToWidth(geo, geo.lonlat(center), key.span ?? 2500), rot, tilt };
 };
 
 // Camera state at a frame: the moves of the storyboard, each starting from wherever the previous one left the view
@@ -179,7 +180,7 @@ export const viewAt = (track: CamTrack, frame: number, fps: number): View => {
       if (k.move === "fly") {
         const z = interpolateZoom([start.cx, start.cy, start.w], [end.cx, end.cy, end.w]);
         const [cx, cy, w] = z(t);
-        return { cx, cy, w, rot: lerp(start.rot, end.rot, t) };
+        return { cx, cy, w, rot: lerp(start.rot, end.rot, t), tilt: lerp(start.tilt, end.tilt, t) };
       }
       // glide: straight pan, zoom interpolated in log space (constant perceived speed)
       return {
@@ -187,6 +188,7 @@ export const viewAt = (track: CamTrack, frame: number, fps: number): View => {
         cy: lerp(start.cy, end.cy, t),
         w: Math.exp(lerp(Math.log(start.w), Math.log(end.w), t)),
         rot: lerp(start.rot, end.rot, t),
+        tilt: lerp(start.tilt, end.tilt, t),
       };
     }
     view = end;
@@ -224,4 +226,10 @@ export const screenFor = (v: View, L: Layout): Screen => {
     fx,
     fy,
   };
+};
+
+/** The same view drawn on a canvas offset by (dx, dy) (a larger sheet whose top-left is off screen). */
+export const shiftScreen = (S: Screen, dx: number, dy: number): Screen => {
+  const [a, b, c, d, e, f] = S.m;
+  return { ...S, m: [a, b, c, d, e + dx, f + dy], toScreen: (p) => { const q = S.toScreen(p); return [q[0] + dx, q[1] + dy]; }, fx: S.fx + dx, fy: S.fy + dy };
 };

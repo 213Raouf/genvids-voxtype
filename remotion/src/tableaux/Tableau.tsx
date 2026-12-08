@@ -9,7 +9,7 @@
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
 import { ENGRAVED, EASE, EASE_IN_OUT, SERIF, clamp, type Layout } from "../theme";
-import type { TableauOverlay } from "../types";
+import type { GeoRef, TableauOverlay } from "../types";
 import { Defs } from "./art";
 import { SCENES, type Box } from "./registry";
 
@@ -72,7 +72,7 @@ const Tags: React.FC<{ tags: { name: string; role: string; t: number }[]; L: Lay
   );
 };
 
-export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout }> = ({ o, frame, L }) => {
+export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; near?: (ref: GeoRef) => [number, number] }> = ({ o, frame, L, near }) => {
   const scene = SCENES[o.art];
   if (!scene) throw new Error(`tableau "${o.art}" unknown (${Object.keys(SCENES).join(", ")})`);
   const f = frame - o.t0;
@@ -93,6 +93,40 @@ export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout }> 
   const border = interpolate(pin, [0.55, 1], [26, 0], clamp) + interpolate(pout, [0, 0.4], [0, 26], clamp);
   const opacity = interpolate(f, [0, 3], [0, 1], clamp);
   const orient = L.h > L.w ? "v" : "h";
+  // match cut: the scene opens as an iris from a place of the map (the camera dives through it), no print laid down
+  const origin = o.origin !== undefined && near ? near(o.origin) : null;
+  if (origin) {
+    const r = interpolate(f, [0, IN], [0, Math.hypot(L.w, L.h)], { ...clamp, easing: EASE_IN_OUT });
+    const dive = interpolate(f, [0, IN], [1.35, 1], { ...clamp, easing: EASE });
+    const ring = interpolate(f, [0, IN * 0.8, IN], [1, 1, 0], clamp);
+    return (
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, clipPath: f < IN ? `circle(${r}px at ${origin[0]}px ${origin[1]}px)` : undefined, transform: `translate(${sx}px, ${interpolate(pout, [0, 1], [0, L.h * 1.1]) + sy}px) rotate(${interpolate(pout, [0, 1], [0, 5])}deg) scale(${(f < IN ? dive : 1) * interpolate(pout, [0, 1], [1, 0.6])})`, transformOrigin: `${origin[0]}px ${origin[1]}px`, background: "#F2EBDA", padding: interpolate(pout, [0, 0.4], [0, 26], clamp), boxShadow: pout > 0 ? "0 30px 60px rgba(40,25,10,0.45)" : undefined }}>
+          <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
+            <svg
+              viewBox={`${box[0]} ${box[1]} ${box[2] - box[0]} ${box[3] - box[1]}`}
+              preserveAspectRatio="xMidYMid slice"
+              width="100%"
+              height="100%"
+              style={{ display: "block", background: scene.ground }}
+            >
+              <Defs />
+              <scene.Art f={f} cues={cues} />
+            </svg>
+            <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.55 }} />
+            <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(50,30,10,0.32) 100%)" }} />
+          </div>
+          {scene.tags ? <Tags tags={scene.tags(f, cues)} L={L} /> : null}
+        </div>
+        {f < IN ? (
+          <svg width={L.w} height={L.h} style={{ position: "absolute", inset: 0, opacity: ring }}>
+            <circle cx={origin[0]} cy={origin[1]} r={r} fill="none" stroke="#1F1B16" strokeWidth={6} />
+            <circle cx={origin[0]} cy={origin[1]} r={r + 14} fill="none" stroke="#1F1B16" strokeWidth={2} />
+          </svg>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", opacity }}>
       <div

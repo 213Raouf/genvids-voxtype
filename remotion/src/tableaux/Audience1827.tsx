@@ -238,7 +238,7 @@ const Divan: React.FC = () => (
 
 // ------------------------------------------------------------------------------------------------ faces
 // Hussein's head, 3/4 facing left. Local units: the face is ~100 tall, centred on (0,0).
-const HusseinHead: React.FC<{ mouth: number; anger: number; eyes: number }> = ({ mouth, anger, eyes }) => {
+export const HusseinHead: React.FC<{ mouth: number; anger: number; eyes: number }> = ({ mouth, anger, eyes }) => {
   const browL = -10 - anger * 7;
   return (
     <g>
@@ -296,7 +296,7 @@ const HusseinHead: React.FC<{ mouth: number; anger: number; eyes: number }> = ({
 };
 
 // Deval's head, profile facing right. Local units as above.
-const DevalHead: React.FC<{ mouth: number; flinch: number; eyes: number }> = ({ mouth, flinch, eyes }) => (
+export const DevalHead: React.FC<{ mouth: number; flinch: number; eyes: number }> = ({ mouth, flinch, eyes }) => (
   <g>
     <Shape d="M-16,30 Q-20,56 -14,78 L26,78 Q24,60 26,44 Z" fill={W.skinOld} stroke={2} />
     {/* skull and face profile: high forehead, long nose, thin lips, soft jowl (68 years old) */}

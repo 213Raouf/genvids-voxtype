@@ -29,15 +29,17 @@ from common import FPS, ROOT, SFX_DIR, frame_size, ep_dir, master_text, narratio
 TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
 LAYER_KINDS = PERSIST | {"icon", "arrow", "circle"}
-OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau"}
+OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau", "document", "portrait", "macro", "coins", "calendar", "wipe"}
 # default sound of each item (name, volume); "splash" icons use the splash sound
 SOUND = {
     "region": ("marker", 0.35), "route": ("pencil", 0.4), "pin": ("pop", 0.35), "label": None, "zone": ("brush", 0.35),
     "line": ("pencil", 0.4), "icon": ("pop", 0.4), "arrow": ("marker", 0.35), "circle": ("marker", 0.35),
     "fig": ("paper", 0.45), "note": ("marker", 0.3), "ransom": ("snip", 0.45), "stamp": ("stamp", 0.6),
     "paper": ("paper", 0.5), "figure": ("pop", 0.4), "tableau": ("paper", 0.5),
+    "document": ("paper", 0.5), "portrait": ("paper", 0.45), "macro": ("thud", 0.4), "coins": ("tick", 0.35),
+    "calendar": ("page", 0.45), "wipe": ("page", 0.5),
 }
-TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt")
+TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt", "stampAt")
 
 
 def map_offsets(text: str, chars: list[str]) -> list[int]:
@@ -281,13 +283,23 @@ def main() -> None:
             if kind == "fig":
                 fig_n += 1
                 out["n"] = item.get("n", fig_n)
-            for k in ("landAt", "markAt"):
+            for k in ("landAt", "markAt", "stampAt"):
                 if k in item:
                     out[k] = cue(item[k], si, k)
+            if kind == "coins":  # each step changes the piles on a word; coins land by its landAt
+                out["steps"] = [
+                    {**st, "at": cue(st["at"], si, f"steps[{n}].at"), **({"landAt": cue(st["landAt"], si, f"steps[{n}].landAt")} if "landAt" in st else {})}
+                    for n, st in enumerate(item.get("steps", []))
+                ]
+            if kind == "portrait" and item.get("stamp") and "stampAt" in item:
+                add_sound(None, ("stamp", 0.6), out["stampAt"], si)
             if kind == "tableau":  # drawn scene: its animation cues are words of the narration
                 out["cues"] = {k: cue(v, si, f"cues.{k}") for k, v in item.get("cues", {}).items()}
             overlays.append(out)
-            add_sound(item.get("sfx"), SOUND.get(kind), t0, si)
+            add_sound(item.get("sfx"), SOUND.get(kind), t0 - 6 if kind == "wipe" else t0, si)
+            if kind == "coins" and item.get("sfx") is not False:
+                for st in out["steps"][1:]:
+                    add_sound(None, ("tick", 0.35), st["at"], si)
         for fx in s.get("sfx", []):
             add_sound({"name": fx["name"], "vol": fx.get("vol", 0.4), "when": fx.get("when", 0)}, None, 0, si)
 

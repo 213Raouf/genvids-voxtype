@@ -40,6 +40,12 @@ L'utilisateur parle français ; scripts et vidéos sont en anglais. **Une seule 
   dites approximatives (note dans `facts.json` → `visual_notes`). Mots juridiques (thief, fraud…) seulement si condamnation.
 - **Chiffres à l'écran = chiffres dits**, et un chiffre (`ransom`, compteur) atterrit au plus tard à la fin du nombre prononcé (`landAt`).
 - **Une ligne = une idée = un beat de carte.** Jamais plus de ~4 s sans mouvement de caméra ni nouvel élément (contrôlé).
+- **La carte est un connecteur, pas un décor permanent** : alterner les familles de plans, jamais deux fois la même de
+  suite ni plus de ~9 s (contrôlé, `[montage]`) : carte (à plat / inclinée `tilt`), archive (`document` surligné, `portrait`),
+  objet ou donnée (`macro`, `coins`, `calendar`), scène incarnée (`tableau`). Séquence type : carte 3 s → archive 3 s →
+  scène 4 s → gros plan 2 s → carte inclinée 3 s. Un chiffre devient matière (pièces, calendrier) plutôt qu'un nombre seul.
+  Transitions physiques entre lieux ou époques : `wipe` (déchirure), tampon (secousse), iris de `tableau` (`origin`).
+  Tout plan bouge un peu (poussée lente, flottement) ; un document dessiné porte « RECONSTITUTION ».
 - **La caméra montre ce que la voix dit, au moment où elle le dit** (`when: "@mot"`), jamais l'idée précédente.
 - **Lisibilité téléphone** : une FIG à la fois, 3 collages max en plus, les vieilles annotations partent (`until`).
   Zones sûres 1080x1920 : rien d'important au-dessus de 190 px ni sous 1190 px (sous-titres à 1250), marge droite 140 px.

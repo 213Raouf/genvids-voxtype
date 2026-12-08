@@ -238,6 +238,30 @@ def check_timing(sb: dict, ep: dict) -> None:
             elif o["landAt"] > round(end * FPS) + 1:
                 E(f"[chiffres] {o['id']} : '{o['text']}' atterrit à {o['landAt'] / FPS:.2f} s, après la fin du nombre dit ({end:.2f} s)")
 
+    for o in ep["overlays"]:
+        if o["kind"] == "coins" and o.get("unit"):
+            for n, st in enumerate(o.get("steps", [])):
+                prev = o["steps"][n - 1]["v"] if n else []
+                if sum(st["v"]) > sum(prev) and "landAt" not in st:
+                    W(f"[chiffres] {o['id']} étape {n} : des pièces arrivent sans landAt (« @le nombre|end »)")
+
+    # editing grammar: never the same family of shot for long (map / archive card / close-up or drawn scene)
+    def family(f: int) -> str:
+        live = [o for o in ep["overlays"] if o["t0"] <= f < o["t1"]]
+        if any(o["kind"] in ("tableau", "macro") or (o["kind"] == "calendar" and o.get("full")) for o in live):
+            return "scène"
+        if any(o["kind"] in ("document", "portrait", "coins", "calendar", "paper") for o in live):
+            return "archive"
+        return "carte"
+    run_f, run_s = family(0), 0
+    for f in range(0, total, 15):
+        fam = family(f)
+        if fam != run_f:
+            run_f, run_s = fam, f
+        elif (f - run_s) / FPS > 9 and fam != "scène":
+            W(f"[montage] {(f - run_s) / FPS:.0f} s de suite en plan « {fam} » à {run_s / FPS:.1f} s : alterner (archive, portrait, objet, scène)")
+            run_s = f
+
     # layout: one FIG at a time, safe area, clutter
     figs = sorted((o for o in ep["overlays"] if o["kind"] == "fig"), key=lambda o: o["t0"])
     for a, b in zip(figs, figs[1:]):

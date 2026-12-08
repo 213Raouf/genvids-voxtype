@@ -8,6 +8,7 @@ import type { FigOverlay, FigureOverlay, GeoRef, NoteOverlay, Overlay, PaperOver
 import { IconArt } from "../components/icons";
 import { lifeAlpha } from "../map/Annotations";
 import { Tableau } from "../tableaux/Tableau";
+import { Calendar, Coins, DocumentCard, Macro, PortraitCard, WIPE_HALF, Wipe } from "./Archive";
 
 type Ctx = { frame: number; step: number; L: Layout; near: (ref: GeoRef) => [number, number] };
 
@@ -326,7 +327,13 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
       {overlays.map((o) => {
         // the FIG card is replaced by the next one: no fade, a hard cut like a new sheet laid on top
         // the FIG card and the tableau (it animates its own entrance and exit) are cut in and out
-        const a = o.kind === "fig" || o.kind === "tableau" ? (frame >= o.t0 && frame < o.t1 ? 1 : 0) : lifeAlpha(frame, o.t0, o.t1);
+        const cut = o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || (o.kind === "calendar" && o.full === true);
+        const a =
+          o.kind === "wipe"
+            ? frame >= o.t0 - WIPE_HALF && frame <= o.t0 + WIPE_HALF ? 1 : 0
+            : cut
+              ? frame >= o.t0 && frame < o.t1 ? 1 : 0
+              : lifeAlpha(frame, o.t0, o.t1);
         if (a <= 0) return null;
         let el: React.ReactNode = null;
         if (o.kind === "fig") el = <Fig o={o} c={c} />;
@@ -335,7 +342,13 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
         else if (o.kind === "stamp") el = <Stamp o={o} c={c} />;
         else if (o.kind === "paper") el = <Paper o={o} c={c} />;
         else if (o.kind === "figure") el = <Figure o={o} c={c} />;
-        else if (o.kind === "tableau") el = <Tableau o={o} frame={frame} L={L} />;
+        else if (o.kind === "tableau") el = <Tableau o={o} frame={frame} L={L} near={near} />;
+        else if (o.kind === "document") el = <DocumentCard o={o} c={c} slot={slot} />;
+        else if (o.kind === "portrait") el = <PortraitCard o={o} c={c} slot={slot} />;
+        else if (o.kind === "macro") el = <Macro o={o} c={c} />;
+        else if (o.kind === "coins") el = <Coins o={o} c={c} slot={slot} />;
+        else if (o.kind === "calendar") el = <Calendar o={o} c={c} slot={slot} />;
+        else if (o.kind === "wipe") el = <Wipe o={o} c={c} />;
         return (
           <div key={o.id} style={{ position: "absolute", inset: 0, opacity: a }}>
             {el}
