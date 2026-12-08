@@ -31,7 +31,7 @@ if os.path.realpath(sys.executable) != os.path.realpath(VENV_PY) and os.environ.
     sys.exit(subprocess.call([VENV_PY, __file__, *sys.argv[1:]], env=env))
 
 sys.path.insert(0, str(HERE))
-from common import ep_dir, master_text  # noqa: E402
+from common import PY, ep_dir, master_text  # noqa: E402
 from spoken import pronounce, spell_numbers  # noqa: E402
 
 WINDOW_S, PAD_S = 15.0, 1.0  # emissions computed on 15 s windows with 1 s of context each side
@@ -135,7 +135,7 @@ def main() -> None:
     if "--no-import" not in sys.argv:
         mp3 = ed / "build" / "voice.mp3"
         env = {k: v for k, v in os.environ.items() if k != "TTS_LOCAL_CHILD"}
-        subprocess.run(["python3", str(HERE / "tts.py"), slug, "--import", str(mp3), "--words", str(wj)], check=True, env=env)
+        subprocess.run([PY, str(HERE / "tts.py"), slug, "--import", str(mp3), "--words", str(wj)], check=True, env=env)
 
 
 if __name__ == "__main__":

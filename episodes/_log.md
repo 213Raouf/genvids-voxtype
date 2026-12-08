@@ -12,8 +12,9 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   en plein cadre écrase les plans de port → la faire partir avant (`until`).
 - À faire : la vraie voix (Kokoro, environnement avec Hugging Face), puis valider le rythme à l'oreille.
 
-## Série Alger 1830 (français, voix ElevenLabs « Ilyass » `jpofSqItAIlT4TLP5CrK`, reels ≈ 90 s)
-- 001-alger-1830-dette-du-ble : 88,1 s ; 002-alger-1830-le-blocus : 95,1 s ; 003 en attente du quota (18 décembre).
+## Série Alger 1830 (français, reels ≈ 90 s)
+- Voix finale : « rarabe » `Cwm3Cx4hzTnlOvwkJaLd` (voix clonée de l'utilisateur), une prise par épisode, ≈ 4 100 crédits
+  pour les trois ; 001 : 90,1 s ; 002 : 90,9 s ; 003 : 99,6 s (tempo 1,06). Première voix d'essai : « Ilyass ».
 - Première série en français : `lang: fr`, nombres en lettres dans la narration, « Charles dix » envoyé à la voix.
 - Carte historique : `borders: []` (pas de frontières modernes), Régence d'Alger et France métropolitaine en polygones
   dessinés à la main (la « France » de Natural Earth inclut la Guyane).
@@ -22,3 +23,10 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   nombre (« @Deux|end ») ; les icônes à `spread` gardent leur écart en px quand la caméra dézoome (recouvrent les étiquettes) ;
   un pin dont le lieu est dit doit être là au moment du mot. Le rendu sort à ≈ -23,6 LUFS → `scripts/loudnorm.py` (-14).
 - Icônes ajoutées : dey, janissary, consul, fan, moneybag_f, coin_f, whiteflag.
+- Grammaire visuelle v3 (ép. 1) : palette « carte marine », décors pleins cadres (bureau, Casbah, split, comptes à la
+  balance, baie bloquée), document sur bureau, calendrier plein cadre en rafale, tableau de l'audience avec gros plans.
+  Ép. 2 et 3 encore en grammaire « carte seule » (avertissements `[montage]`) : à remonter sur le modèle de l'ép. 1.
+- Leçons (voix) : vérifier le compte du connecteur ElevenLabs avant de générer (il était branché sur un compte gratuit
+  sans la voix) ; `pronounce.json` rend les réécritures reproductibles ; transcription Scribe gratuite.
+- Leçons (montage) : une annotation qui finit sur une coupe plein cadre part avec la coupe (plus de fondu par-dessus) ; un
+  fond plein cadre est opaque dès sa première image (sinon un éclair de carte).

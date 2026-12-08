@@ -1,0 +1,53 @@
+# Décors, tableaux et têtes sur mesure (nouveau sujet)
+
+Les décors (`set`), les scènes dessinées (`tableau`) et les têtes de portrait (`who`) existants viennent de la série
+Alger 1830. Un nouveau sujet réutilise ce qui convient (le décor `accounts` marche pour toute histoire d'argent qui change
+de mains, `split` pour deux mondes face à face, `desk` pour une accroche « archives ») et ajoute ce qui manque. C'est l'une
+des exceptions prévues à « ne pas toucher `remotion/src/` » : on ajoute, on ne change pas ce qui sert aux épisodes existants.
+
+## Avant de dessiner
+- **Un décor sert un moment que la voix attend** : une idée qui se vit dans un lieu (une salle des comptes, un port, un
+  palais), l'accroche, la rime finale. Pas un plan décoratif. 3 à 6 décors ou tableaux par vidéo.
+- **Documenter ce qu'on dessine** : vêtements, architecture, objets d'après des sources visuelles notées dans
+  `facts.json` → `visual_notes` (portrait d'époque, gravure, photo sous licence). Un détail non sourcé est une
+  reconstitution plausible, dite comme telle dans le commentaire en tête du fichier.
+- **Jamais un visage réel inventé** : une tête dessinée s'inspire d'un portrait d'époque sourcé (domaine public) ; sans
+  portrait connu, une silhouette ou une icône.
+
+## Ajouter un décor (`set`)
+1. `remotion/src/overlays/Sets.tsx` : un composant `const MonDecor: React.FC<ArtProps> = ({ f, q, o, len }) => ...` qui
+   dessine en SVG dans un cadre de 1080x1920 unités. `f` = frame locale ; `q("cue")` = frame locale d'un mot de la voix
+   (défaut -1 = absent) ; `o` = l'overlay du storyboard (champs libres : `text`, `labels`, `lines`, `steps`...).
+2. L'enregistrer dans `ARTS` et `FOCUS` (point où converge la poussée lente), et ajouter son nom à l'union `art` de
+   `SetOverlay` dans `remotion/src/types.ts`. Les cues du storyboard (`"cues": {"port": "@port"}`) sont convertis en frames
+   par `build_timeline.py` sans rien y changer ; `steps[].at/landAt` et `lines[].at/strikeAt` aussi.
+3. Les règles du style : matières d'époque (bois, parchemin, laiton, cire, encre typographique) avec les filtres de
+   `SetDefs` ; rien ne fige (lumière qui vit, mer qui bouge, poussée lente fournie par `SetScene`) ; **chaque élément change
+   sur un mot** (au moins deux changements par décor) ; texte important entre y 190 et y 1190, à gauche de x 940 ; un tampon
+   en coin ou en bandeau haut, jamais sur un visage ni un titre ; chiffres posés au plus tard à la fin du nombre dit.
+4. Le 16:9 (version YouTube) affiche le décor en entier au centre (`meet`) : vérifier qu'il tient aussi en horizontal.
+5. Documenter la ligne du décor dans `references/storyboard-schema.md` (tableau « Décors pleins cadres »).
+
+## Ajouter une scène dessinée (`tableau`)
+Pour LE moment-clé (une rencontre, un geste) : des personnages qui bougent, une caméra qui cadre.
+1. Un fichier `remotion/src/tableaux/<NomDeScene>.tsx` qui exporte un `TableauScene` (`registry.ts`) : `world` (taille du
+   dessin), `ground`, `Art` (le dessin, frame `f` et `cues`), `camera(f, cues, aspect)` → la boîte à cadrer (plans
+   successifs : large, gros plan, champ-contrechamp), facultatifs `shake`, `tags` (cartouches nom / rôle), `Fore` (amorce
+   en premier plan). Modèle complet : `Audience1827.tsx` (commentaire de sources en tête, cues par défaut `DEF`).
+2. Outils de dessin dans `tableaux/art.tsx` : `Shape`, `Lines`, `limb`, `chain` (membres articulés), `kf` (images clés),
+   `ramp`, `blink`, `talk` (bouche qui parle entre deux frames), palette `W`.
+3. L'enregistrer dans `SCENES` (`registry.ts`). Storyboard : `{"kind": "tableau", "art": "<nom>", "cues": {...},
+   "origin": "<lieu>"}` (ouverture en iris depuis ce lieu de la carte).
+4. Un geste violent montré sans contact quand les sources hésitent ; le geste suit le récit sourcé, pas l'effet.
+
+## Ajouter une tête de portrait (`who`)
+`Bust` dans `remotion/src/overlays/Archive.tsx` : une branche `if (who === "<nom>")` qui dessine la tête en SVG (même
+taille que `hussein`, clignement fourni). Utilisée par `portrait` et par le décor `casbah` (`"who": "<nom>"`).
+
+## Ajouter une icône
+`remotion/src/components/icons.tsx` (viewBox 100 de large, `ratio`, `accent`, `tags`), puis la liste des icônes de
+`references/storyboard-schema.md`.
+
+## Contrôler
+`cd remotion && npx tsc --noEmit -p .`, puis `python3 scripts/qa_stills.py <slug> <frames>` sur les images où chaque cue
+tombe : le geste arrive sur le mot, rien n'est coupé, rien n'est sous les sous-titres.

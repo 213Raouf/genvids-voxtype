@@ -47,8 +47,17 @@ def main() -> None:
     sb = read_json(sb_path) if sb_path.exists() else {}
     text = master_text(ed)  # narration.txt (audio-first) or the storyboard's `say` fields
     if a.print:
-        print(text)
-        print(f"[i] {len(text.split())} words, {len(text)} chars", file=sys.stderr)
+        # the text to send to ElevenLabs: names respelled for the voice only (episodes/<slug>/pronounce.json);
+        # narration.txt and the subtitles keep the normal spelling, the alignment interpolates the respelled words
+        from spoken import pronounce
+
+        said = pronounce(text, ed)
+        print(said)
+        lang = sb.get("lang", "en")
+        vid = (sb.get("voice", {}) or {}).get("voice_id") or os.environ.get(f"ELEVENLABS_VOICE_ID_{lang.upper()}") \
+            or os.environ.get("ELEVENLABS_VOICE_ID")
+        print(f"[i] {len(said.split())} words, {len(said)} chars, lang {lang}, voice_id {vid or '(none: ask the user)'}"
+              + (", respelled: pronounce.json" if said != text else ""), file=sys.stderr)
         return
     if a.dry:
         return dry_run(a.slug, ed, text)

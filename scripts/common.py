@@ -27,14 +27,34 @@ def frame_size(storyboard: dict) -> tuple[int, int]:
 
 def load_env() -> None:
     env = ROOT / ".env"
-    if not env.exists():
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    resolve_browser()
+
+
+def resolve_browser() -> None:
+    """REMOTION_BROWSER that works here: the configured one if it exists, else the container's headless shell
+    (its version folder changes with the image), else none (on a PC Remotion downloads its own browser)."""
+    import glob
+
+    cur = os.environ.get("REMOTION_BROWSER", "")
+    if cur and Path(cur).exists():
         return
-    for line in env.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    found = sorted(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux*/chrome-headless-shell"))
+    if found:
+        os.environ["REMOTION_BROWSER"] = found[-1]
+    elif cur:
+        print(f"[!] REMOTION_BROWSER={cur} not found: Remotion will use its own browser")
+        os.environ.pop("REMOTION_BROWSER", None)
+
+
+# the interpreter name for a child script that must run outside a venv (Windows has no python3)
+PY = "python" if os.name == "nt" else "python3"
 
 
 def ep_dir(slug: str) -> Path:

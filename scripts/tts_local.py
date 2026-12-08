@@ -43,7 +43,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
 
-from common import delivery_for, ep_dir, master_text, narration_lines, norm_text, read_json  # noqa: E402
+from common import PY, delivery_for, ep_dir, master_text, narration_lines, norm_text, read_json  # noqa: E402
 from spoken import pronounce, spell_numbers  # noqa: E402
 
 SR_OUT = 24000
@@ -286,7 +286,7 @@ def main() -> None:
     if dur > 88:
         print("[!] over 88 s: use --target 86, or cut words (python3 scripts/tighten_voice.py is the ElevenLabs fallback, see references/voice.md)")
     env = {k: v for k, v in os.environ.items() if k not in ("TTS_LOCAL_CHILD",)}
-    subprocess.run(["python3", str(HERE / "tts.py"), a.slug, "--import", str(mp3), "--words", str(build / "words.json")], check=True, env=env)
+    subprocess.run([PY, str(HERE / "tts.py"), a.slug, "--import", str(mp3), "--words", str(build / "words.json")], check=True, env=env)
 
 
 if __name__ == "__main__":

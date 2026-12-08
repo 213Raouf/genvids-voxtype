@@ -264,7 +264,7 @@
           "traveler": "ship",
           "draw": 60,
           "when": "@shipped",
-          "until": "s6",
+          "until": "s5",
           "label": "East India Co."
         },
         {
@@ -435,7 +435,7 @@
           "london",
           "boston"
         ],
-        "pad": 0.12
+        "pad": 0.22
       },
       "fig": {
         "text": "Pay the tax, accept the right to tax.",

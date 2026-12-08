@@ -19,4 +19,4 @@ Le `drop` ajoute inspiration + impact + coupure de la nappe à la fin de la lign
 
 ## review.md (la seule validation humaine)
 Sections : Angle, **Go/No-Go**, Script numéroté (rôles), Chaîne causale (donc / mais), Chiffres dits = chiffres à l'écran,
-Sources principales. Écrit en français, script en anglais.
+Sources principales. Écrit en français, script dans la langue de la vidéo (anglais par défaut).
