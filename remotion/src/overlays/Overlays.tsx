@@ -320,6 +320,9 @@ const rank = (o: Overlay) =>
   o.kind === "set" || o.kind === "tableau" || o.kind === "macro" || (o.kind === "calendar" && o.full === true) ? 0 : o.kind === "wipe" ? 2 : 1;
 const ordered = (os: Overlay[]) => os.map((o, i) => [o, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((p) => p[0]);
 
+const isCut = (o: Overlay): boolean =>
+  o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || o.kind === "set" || (o.kind === "calendar" && o.full === true) || (o.kind === "document" && o.desk === true);
+
 export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: number; L: Layout; near: (ref: GeoRef) => [number, number] }> = ({
   overlays,
   frame,
@@ -333,14 +336,17 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
       {ordered(overlays).map((o) => {
         // the FIG card is replaced by the next one: no fade, a hard cut like a new sheet laid on top
         // the FIG card and the tableau (it animates its own entrance and exit) are cut in and out
-        const cut =
-          o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || o.kind === "set" || (o.kind === "calendar" && o.full === true) || (o.kind === "document" && o.desk === true);
+        const cut = isCut(o);
+        // an annotation whose end meets a full-frame backdrop cut leaves with that cut, instead of fading over it
+        const meets = cut ? [] : overlays.filter((b) => b !== o && isCut(b) && Math.abs(b.t0 - o.t1) <= 3).map((b) => b.t0);
         const a =
           o.kind === "wipe"
             ? frame >= o.t0 - WIPE_HALF && frame <= o.t0 + WIPE_HALF ? 1 : 0
             : cut
               ? frame >= o.t0 && frame < o.t1 ? 1 : 0
-              : lifeAlpha(frame, o.t0, o.t1);
+              : meets.length
+                ? frame < Math.min(...meets) ? lifeAlpha(frame, o.t0, o.t1 + 30) : 0
+                : lifeAlpha(frame, o.t0, o.t1);
         if (a <= 0) return null;
         let el: React.ReactNode = null;
         if (o.kind === "fig") el = <Fig o={o} c={c} />;

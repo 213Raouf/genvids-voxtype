@@ -1,0 +1,1508 @@
+[
+ {
+  "text": "Vingt",
+  "type": "word",
+  "start": 0.0,
+  "end": 0.252
+ },
+ {
+  "text": "et",
+  "type": "word",
+  "start": 0.328,
+  "end": 0.373
+ },
+ {
+  "text": "un",
+  "type": "word",
+  "start": 0.438,
+  "end": 0.492
+ },
+ {
+  "text": "jours.",
+  "type": "word",
+  "start": 0.57,
+  "end": 0.964
+ },
+ {
+  "text": "C'est",
+  "type": "word",
+  "start": 1.128,
+  "end": 1.325
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 1.347,
+  "end": 1.424
+ },
+ {
+  "text": "temps",
+  "type": "word",
+  "start": 1.49,
+  "end": 1.687
+ },
+ {
+  "text": "qu'il",
+  "type": "word",
+  "start": 1.708,
+  "end": 1.829
+ },
+ {
+  "text": "faut",
+  "type": "word",
+  "start": 1.895,
+  "end": 2.059
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 2.114,
+  "end": 2.147
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 2.179,
+  "end": 2.245
+ },
+ {
+  "text": "France",
+  "type": "word",
+  "start": 2.311,
+  "end": 2.925
+ },
+ {
+  "text": "pour",
+  "type": "word",
+  "start": 3.034,
+  "end": 3.198
+ },
+ {
+  "text": "prendre",
+  "type": "word",
+  "start": 3.231,
+  "end": 3.581
+ },
+ {
+  "text": "Alger,",
+  "type": "word",
+  "start": 3.604,
+  "end": 4.108
+ },
+ {
+  "text": "en",
+  "type": "word",
+  "start": 4.25,
+  "end": 4.425
+ },
+ {
+  "text": "1830.",
+  "type": "word",
+  "start": 4.469,
+  "end": 5.794
+ },
+ {
+  "text": "Et",
+  "type": "word",
+  "start": 6.455,
+  "end": 6.597
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 6.642,
+  "end": 6.663
+ },
+ {
+  "text": "Paris,",
+  "type": "word",
+  "start": 6.729,
+  "end": 7.21
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 7.375,
+  "end": 7.474
+ },
+ {
+  "text": "roi",
+  "type": "word",
+  "start": 7.517,
+  "end": 7.692
+ },
+ {
+  "text": "Charles",
+  "type": "word",
+  "start": 7.725,
+  "end": 8.098
+ },
+ {
+  "text": "dix",
+  "type": "word",
+  "start": 8.131,
+  "end": 8.393
+ },
+ {
+  "text": "compte",
+  "type": "word",
+  "start": 8.503,
+  "end": 8.777
+ },
+ {
+  "text": "sur",
+  "type": "word",
+  "start": 8.799,
+  "end": 8.942
+ },
+ {
+  "text": "cette",
+  "type": "word",
+  "start": 8.985,
+  "end": 9.149
+ },
+ {
+  "text": "victoire",
+  "type": "word",
+  "start": 9.172,
+  "end": 9.675
+ },
+ {
+  "text": "pour",
+  "type": "word",
+  "start": 9.697,
+  "end": 9.828
+ },
+ {
+  "text": "sauver",
+  "type": "word",
+  "start": 9.873,
+  "end": 10.135
+ },
+ {
+  "text": "son",
+  "type": "word",
+  "start": 10.168,
+  "end": 10.31
+ },
+ {
+  "text": "trône.",
+  "type": "word",
+  "start": 10.365,
+  "end": 10.902
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 11.263,
+  "end": 11.384
+ },
+ {
+  "text": "25",
+  "type": "word",
+  "start": 11.439,
+  "end": 11.921
+ },
+ {
+  "text": "mai,",
+  "type": "word",
+  "start": 12.03,
+  "end": 12.37
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 12.567,
+  "end": 12.665
+ },
+ {
+  "text": "flotte",
+  "type": "word",
+  "start": 12.742,
+  "end": 13.059
+ },
+ {
+  "text": "quitte",
+  "type": "word",
+  "start": 13.125,
+  "end": 13.41
+ },
+ {
+  "text": "Toulon.",
+  "type": "word",
+  "start": 13.465,
+  "end": 13.958
+ },
+ {
+  "text": "Après",
+  "type": "word",
+  "start": 14.188,
+  "end": 14.516
+ },
+ {
+  "text": "une",
+  "type": "word",
+  "start": 14.592,
+  "end": 14.67
+ },
+ {
+  "text": "tempête,",
+  "type": "word",
+  "start": 14.702,
+  "end": 15.305
+ },
+ {
+  "text": "elle",
+  "type": "word",
+  "start": 15.535,
+  "end": 15.709
+ },
+ {
+  "text": "se",
+  "type": "word",
+  "start": 15.742,
+  "end": 15.842
+ },
+ {
+  "text": "regroupe",
+  "type": "word",
+  "start": 15.896,
+  "end": 16.291
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 16.312,
+  "end": 16.334
+ },
+ {
+  "text": "Palma,",
+  "type": "word",
+  "start": 16.389,
+  "end": 16.97
+ },
+ {
+  "text": "aux",
+  "type": "word",
+  "start": 17.035,
+  "end": 17.199
+ },
+ {
+  "text": "Baléares.",
+  "type": "word",
+  "start": 17.232,
+  "end": 17.911
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 18.273,
+  "end": 18.415
+ },
+ {
+  "text": "14",
+  "type": "word",
+  "start": 18.448,
+  "end": 18.854
+ },
+ {
+  "text": "juin,",
+  "type": "word",
+  "start": 18.93,
+  "end": 19.456
+ },
+ {
+  "text": "l'armée",
+  "type": "word",
+  "start": 19.653,
+  "end": 19.981
+ },
+ {
+  "text": "débarque",
+  "type": "word",
+  "start": 20.004,
+  "end": 20.496
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 20.551,
+  "end": 20.617
+ },
+ {
+  "text": "Sidi-Ferruch,",
+  "type": "word",
+  "start": 20.693,
+  "end": 21.592
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 21.712,
+  "end": 21.756
+ },
+ {
+  "text": "une",
+  "type": "word",
+  "start": 21.832,
+  "end": 21.92
+ },
+ {
+  "text": "vingtaine",
+  "type": "word",
+  "start": 21.953,
+  "end": 22.292
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 22.314,
+  "end": 22.38
+ },
+ {
+  "text": "kilomètres",
+  "type": "word",
+  "start": 22.424,
+  "end": 22.939
+ },
+ {
+  "text": "d'Alger.",
+  "type": "word",
+  "start": 22.96,
+  "end": 23.497
+ },
+ {
+  "text": "Exactement",
+  "type": "word",
+  "start": 23.804,
+  "end": 24.483
+ },
+ {
+  "text": "là",
+  "type": "word",
+  "start": 24.527,
+  "end": 24.614
+ },
+ {
+  "text": "où",
+  "type": "word",
+  "start": 24.669,
+  "end": 24.735
+ },
+ {
+  "text": "l'espion",
+  "type": "word",
+  "start": 24.768,
+  "end": 25.151
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 25.195,
+  "end": 25.25
+ },
+ {
+  "text": "Napoléon",
+  "type": "word",
+  "start": 25.305,
+  "end": 25.764
+ },
+ {
+  "text": "l'avait",
+  "type": "word",
+  "start": 25.808,
+  "end": 26.027
+ },
+ {
+  "text": "conseillé.",
+  "type": "word",
+  "start": 26.049,
+  "end": 26.728
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 27.09,
+  "end": 27.222
+ },
+ {
+  "text": "dais",
+  "type": "word",
+  "start": 27.276,
+  "end": 27.528
+ },
+ {
+  "text": "Hussein",
+  "type": "word",
+  "start": 27.583,
+  "end": 28.075
+ },
+ {
+  "text": "rassemble",
+  "type": "word",
+  "start": 28.163,
+  "end": 28.722
+ },
+ {
+  "text": "janissaires",
+  "type": "word",
+  "start": 28.766,
+  "end": 29.379
+ },
+ {
+  "text": "et",
+  "type": "word",
+  "start": 29.423,
+  "end": 29.477
+ },
+ {
+  "text": "contingents",
+  "type": "word",
+  "start": 29.51,
+  "end": 30.08
+ },
+ {
+  "text": "des",
+  "type": "word",
+  "start": 30.102,
+  "end": 30.19
+ },
+ {
+  "text": "provinces",
+  "type": "word",
+  "start": 30.223,
+  "end": 30.748
+ },
+ {
+  "text": "sur",
+  "type": "word",
+  "start": 30.77,
+  "end": 30.912
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 30.934,
+  "end": 30.989
+ },
+ {
+  "text": "plateau",
+  "type": "word",
+  "start": 31.033,
+  "end": 31.307
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 31.35,
+  "end": 31.427
+ },
+ {
+  "text": "Staouéli.",
+  "type": "word",
+  "start": 31.46,
+  "end": 32.193
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 32.501,
+  "end": 32.61
+ },
+ {
+  "text": "19",
+  "type": "word",
+  "start": 32.654,
+  "end": 33.015
+ },
+ {
+  "text": "juin,",
+  "type": "word",
+  "start": 33.103,
+  "end": 33.475
+ },
+ {
+  "text": "ils",
+  "type": "word",
+  "start": 33.563,
+  "end": 33.738
+ },
+ {
+  "text": "attaquent.",
+  "type": "word",
+  "start": 33.825,
+  "end": 34.374
+ },
+ {
+  "text": "En",
+  "type": "word",
+  "start": 34.483,
+  "end": 34.625
+ },
+ {
+  "text": "quelques",
+  "type": "word",
+  "start": 34.68,
+  "end": 35.02
+ },
+ {
+  "text": "heures,",
+  "type": "word",
+  "start": 35.129,
+  "end": 35.524
+ },
+ {
+  "text": "ils",
+  "type": "word",
+  "start": 35.666,
+  "end": 35.797
+ },
+ {
+  "text": "sont",
+  "type": "word",
+  "start": 35.819,
+  "end": 35.973
+ },
+ {
+  "text": "repoussés,",
+  "type": "word",
+  "start": 36.006,
+  "end": 36.707
+ },
+ {
+  "text": "et",
+  "type": "word",
+  "start": 36.849,
+  "end": 37.002
+ },
+ {
+  "text": "perdent",
+  "type": "word",
+  "start": 37.057,
+  "end": 37.462
+ },
+ {
+  "text": "leur",
+  "type": "word",
+  "start": 37.484,
+  "end": 37.638
+ },
+ {
+  "text": "camp.",
+  "type": "word",
+  "start": 37.714,
+  "end": 38.075
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 38.492,
+  "end": 38.579
+ },
+ {
+  "text": "24",
+  "type": "word",
+  "start": 38.623,
+  "end": 39.083
+ },
+ {
+  "text": "juin,",
+  "type": "word",
+  "start": 39.149,
+  "end": 39.532
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 39.675,
+  "end": 39.729
+ },
+ {
+  "text": "Sidi",
+  "type": "word",
+  "start": 39.817,
+  "end": 40.047
+ },
+ {
+  "text": "Khalef",
+  "type": "word",
+  "start": 40.102,
+  "end": 40.475
+ },
+ {
+  "text": ":",
+  "type": "word",
+  "start": 40.639,
+  "end": 40.682
+ },
+ {
+  "text": "nouvelle",
+  "type": "word",
+  "start": 40.945,
+  "end": 41.262
+ },
+ {
+  "text": "attaque,",
+  "type": "word",
+  "start": 41.285,
+  "end": 41.734
+ },
+ {
+  "text": "nouvelle",
+  "type": "word",
+  "start": 41.822,
+  "end": 42.117
+ },
+ {
+  "text": "retraite.",
+  "type": "word",
+  "start": 42.15,
+  "end": 42.785
+ },
+ {
+  "text": "Les",
+  "type": "word",
+  "start": 43.201,
+  "end": 43.311
+ },
+ {
+  "text": "Français",
+  "type": "word",
+  "start": 43.343,
+  "end": 43.683
+ },
+ {
+  "text": "marchent",
+  "type": "word",
+  "start": 43.727,
+  "end": 44.023
+ },
+ {
+  "text": "alors",
+  "type": "word",
+  "start": 44.099,
+  "end": 44.362
+ },
+ {
+  "text": "sur",
+  "type": "word",
+  "start": 44.384,
+  "end": 44.505
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 44.526,
+  "end": 44.592
+ },
+ {
+  "text": "Fort",
+  "type": "word",
+  "start": 44.647,
+  "end": 44.833
+ },
+ {
+  "text": "l'Empereur,",
+  "type": "word",
+  "start": 44.856,
+  "end": 45.425
+ },
+ {
+  "text": "qui",
+  "type": "word",
+  "start": 45.655,
+  "end": 45.764
+ },
+ {
+  "text": "garde",
+  "type": "word",
+  "start": 45.808,
+  "end": 46.038
+ },
+ {
+  "text": "Alger",
+  "type": "word",
+  "start": 46.06,
+  "end": 46.301
+ },
+ {
+  "text": "par",
+  "type": "word",
+  "start": 46.334,
+  "end": 46.455
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 46.487,
+  "end": 46.564
+ },
+ {
+  "text": "sud.",
+  "type": "word",
+  "start": 46.619,
+  "end": 47.068
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 47.637,
+  "end": 47.769
+ },
+ {
+  "text": "4",
+  "type": "word",
+  "start": 47.802,
+  "end": 48.054
+ },
+ {
+  "text": "juillet,",
+  "type": "word",
+  "start": 48.108,
+  "end": 48.546
+ },
+ {
+  "text": "avant",
+  "type": "word",
+  "start": 48.623,
+  "end": 48.897
+ },
+ {
+  "text": "l'aube,",
+  "type": "word",
+  "start": 48.929,
+  "end": 49.302
+ },
+ {
+  "text": "leurs",
+  "type": "word",
+  "start": 49.499,
+  "end": 49.675
+ },
+ {
+  "text": "canons",
+  "type": "word",
+  "start": 49.708,
+  "end": 50.079
+ },
+ {
+  "text": "ouvrent",
+  "type": "word",
+  "start": 50.145,
+  "end": 50.463
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 50.485,
+  "end": 50.551
+ },
+ {
+  "text": "feu.",
+  "type": "word",
+  "start": 50.616,
+  "end": 50.945
+ },
+ {
+  "text": "Vers",
+  "type": "word",
+  "start": 51.361,
+  "end": 51.558
+ },
+ {
+  "text": "dix",
+  "type": "word",
+  "start": 51.58,
+  "end": 51.756
+ },
+ {
+  "text": "heures,",
+  "type": "word",
+  "start": 51.81,
+  "end": 52.205
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 52.347,
+  "end": 52.435
+ },
+ {
+  "text": "fort",
+  "type": "word",
+  "start": 52.5,
+  "end": 52.687
+ },
+ {
+  "text": "se",
+  "type": "word",
+  "start": 52.708,
+  "end": 52.807
+ },
+ {
+  "text": "tait.",
+  "type": "word",
+  "start": 52.873,
+  "end": 53.201
+ },
+ {
+  "text": "Ses",
+  "type": "word",
+  "start": 53.508,
+  "end": 53.661
+ },
+ {
+  "text": "défenseurs",
+  "type": "word",
+  "start": 53.683,
+  "end": 54.198
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 54.22,
+  "end": 54.286
+ },
+ {
+  "text": "font",
+  "type": "word",
+  "start": 54.329,
+  "end": 54.472
+ },
+ {
+  "text": "sauter,",
+  "type": "word",
+  "start": 54.516,
+  "end": 54.942
+ },
+ {
+  "text": "et",
+  "type": "word",
+  "start": 54.987,
+  "end": 55.118
+ },
+ {
+  "text": "se",
+  "type": "word",
+  "start": 55.151,
+  "end": 55.239
+ },
+ {
+  "text": "replient.",
+  "type": "word",
+  "start": 55.305,
+  "end": 55.863
+ },
+ {
+  "text": "Alger",
+  "type": "word",
+  "start": 56.345,
+  "end": 56.826
+ },
+ {
+  "text": "est",
+  "type": "word",
+  "start": 56.992,
+  "end": 57.156
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 57.243,
+  "end": 57.265
+ },
+ {
+  "text": "portée",
+  "type": "word",
+  "start": 57.342,
+  "end": 57.626
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 57.648,
+  "end": 57.714
+ },
+ {
+  "text": "canon.",
+  "type": "word",
+  "start": 57.758,
+  "end": 58.185
+ },
+ {
+  "text": "Le",
+  "type": "word",
+  "start": 58.842,
+  "end": 58.985
+ },
+ {
+  "text": "5",
+  "type": "word",
+  "start": 59.028,
+  "end": 59.313
+ },
+ {
+  "text": "juillet",
+  "type": "word",
+  "start": 59.423,
+  "end": 59.773
+ },
+ {
+  "text": "1830,",
+  "type": "word",
+  "start": 59.839,
+  "end": 60.901
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 61.208,
+  "end": 61.307
+ },
+ {
+  "text": "dais",
+  "type": "word",
+  "start": 61.361,
+  "end": 61.625
+ },
+ {
+  "text": "Hussein",
+  "type": "word",
+  "start": 61.646,
+  "end": 62.128
+ },
+ {
+  "text": "capitule,",
+  "type": "word",
+  "start": 62.205,
+  "end": 62.982
+ },
+ {
+  "text": "et",
+  "type": "word",
+  "start": 63.146,
+  "end": 63.3
+ },
+ {
+  "text": "part",
+  "type": "word",
+  "start": 63.355,
+  "end": 63.727
+ },
+ {
+  "text": "en",
+  "type": "word",
+  "start": 63.749,
+  "end": 63.99
+ },
+ {
+  "text": "exil",
+  "type": "word",
+  "start": 64.067,
+  "end": 64.472
+ },
+ {
+  "text": "à",
+  "type": "word",
+  "start": 64.581,
+  "end": 64.625
+ },
+ {
+  "text": "Naples.",
+  "type": "word",
+  "start": 64.735,
+  "end": 65.227
+ },
+ {
+  "text": "Trois",
+  "type": "word",
+  "start": 65.797,
+  "end": 66.104
+ },
+ {
+  "text": "siècles",
+  "type": "word",
+  "start": 66.137,
+  "end": 66.575
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 66.596,
+  "end": 66.684
+ },
+ {
+  "text": "Régence",
+  "type": "word",
+  "start": 66.728,
+  "end": 67.21
+ },
+ {
+  "text": "s'arrêtent",
+  "type": "word",
+  "start": 67.287,
+  "end": 67.779
+ },
+ {
+  "text": "là.",
+  "type": "word",
+  "start": 67.802,
+  "end": 68.119
+ },
+ {
+  "text": "Dans",
+  "type": "word",
+  "start": 68.449,
+  "end": 68.603
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 68.625,
+  "end": 68.691
+ },
+ {
+  "text": "Casbah,",
+  "type": "word",
+  "start": 68.756,
+  "end": 69.304
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 69.534,
+  "end": 69.632
+ },
+ {
+  "text": "France",
+  "type": "word",
+  "start": 69.698,
+  "end": 70.092
+ },
+ {
+  "text": "saisit",
+  "type": "word",
+  "start": 70.18,
+  "end": 70.53
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 70.552,
+  "end": 70.629
+ },
+ {
+  "text": "trésor",
+  "type": "word",
+  "start": 70.673,
+  "end": 71.067
+ },
+ {
+  "text": "du",
+  "type": "word",
+  "start": 71.122,
+  "end": 71.232
+ },
+ {
+  "text": "dais",
+  "type": "word",
+  "start": 71.297,
+  "end": 71.539
+ },
+ {
+  "text": ":",
+  "type": "word",
+  "start": 71.615,
+  "end": 71.758
+ },
+ {
+  "text": "au",
+  "type": "word",
+  "start": 71.988,
+  "end": 72.13
+ },
+ {
+  "text": "moins",
+  "type": "word",
+  "start": 72.195,
+  "end": 72.414
+ },
+ {
+  "text": "quarante-huit",
+  "type": "word",
+  "start": 72.447,
+  "end": 72.951
+ },
+ {
+  "text": "millions",
+  "type": "word",
+  "start": 72.984,
+  "end": 73.269
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 73.291,
+  "end": 73.368
+ },
+ {
+  "text": "francs.",
+  "type": "word",
+  "start": 73.433,
+  "end": 73.882
+ },
+ {
+  "text": "Presque",
+  "type": "word",
+  "start": 74.241,
+  "end": 74.602
+ },
+ {
+  "text": "sept",
+  "type": "word",
+  "start": 74.646,
+  "end": 74.822
+ },
+ {
+  "text": "fois",
+  "type": "word",
+  "start": 74.876,
+  "end": 75.051
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 75.074,
+  "end": 75.15
+ },
+ {
+  "text": "dette",
+  "type": "word",
+  "start": 75.216,
+  "end": 75.468
+ },
+ {
+  "text": "de",
+  "type": "word",
+  "start": 75.523,
+  "end": 75.61
+ },
+ {
+  "text": "blé",
+  "type": "word",
+  "start": 75.665,
+  "end": 75.939
+ },
+ {
+  "text": "dont",
+  "type": "word",
+  "start": 76.015,
+  "end": 76.245
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 76.289,
+  "end": 76.376
+ },
+ {
+  "text": "dais",
+  "type": "word",
+  "start": 76.442,
+  "end": 76.694
+ },
+ {
+  "text": "n'a",
+  "type": "word",
+  "start": 76.76,
+  "end": 76.858
+ },
+ {
+  "text": "jamais",
+  "type": "word",
+  "start": 76.925,
+  "end": 77.176
+ },
+ {
+  "text": "touché",
+  "type": "word",
+  "start": 77.209,
+  "end": 77.548
+ },
+ {
+  "text": "un",
+  "type": "word",
+  "start": 77.614,
+  "end": 77.713
+ },
+ {
+  "text": "franc.",
+  "type": "word",
+  "start": 77.768,
+  "end": 78.129
+ },
+ {
+  "text": "À",
+  "type": "word",
+  "start": 79.027,
+  "end": 79.104
+ },
+ {
+  "text": "Paris,",
+  "type": "word",
+  "start": 79.18,
+  "end": 79.783
+ },
+ {
+  "text": "la",
+  "type": "word",
+  "start": 79.947,
+  "end": 80.035
+ },
+ {
+  "text": "victoire",
+  "type": "word",
+  "start": 80.09,
+  "end": 80.582
+ },
+ {
+  "text": "rassure",
+  "type": "word",
+  "start": 80.615,
+  "end": 81.031
+ },
+ {
+  "text": "Charles",
+  "type": "word",
+  "start": 81.054,
+  "end": 81.404
+ },
+ {
+  "text": "dix.",
+  "type": "word",
+  "start": 81.437,
+  "end": 81.929
+ },
+ {
+  "text": "Il",
+  "type": "word",
+  "start": 82.292,
+  "end": 82.456
+ },
+ {
+  "text": "durcit",
+  "type": "word",
+  "start": 82.532,
+  "end": 82.948
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 82.981,
+  "end": 83.069
+ },
+ {
+  "text": "ton.",
+  "type": "word",
+  "start": 83.135,
+  "end": 83.485
+ },
+ {
+  "text": "Fin",
+  "type": "word",
+  "start": 84.055,
+  "end": 84.274
+ },
+ {
+  "text": "juillet,",
+  "type": "word",
+  "start": 84.328,
+  "end": 84.898
+ },
+ {
+  "text": "Paris",
+  "type": "word",
+  "start": 85.128,
+  "end": 85.49
+ },
+ {
+  "text": "se",
+  "type": "word",
+  "start": 85.511,
+  "end": 85.621
+ },
+ {
+  "text": "soulève.",
+  "type": "word",
+  "start": 85.675,
+  "end": 86.3
+ },
+ {
+  "text": "En",
+  "type": "word",
+  "start": 86.716,
+  "end": 86.892
+ },
+ {
+  "text": "trois",
+  "type": "word",
+  "start": 86.935,
+  "end": 87.165
+ },
+ {
+  "text": "jours,",
+  "type": "word",
+  "start": 87.198,
+  "end": 87.68
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 87.91,
+  "end": 88.008
+ },
+ {
+  "text": "roi",
+  "type": "word",
+  "start": 88.063,
+  "end": 88.25
+ },
+ {
+  "text": "perd",
+  "type": "word",
+  "start": 88.305,
+  "end": 88.502
+ },
+ {
+  "text": "son",
+  "type": "word",
+  "start": 88.535,
+  "end": 88.666
+ },
+ {
+  "text": "trône.",
+  "type": "word",
+  "start": 88.721,
+  "end": 89.236
+ },
+ {
+  "text": "Alger",
+  "type": "word",
+  "start": 89.717,
+  "end": 90.156
+ },
+ {
+  "text": "devait",
+  "type": "word",
+  "start": 90.221,
+  "end": 90.451
+ },
+ {
+  "text": "le",
+  "type": "word",
+  "start": 90.473,
+  "end": 90.55
+ },
+ {
+  "text": "sauver.",
+  "type": "word",
+  "start": 90.593,
+  "end": 91.142
+ },
+ {
+  "text": "C'est",
+  "type": "word",
+  "start": 91.448,
+  "end": 91.634
+ },
+ {
+  "text": "lui",
+  "type": "word",
+  "start": 91.656,
+  "end": 91.821
+ },
+ {
+  "text": "qui",
+  "type": "word",
+  "start": 91.886,
+  "end": 91.974
+ },
+ {
+  "text": "tombe.",
+  "type": "word",
+  "start": 92.04,
+  "end": 92.489
+ },
+ {
+  "text": "La",
+  "type": "word",
+  "start": 93.058,
+  "end": 93.19
+ },
+ {
+  "text": "France,",
+  "type": "word",
+  "start": 93.244,
+  "end": 93.758
+ },
+ {
+  "text": "elle,",
+  "type": "word",
+  "start": 93.836,
+  "end": 94.164
+ },
+ {
+  "text": "restera",
+  "type": "word",
+  "start": 94.274,
+  "end": 94.744
+ },
+ {
+  "text": "cent",
+  "type": "word",
+  "start": 94.822,
+  "end": 95.074
+ },
+ {
+  "text": "trente-deux",
+  "type": "word",
+  "start": 95.117,
+  "end": 95.511
+ },
+ {
+  "text": "ans",
+  "type": "word",
+  "start": 95.621,
+  "end": 95.796
+ },
+ {
+  "text": ":",
+  "type": "word",
+  "start": 95.906,
+  "end": 95.949
+ },
+ {
+  "text": "jusqu'au",
+  "type": "word",
+  "start": 96.311,
+  "end": 96.683
+ },
+ {
+  "text": "5",
+  "type": "word",
+  "start": 96.727,
+  "end": 96.99
+ },
+ {
+  "text": "juillet",
+  "type": "word",
+  "start": 97.044,
+  "end": 97.395
+ },
+ {
+  "text": "1962.",
+  "type": "word",
+  "start": 97.428,
+  "end": 98.918
+ }
+]

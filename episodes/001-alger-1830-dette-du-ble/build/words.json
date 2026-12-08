@@ -8,1387 +8,1387 @@
  {
   "text": "dette",
   "type": "word",
-  "start": 0.232,
-  "end": 0.464
+  "start": 0.255,
+  "end": 0.522
  },
  {
   "text": "de",
   "type": "word",
-  "start": 0.499,
-  "end": 0.592
+  "start": 0.557,
+  "end": 0.639
  },
  {
   "text": "blé.",
   "type": "word",
-  "start": 0.65,
-  "end": 1.068
+  "start": 0.708,
+  "end": 1.115
  },
  {
   "text": "Un",
   "type": "word",
-  "start": 1.242,
-  "end": 1.405
+  "start": 1.161,
+  "end": 1.254
  },
  {
   "text": "coup",
   "type": "word",
-  "start": 1.463,
-  "end": 1.602
+  "start": 1.3,
+  "end": 1.451
  },
  {
   "text": "d'éventail.",
   "type": "word",
-  "start": 1.637,
-  "end": 2.38
+  "start": 1.474,
+  "end": 2.148
  },
  {
   "text": "Et",
   "type": "word",
-  "start": 2.589,
-  "end": 2.74
+  "start": 2.322,
+  "end": 2.473
  },
  {
   "text": "cent",
   "type": "word",
-  "start": 2.798,
-  "end": 3.007
+  "start": 2.531,
+  "end": 2.74
  },
  {
   "text": "trente-deux",
   "type": "word",
-  "start": 3.03,
-  "end": 3.483
+  "start": 2.763,
+  "end": 3.181
  },
  {
   "text": "ans",
   "type": "word",
-  "start": 3.576,
-  "end": 3.68
+  "start": 3.274,
+  "end": 3.379
  },
  {
   "text": "de",
   "type": "word",
-  "start": 3.704,
-  "end": 3.773
+  "start": 3.402,
+  "end": 3.46
  },
  {
   "text": "colonisation.",
   "type": "word",
-  "start": 3.831,
-  "end": 4.807
+  "start": 3.518,
+  "end": 4.505
  },
  {
   "text": "Tout",
   "type": "word",
-  "start": 5.507,
-  "end": 5.692
+  "start": 5.205,
+  "end": 5.414
  },
  {
   "text": "commence",
   "type": "word",
-  "start": 5.716,
-  "end": 6.099
+  "start": 5.437,
+  "end": 5.855
  },
  {
   "text": "à",
   "type": "word",
-  "start": 6.134,
-  "end": 6.157
+  "start": 5.913,
+  "end": 5.936
  },
  {
   "text": "Alger,",
   "type": "word",
-  "start": 6.273,
-  "end": 6.853
+  "start": 5.994,
+  "end": 6.447
  },
  {
   "text": "à",
   "type": "word",
-  "start": 7.028,
-  "end": 7.074
+  "start": 6.563,
+  "end": 6.598
  },
  {
   "text": "la",
   "type": "word",
-  "start": 7.155,
-  "end": 7.225
+  "start": 6.679,
+  "end": 6.76
  },
  {
   "text": "fin",
   "type": "word",
-  "start": 7.318,
-  "end": 7.48
+  "start": 6.853,
+  "end": 7.039
  },
  {
   "text": "du",
   "type": "word",
-  "start": 7.527,
-  "end": 7.62
+  "start": 7.097,
+  "end": 7.213
  },
  {
   "text": "dix-huitième",
   "type": "word",
-  "start": 7.666,
-  "end": 8.258
+  "start": 7.26,
+  "end": 7.887
  },
  {
   "text": "siècle.",
   "type": "word",
-  "start": 8.293,
-  "end": 8.827
+  "start": 7.91,
+  "end": 8.363
  },
  {
   "text": "C'est",
   "type": "word",
-  "start": 9.036,
-  "end": 9.222
+  "start": 8.688,
+  "end": 8.897
  },
  {
   "text": "la",
   "type": "word",
-  "start": 9.245,
-  "end": 9.303
+  "start": 8.92,
+  "end": 8.99
  },
  {
   "text": "capitale",
   "type": "word",
-  "start": 9.361,
-  "end": 9.895
+  "start": 9.071,
+  "end": 9.675
  },
  {
   "text": "d'une",
   "type": "word",
-  "start": 9.918,
-  "end": 10.104
+  "start": 9.698,
+  "end": 9.918
  },
  {
   "text": "Régence",
   "type": "word",
-  "start": 10.139,
-  "end": 10.569
+  "start": 9.976,
+  "end": 10.452
  },
  {
   "text": "de",
   "type": "word",
-  "start": 10.592,
-  "end": 10.661
+  "start": 10.476,
+  "end": 10.545
  },
  {
   "text": "l'Empire",
   "type": "word",
-  "start": 10.708,
-  "end": 11.079
+  "start": 10.592,
+  "end": 10.975
  },
  {
   "text": "ottoman,",
   "type": "word",
-  "start": 11.103,
-  "end": 11.613
+  "start": 11.021,
+  "end": 11.706
  },
  {
   "text": "qui",
   "type": "word",
-  "start": 11.788,
-  "end": 11.915
+  "start": 11.915,
+  "end": 12.008
  },
  {
   "text": "se",
   "type": "word",
-  "start": 11.973,
-  "end": 12.066
+  "start": 12.066,
+  "end": 12.171
  },
  {
   "text": "gouverne",
   "type": "word",
-  "start": 12.124,
-  "end": 12.565
+  "start": 12.217,
+  "end": 12.658
  },
  {
   "text": "seule.",
   "type": "word",
-  "start": 12.635,
-  "end": 13.065
+  "start": 12.728,
+  "end": 13.216
  },
  {
   "text": "Son",
   "type": "word",
-  "start": 13.309,
-  "end": 13.541
+  "start": 13.494,
+  "end": 13.715
  },
  {
   "text": "chef,",
   "type": "word",
-  "start": 13.599,
-  "end": 14.04
+  "start": 13.773,
+  "end": 14.202
  },
  {
   "text": "élu",
   "type": "word",
-  "start": 14.214,
+  "start": 14.249,
   "end": 14.516
  },
  {
   "text": "par",
   "type": "word",
   "start": 14.574,
-  "end": 14.702
+  "end": 14.678
  },
  {
   "text": "la",
   "type": "word",
-  "start": 14.737,
-  "end": 14.806
+  "start": 14.713,
+  "end": 14.771
  },
  {
   "text": "milice",
   "type": "word",
-  "start": 14.876,
-  "end": 15.213
+  "start": 14.841,
+  "end": 15.166
  },
  {
   "text": "des",
   "type": "word",
-  "start": 15.247,
-  "end": 15.352
+  "start": 15.189,
+  "end": 15.293
  },
  {
   "text": "janissaires,",
   "type": "word",
-  "start": 15.387,
-  "end": 16.118
+  "start": 15.317,
+  "end": 16.106
  },
  {
   "text": "s'appelle",
   "type": "word",
-  "start": 16.292,
-  "end": 16.792
+  "start": 16.315,
+  "end": 16.71
  },
  {
   "text": "le",
   "type": "word",
-  "start": 16.966,
-  "end": 17.105
+  "start": 16.733,
+  "end": 16.814
  },
  {
-  "text": "dey.",
+  "text": "dais.",
   "type": "word",
-  "start": 17.186,
-  "end": 17.581
+  "start": 16.872,
+  "end": 17.522
  },
  {
   "text": "En",
   "type": "word",
-  "start": 17.906,
-  "end": 18.092
+  "start": 17.964,
+  "end": 18.126
  },
  {
   "text": "face,",
   "type": "word",
   "start": 18.173,
-  "end": 18.649
+  "end": 18.695
  },
  {
   "text": "la",
   "type": "word",
-  "start": 18.823,
-  "end": 18.928
+  "start": 18.939,
+  "end": 19.032
  },
  {
   "text": "France",
   "type": "word",
-  "start": 18.998,
-  "end": 19.288
+  "start": 19.09,
+  "end": 19.38
  },
  {
   "text": "révolutionnaire",
   "type": "word",
-  "start": 19.323,
-  "end": 20.066
+  "start": 19.426,
+  "end": 20.274
  },
  {
   "text": "est",
   "type": "word",
-  "start": 20.112,
-  "end": 20.182
+  "start": 20.32,
+  "end": 20.46
  },
  {
   "text": "en",
   "type": "word",
-  "start": 20.263,
-  "end": 20.321
+  "start": 20.541,
+  "end": 20.599
  },
  {
   "text": "guerre",
   "type": "word",
-  "start": 20.391,
-  "end": 20.646
+  "start": 20.669,
+  "end": 20.913
  },
  {
   "text": "contre",
   "type": "word",
-  "start": 20.669,
-  "end": 20.948
+  "start": 20.936,
+  "end": 21.214
  },
  {
   "text": "l'Europe.",
   "type": "word",
-  "start": 20.994,
-  "end": 21.482
+  "start": 21.261,
+  "end": 21.795
  },
  {
   "text": "Ses",
   "type": "word",
-  "start": 21.807,
-  "end": 22.016
+  "start": 22.12,
+  "end": 22.341
  },
  {
   "text": "armées",
   "type": "word",
-  "start": 22.086,
-  "end": 22.399
+  "start": 22.41,
+  "end": 22.735
  },
  {
   "text": "ont",
   "type": "word",
-  "start": 22.434,
-  "end": 22.608
+  "start": 22.793,
+  "end": 22.875
  },
  {
   "text": "faim.",
   "type": "word",
-  "start": 22.666,
-  "end": 23.026
+  "start": 22.909,
+  "end": 23.327
  },
  {
   "text": "Deux",
   "type": "word",
-  "start": 23.351,
-  "end": 23.549
+  "start": 23.769,
+  "end": 23.954
  },
  {
   "text": "familles",
   "type": "word",
-  "start": 23.595,
-  "end": 23.943
+  "start": 23.989,
+  "end": 24.396
  },
  {
   "text": "de",
   "type": "word",
-  "start": 23.967,
-  "end": 24.036
+  "start": 24.419,
+  "end": 24.488
  },
  {
   "text": "marchands",
   "type": "word",
-  "start": 24.094,
-  "end": 24.454
+  "start": 24.546,
+  "end": 24.93
  },
  {
   "text": "d'Alger,",
   "type": "word",
-  "start": 24.477,
-  "end": 25.07
+  "start": 24.953,
+  "end": 25.58
  },
  {
   "text": "les",
   "type": "word",
-  "start": 25.244,
-  "end": 25.383
+  "start": 25.754,
+  "end": 25.87
  },
  {
   "text": "Bacri",
   "type": "word",
-  "start": 25.418,
-  "end": 25.859
+  "start": 25.905,
+  "end": 26.334
  },
  {
   "text": "et",
   "type": "word",
-  "start": 25.975,
-  "end": 26.08
+  "start": 26.416,
+  "end": 26.52
  },
  {
   "text": "les",
   "type": "word",
-  "start": 26.114,
-  "end": 26.219
+  "start": 26.555,
+  "end": 26.648
  },
  {
   "text": "Busnach,",
   "type": "word",
-  "start": 26.254,
-  "end": 26.939
+  "start": 26.671,
+  "end": 27.333
  },
  {
   "text": "vendent",
   "type": "word",
-  "start": 27.148,
-  "end": 27.519
+  "start": 27.542,
+  "end": 27.879
  },
  {
   "text": "du",
   "type": "word",
-  "start": 27.542,
-  "end": 27.647
+  "start": 27.913,
+  "end": 27.995
  },
  {
   "text": "blé",
   "type": "word",
-  "start": 27.693,
-  "end": 27.891
+  "start": 28.053,
+  "end": 28.262
  },
  {
   "text": "à",
   "type": "word",
-  "start": 27.937,
-  "end": 27.96
+  "start": 28.32,
+  "end": 28.343
  },
  {
   "text": "la",
   "type": "word",
-  "start": 28.007,
-  "end": 28.065
+  "start": 28.389,
+  "end": 28.447
  },
  {
   "text": "France,",
   "type": "word",
-  "start": 28.135,
-  "end": 28.634
+  "start": 28.529,
+  "end": 29.063
  },
  {
   "text": "à",
   "type": "word",
-  "start": 28.808,
-  "end": 28.866
+  "start": 29.19,
+  "end": 29.248
  },
  {
   "text": "crédit.",
   "type": "word",
-  "start": 28.947,
-  "end": 29.458
+  "start": 29.329,
+  "end": 29.887
  },
  {
   "text": "Et",
   "type": "word",
-  "start": 29.908,
-  "end": 30.047
+  "start": 30.337,
+  "end": 30.465
  },
  {
   "text": "c'est",
   "type": "word",
-  "start": 30.082,
-  "end": 30.222
+  "start": 30.488,
+  "end": 30.616
  },
  {
   "text": "le",
   "type": "word",
-  "start": 30.245,
-  "end": 30.338
+  "start": 30.639,
+  "end": 30.709
  },
  {
-  "text": "dey",
+  "text": "dais",
   "type": "word",
-  "start": 30.407,
-  "end": 30.558
+  "start": 30.779,
+  "end": 31.301
  },
  {
   "text": "lui-même",
   "type": "word",
-  "start": 30.605,
-  "end": 31.104
+  "start": 31.382,
+  "end": 31.916
  },
  {
   "text": "qui",
   "type": "word",
-  "start": 31.139,
-  "end": 31.232
+  "start": 31.986,
+  "end": 32.079
  },
  {
   "text": "leur",
   "type": "word",
-  "start": 31.278,
-  "end": 31.394
+  "start": 32.125,
+  "end": 32.265
  },
  {
   "text": "avance",
   "type": "word",
-  "start": 31.452,
-  "end": 31.766
+  "start": 32.323,
+  "end": 32.694
  },
  {
   "text": "l'argent.",
   "type": "word",
-  "start": 31.789,
-  "end": 32.277
+  "start": 32.729,
+  "end": 33.344
  },
  {
   "text": "La",
   "type": "word",
-  "start": 32.627,
-  "end": 32.754
+  "start": 33.728,
+  "end": 33.844
  },
  {
   "text": "France",
   "type": "word",
-  "start": 32.824,
-  "end": 33.161
+  "start": 33.902,
+  "end": 34.227
  },
  {
   "text": "promet",
   "type": "word",
-  "start": 33.195,
-  "end": 33.497
+  "start": 34.273,
+  "end": 34.552
  },
  {
   "text": "de",
   "type": "word",
-  "start": 33.532,
-  "end": 33.602
+  "start": 34.587,
+  "end": 34.645
  },
  {
   "text": "payer.",
   "type": "word",
-  "start": 33.66,
-  "end": 34.124
+  "start": 34.726,
+  "end": 35.272
  },
  {
   "text": "Puis",
   "type": "word",
-  "start": 34.298,
-  "end": 34.565
+  "start": 35.55,
+  "end": 35.724
  },
  {
   "text": "repousse,",
   "type": "word",
-  "start": 34.612,
-  "end": 35.227
+  "start": 35.759,
+  "end": 36.421
  },
  {
   "text": "encore",
   "type": "word",
-  "start": 35.285,
-  "end": 35.877
+  "start": 36.456,
+  "end": 36.885
  },
  {
   "text": "et",
   "type": "word",
-  "start": 35.901,
-  "end": 36.017
+  "start": 36.909,
+  "end": 36.955
  },
  {
   "text": "encore.",
   "type": "word",
-  "start": 36.086,
-  "end": 36.667
+  "start": 36.99,
+  "end": 37.559
  },
  {
   "text": "Vingt",
   "type": "word",
-  "start": 36.992,
-  "end": 37.271
+  "start": 37.837,
+  "end": 38.081
  },
  {
   "text": "ans",
   "type": "word",
-  "start": 37.34,
-  "end": 37.41
+  "start": 38.139,
+  "end": 38.209
  },
  {
   "text": "plus",
   "type": "word",
-  "start": 37.433,
-  "end": 37.596
+  "start": 38.232,
+  "end": 38.372
  },
  {
   "text": "tard,",
   "type": "word",
-  "start": 37.63,
-  "end": 38.06
+  "start": 38.395,
+  "end": 38.906
  },
  {
   "text": "la",
   "type": "word",
-  "start": 38.234,
-  "end": 38.339
+  "start": 39.115,
+  "end": 39.196
  },
  {
   "text": "facture",
   "type": "word",
-  "start": 38.408,
-  "end": 38.861
+  "start": 39.265,
+  "end": 39.707
  },
  {
   "text": "atteint",
   "type": "word",
-  "start": 38.884,
-  "end": 39.14
+  "start": 39.73,
+  "end": 40.02
  },
  {
   "text": "près",
   "type": "word",
-  "start": 39.163,
-  "end": 39.337
+  "start": 40.055,
+  "end": 40.217
  },
  {
   "text": "de",
   "type": "word",
-  "start": 39.36,
-  "end": 39.43
+  "start": 40.252,
+  "end": 40.31
  },
  {
   "text": "quatorze",
   "type": "word",
-  "start": 39.5,
-  "end": 39.987
+  "start": 40.368,
+  "end": 40.763
  },
  {
   "text": "millions",
   "type": "word",
-  "start": 40.045,
-  "end": 40.347
+  "start": 40.821,
+  "end": 41.123
  },
  {
   "text": "de",
   "type": "word",
-  "start": 40.37,
-  "end": 40.44
+  "start": 41.146,
+  "end": 41.216
  },
  {
   "text": "francs.",
   "type": "word",
-  "start": 40.498,
-  "end": 40.846
+  "start": 41.262,
+  "end": 41.692
  },
  {
   "text": "Paris",
   "type": "word",
-  "start": 41.196,
-  "end": 41.568
+  "start": 42.042,
+  "end": 42.344
  },
  {
   "text": "la",
   "type": "word",
-  "start": 41.603,
-  "end": 41.684
+  "start": 42.367,
+  "end": 42.425
  },
  {
   "text": "coupe",
   "type": "word",
-  "start": 41.753,
-  "end": 41.986
+  "start": 42.483,
+  "end": 42.692
  },
  {
   "text": "en",
   "type": "word",
-  "start": 42.009,
-  "end": 42.067
+  "start": 42.715,
+  "end": 42.762
  },
  {
   "text": "deux",
   "type": "word",
-  "start": 42.137,
-  "end": 42.311
+  "start": 42.831,
+  "end": 43.029
  },
  {
   "text": ":",
   "type": "word",
-  "start": 42.38,
-  "end": 42.404
+  "start": 43.145,
+  "end": 43.168
  },
  {
   "text": "sept",
   "type": "word",
-  "start": 42.613,
-  "end": 42.845
+  "start": 43.342,
+  "end": 43.54
  },
  {
   "text": "millions,",
   "type": "word",
-  "start": 42.926,
-  "end": 43.425
+  "start": 43.598,
+  "end": 44.109
  },
  {
   "text": "votés",
   "type": "word",
-  "start": 43.6,
-  "end": 43.994
+  "start": 44.225,
+  "end": 44.562
  },
  {
   "text": "en",
   "type": "word",
-  "start": 44.052,
-  "end": 44.11
+  "start": 44.585,
+  "end": 44.643
  },
  {
   "text": "1820.",
   "type": "word",
-  "start": 44.169,
-  "end": 45.144
+  "start": 44.701,
+  "end": 45.699
  },
  {
   "text": "Mais",
   "type": "word",
-  "start": 45.494,
-  "end": 45.645
+  "start": 46.303,
+  "end": 46.442
  },
  {
   "text": "l'argent",
   "type": "word",
-  "start": 45.68,
-  "end": 46.063
+  "start": 46.466,
+  "end": 46.872
  },
  {
   "text": "va",
   "type": "word",
-  "start": 46.109,
-  "end": 46.225
+  "start": 46.93,
+  "end": 47.023
  },
  {
   "text": "aux",
   "type": "word",
-  "start": 46.26,
-  "end": 46.341
+  "start": 47.069,
+  "end": 47.139
  },
  {
   "text": "marchands,",
   "type": "word",
-  "start": 46.376,
-  "end": 46.922
+  "start": 47.174,
+  "end": 47.778
  },
  {
   "text": "et",
   "type": "word",
-  "start": 47.038,
-  "end": 47.177
+  "start": 47.894,
+  "end": 48.01
  },
  {
   "text": "à",
   "type": "word",
-  "start": 47.224,
-  "end": 47.247
+  "start": 48.033,
+  "end": 48.068
  },
  {
   "text": "leurs",
   "type": "word",
-  "start": 47.305,
-  "end": 47.456
+  "start": 48.114,
+  "end": 48.254
  },
  {
   "text": "créanciers.",
   "type": "word",
-  "start": 47.479,
-  "end": 48.234
+  "start": 48.277,
+  "end": 49.09
  },
  {
   "text": "Le",
   "type": "word",
-  "start": 48.834,
-  "end": 48.996
+  "start": 49.786,
+  "end": 49.914
  },
  {
-  "text": "dey,",
+  "text": "dais,",
   "type": "word",
-  "start": 49.066,
-  "end": 49.461
+  "start": 49.972,
+  "end": 50.413
  },
  {
   "text": "qui",
   "type": "word",
-  "start": 49.635,
-  "end": 49.774
+  "start": 50.738,
+  "end": 50.831
  },
  {
   "text": "avait",
   "type": "word",
-  "start": 49.821,
-  "end": 50.006
+  "start": 50.854,
+  "end": 51.017
  },
  {
   "text": "avancé",
   "type": "word",
-  "start": 50.041,
-  "end": 50.413
+  "start": 51.086,
+  "end": 51.388
  },
  {
   "text": "les",
   "type": "word",
-  "start": 50.471,
-  "end": 50.575
+  "start": 51.435,
+  "end": 51.551
  },
  {
   "text": "fonds,",
   "type": "word",
-  "start": 50.622,
-  "end": 50.947
+  "start": 51.597,
+  "end": 52.039
  },
  {
   "text": "ne",
   "type": "word",
-  "start": 51.121,
-  "end": 51.237
+  "start": 52.282,
+  "end": 52.387
  },
  {
   "text": "touche",
   "type": "word",
-  "start": 51.295,
-  "end": 51.574
+  "start": 52.433,
+  "end": 52.689
  },
  {
   "text": "rien.",
   "type": "word",
-  "start": 51.62,
-  "end": 52.027
+  "start": 52.758,
+  "end": 53.141
  },
  {
   "text": "Avril",
   "type": "word",
-  "start": 52.527,
-  "end": 52.991
+  "start": 53.745,
+  "end": 54.163
  },
  {
   "text": "1827.",
   "type": "word",
-  "start": 53.072,
-  "end": 54.349
+  "start": 54.244,
+  "end": 55.649
  },
  {
   "text": "Le",
   "type": "word",
-  "start": 54.675,
-  "end": 54.814
+  "start": 56.09,
+  "end": 56.183
  },
  {
-  "text": "dey",
+  "text": "dais",
   "type": "word",
-  "start": 54.872,
-  "end": 55.023
+  "start": 56.23,
+  "end": 56.462
  },
  {
   "text": "Hussein",
   "type": "word",
-  "start": 55.069,
-  "end": 55.592
+  "start": 56.508,
+  "end": 56.891
  },
  {
   "text": "reçoit",
   "type": "word",
-  "start": 55.836,
-  "end": 56.184
+  "start": 56.961,
+  "end": 57.263
  },
  {
   "text": "le",
   "type": "word",
-  "start": 56.207,
-  "end": 56.277
+  "start": 57.286,
+  "end": 57.344
  },
  {
   "text": "consul",
   "type": "word",
-  "start": 56.323,
-  "end": 56.648
+  "start": 57.391,
+  "end": 57.727
  },
  {
   "text": "de",
   "type": "word",
-  "start": 56.706,
-  "end": 56.776
+  "start": 57.785,
+  "end": 57.843
  },
  {
   "text": "France,",
   "type": "word",
-  "start": 56.834,
-  "end": 57.333
+  "start": 57.902,
+  "end": 58.401
  },
  {
   "text": "Pierre",
   "type": "word",
-  "start": 57.507,
-  "end": 57.832
+  "start": 58.517,
+  "end": 58.749
  },
  {
   "text": "Deval.",
   "type": "word",
-  "start": 57.867,
-  "end": 58.436
+  "start": 58.773,
+  "end": 59.376
  },
  {
   "text": "Il",
   "type": "word",
-  "start": 58.761,
-  "end": 58.9
+  "start": 59.817,
+  "end": 59.934
  },
  {
   "text": "réclame",
   "type": "word",
-  "start": 58.97,
-  "end": 59.353
+  "start": 60.003,
+  "end": 60.351
  },
  {
   "text": "son",
   "type": "word",
-  "start": 59.377,
-  "end": 59.516
+  "start": 60.375,
+  "end": 60.502
  },
  {
   "text": "argent,",
   "type": "word",
-  "start": 59.585,
-  "end": 60.073
+  "start": 60.572,
+  "end": 61.06
  },
  {
   "text": "et",
   "type": "word",
-  "start": 60.247,
-  "end": 60.363
+  "start": 61.211,
+  "end": 61.338
  },
  {
   "text": "une",
   "type": "word",
-  "start": 60.398,
-  "end": 60.491
+  "start": 61.373,
+  "end": 61.524
  },
  {
   "text": "réponse",
   "type": "word",
-  "start": 60.526,
-  "end": 60.921
+  "start": 61.571,
+  "end": 61.965
  },
  {
   "text": "du",
   "type": "word",
-  "start": 60.944,
-  "end": 61.048
+  "start": 61.988,
+  "end": 62.07
  },
  {
   "text": "roi",
   "type": "word",
-  "start": 61.106,
-  "end": 61.339
+  "start": 62.128,
+  "end": 62.464
  },
  {
   "text": "à",
   "type": "word",
-  "start": 61.397,
-  "end": 61.455
+  "start": 62.488,
+  "end": 62.511
  },
  {
   "text": "ses",
   "type": "word",
-  "start": 61.536,
-  "end": 61.664
+  "start": 62.569,
+  "end": 62.685
  },
  {
   "text": "lettres.",
   "type": "word",
-  "start": 61.699,
-  "end": 62.128
+  "start": 62.72,
+  "end": 63.184
  },
  {
   "text": "Le",
   "type": "word",
-  "start": 62.453,
-  "end": 62.581
+  "start": 63.509,
+  "end": 63.637
  },
  {
   "text": "consul",
   "type": "word",
-  "start": 62.627,
-  "end": 63.022
+  "start": 63.684,
+  "end": 64.043
  },
  {
   "text": "répond",
   "type": "word",
-  "start": 63.092,
-  "end": 63.417
+  "start": 64.113,
+  "end": 64.438
  },
  {
   "text": "que",
   "type": "word",
-  "start": 63.452,
-  "end": 63.544
+  "start": 64.496,
+  "end": 64.659
  },
  {
   "text": "le",
   "type": "word",
-  "start": 63.591,
-  "end": 63.661
+  "start": 64.74,
+  "end": 64.833
  },
  {
   "text": "roi",
   "type": "word",
-  "start": 63.719,
-  "end": 63.893
+  "start": 64.903,
+  "end": 65.216
  },
  {
   "text": "ne",
   "type": "word",
-  "start": 63.939,
-  "end": 64.02
+  "start": 65.297,
+  "end": 65.413
  },
  {
   "text": "peut",
   "type": "word",
-  "start": 64.067,
-  "end": 64.195
+  "start": 65.46,
+  "end": 65.576
  },
  {
   "text": "pas",
   "type": "word",
-  "start": 64.218,
-  "end": 64.357
+  "start": 65.599,
+  "end": 65.715
  },
  {
   "text": "lui",
   "type": "word",
-  "start": 64.38,
-  "end": 64.508
+  "start": 65.739,
+  "end": 65.843
  },
  {
   "text": "répondre.",
   "type": "word",
-  "start": 64.555,
-  "end": 65.193
+  "start": 65.889,
+  "end": 66.54
  },
  {
   "text": "Furieux,",
   "type": "word",
-  "start": 65.793,
-  "end": 66.42
+  "start": 67.14,
+  "end": 67.941
  },
  {
   "text": "le",
   "type": "word",
-  "start": 66.629,
-  "end": 66.745
+  "start": 68.092,
+  "end": 68.219
  },
  {
-  "text": "dey",
+  "text": "dais",
   "type": "word",
-  "start": 66.815,
-  "end": 66.919
+  "start": 68.277,
+  "end": 68.405
  },
  {
   "text": "le",
   "type": "word",
-  "start": 66.966,
-  "end": 67.047
+  "start": 68.44,
+  "end": 68.51
  },
  {
   "text": "frappe",
   "type": "word",
-  "start": 67.105,
-  "end": 67.395
+  "start": 68.568,
+  "end": 68.939
  },
  {
   "text": "avec",
   "type": "word",
-  "start": 67.419,
-  "end": 67.581
+  "start": 68.962,
+  "end": 69.148
  },
  {
   "text": "son",
   "type": "word",
-  "start": 67.628,
-  "end": 67.732
+  "start": 69.195,
+  "end": 69.311
  },
  {
   "text": "chasse-mouches",
   "type": "word",
-  "start": 67.778,
-  "end": 68.382
+  "start": 69.357,
+  "end": 69.996
  },
  {
   "text": ":",
   "type": "word",
-  "start": 68.429,
-  "end": 68.452
+  "start": 70.019,
+  "end": 70.042
  },
  {
   "text": "c'est",
   "type": "word",
-  "start": 68.626,
-  "end": 68.812
+  "start": 70.193,
+  "end": 70.379
  },
  {
   "text": "le",
   "type": "word",
-  "start": 68.835,
-  "end": 68.905
+  "start": 70.402,
+  "end": 70.472
  },
  {
   "text": "coup",
   "type": "word",
-  "start": 68.963,
-  "end": 69.102
+  "start": 70.53,
+  "end": 70.669
  },
  {
   "text": "d'éventail.",
   "type": "word",
-  "start": 69.137,
-  "end": 69.938
+  "start": 70.704,
+  "end": 71.459
  },
  {
   "text": "Pour",
   "type": "word",
-  "start": 70.263,
-  "end": 70.46
+  "start": 71.842,
+  "end": 72.004
  },
  {
   "text": "Paris,",
   "type": "word",
-  "start": 70.518,
-  "end": 71.006
+  "start": 72.051,
+  "end": 72.527
  },
  {
   "text": "c'est",
   "type": "word",
-  "start": 71.122,
-  "end": 71.308
+  "start": 72.596,
+  "end": 72.805
  },
  {
   "text": "une",
   "type": "word",
-  "start": 71.389,
-  "end": 71.505
+  "start": 72.887,
+  "end": 73.003
  },
  {
   "text": "insulte",
   "type": "word",
-  "start": 71.528,
-  "end": 71.958
+  "start": 73.026,
+  "end": 73.456
  },
  {
   "text": "au",
   "type": "word",
-  "start": 71.981,
-  "end": 72.027
+  "start": 73.479,
+  "end": 73.525
  },
  {
   "text": "roi.",
   "type": "word",
-  "start": 72.062,
-  "end": 72.422
+  "start": 73.572,
+  "end": 74.013
  },
  {
   "text": "La",
   "type": "word",
-  "start": 72.747,
-  "end": 72.875
+  "start": 74.292,
+  "end": 74.396
  },
  {
   "text": "France",
   "type": "word",
-  "start": 72.945,
-  "end": 73.281
+  "start": 74.454,
+  "end": 74.779
  },
  {
   "text": "exige",
   "type": "word",
-  "start": 73.328,
-  "end": 73.757
+  "start": 74.802,
+  "end": 75.209
  },
  {
   "text": "des",
   "type": "word",
-  "start": 73.781,
-  "end": 73.908
+  "start": 75.244,
+  "end": 75.371
  },
  {
   "text": "excuses",
   "type": "word",
-  "start": 73.966,
-  "end": 74.361
+  "start": 75.441,
+  "end": 75.859
  },
  {
   "text": "publiques.",
   "type": "word",
-  "start": 74.384,
-  "end": 74.918
+  "start": 75.882,
+  "end": 76.532
  },
  {
   "text": "Le",
   "type": "word",
-  "start": 75.468,
-  "end": 75.619
+  "start": 77.082,
+  "end": 77.221
  },
  {
-  "text": "dey",
+  "text": "dais",
   "type": "word",
-  "start": 75.677,
-  "end": 75.944
+  "start": 77.268,
+  "end": 77.523
  },
  {
   "text": "refuse.",
   "type": "word",
-  "start": 76.119,
-  "end": 76.769
+  "start": 77.581,
+  "end": 78.371
  },
  {
   "text": "En",
   "type": "word",
-  "start": 77.119,
-  "end": 77.316
+  "start": 78.721,
+  "end": 78.883
  },
  {
   "text": "juin",
   "type": "word",
-  "start": 77.386,
-  "end": 77.641
+  "start": 78.941,
+  "end": 79.185
  },
  {
   "text": "1827,",
   "type": "word",
-  "start": 77.699,
-  "end": 78.942
+  "start": 79.232,
+  "end": 80.578
  },
  {
   "text": "la",
   "type": "word",
-  "start": 79.116,
-  "end": 79.22
+  "start": 80.857,
+  "end": 80.938
  },
  {
   "text": "flotte",
   "type": "word",
-  "start": 79.29,
-  "end": 79.534
+  "start": 80.996,
+  "end": 81.24
  },
  {
   "text": "française",
   "type": "word",
-  "start": 79.557,
-  "end": 80.068
+  "start": 81.263,
+  "end": 81.774
  },
  {
   "text": "ferme",
   "type": "word",
-  "start": 80.114,
-  "end": 80.416
+  "start": 81.809,
+  "end": 82.064
  },
  {
   "text": "le",
   "type": "word",
-  "start": 80.451,
-  "end": 80.521
+  "start": 82.111,
+  "end": 82.169
  },
  {
   "text": "port",
   "type": "word",
-  "start": 80.579,
-  "end": 80.811
+  "start": 82.227,
+  "end": 82.448
  },
  {
   "text": "d'Alger",
   "type": "word",
-  "start": 80.834,
-  "end": 81.275
+  "start": 82.471,
+  "end": 82.877
  },
  {
   "text": ":",
   "type": "word",
-  "start": 81.357,
-  "end": 81.391
+  "start": 82.97,
+  "end": 83.04
  },
  {
   "text": "c'est",
   "type": "word",
-  "start": 81.565,
-  "end": 81.74
+  "start": 83.214,
+  "end": 83.4
  },
  {
   "text": "le",
   "type": "word",
-  "start": 81.763,
-  "end": 81.833
+  "start": 83.423,
+  "end": 83.492
  },
  {
   "text": "blocus.",
   "type": "word",
-  "start": 81.879,
-  "end": 82.552
+  "start": 83.55,
+  "end": 84.293
  },
  {
   "text": "Une",
   "type": "word",
-  "start": 83.202,
-  "end": 83.423
+  "start": 84.943,
+  "end": 85.152
  },
  {
   "text": "dette",
   "type": "word",
-  "start": 83.458,
-  "end": 83.737
+  "start": 85.186,
+  "end": 85.407
  },
  {
   "text": "de",
   "type": "word",
-  "start": 83.795,
-  "end": 83.887
+  "start": 85.453,
+  "end": 85.535
  },
  {
   "text": "blé.",
   "type": "word",
-  "start": 83.946,
-  "end": 84.352
+  "start": 85.593,
+  "end": 86.011
  },
  {
   "text": "Un",
   "type": "word",
-  "start": 84.526,
-  "end": 84.689
+  "start": 86.22,
+  "end": 86.336
  },
  {
   "text": "coup",
   "type": "word",
-  "start": 84.747,
-  "end": 84.886
+  "start": 86.394,
+  "end": 86.556
  },
  {
   "text": "d'éventail.",
   "type": "word",
-  "start": 84.921,
-  "end": 85.629
+  "start": 86.591,
+  "end": 87.45
  },
  {
   "text": "Il",
   "type": "word",
-  "start": 85.838,
-  "end": 85.977
+  "start": 87.694,
+  "end": 87.81
  },
  {
   "text": "ne",
   "type": "word",
-  "start": 86.047,
-  "end": 86.117
+  "start": 87.857,
+  "end": 87.926
  },
  {
   "text": "manque",
   "type": "word",
-  "start": 86.175,
-  "end": 86.395
+  "start": 87.984,
+  "end": 88.24
  },
  {
   "text": "plus",
   "type": "word",
-  "start": 86.43,
-  "end": 86.616
+  "start": 88.275,
+  "end": 88.437
  },
  {
   "text": "que",
   "type": "word",
-  "start": 86.639,
-  "end": 86.72
+  "start": 88.46,
+  "end": 88.542
  },
  {
   "text": "la",
   "type": "word",
-  "start": 86.755,
-  "end": 86.825
+  "start": 88.588,
+  "end": 88.669
  },
  {
   "text": "flotte.",
   "type": "word",
-  "start": 86.894,
-  "end": 87.521
+  "start": 88.739,
+  "end": 89.401
  }
 ]

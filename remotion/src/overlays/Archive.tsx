@@ -515,7 +515,7 @@ export const Calendar: React.FC<{ o: CalendarOverlay; c: Ctx; slot: Slot }> = ({
       <div style={{ fontFamily: "Anton, Impact, sans-serif", fontSize: 170 * s, color: C.ink, letterSpacing: 2 * s }}>{yr}</div>
     </div>
   );
-  const desk = o.full ? interpolate(c.frame - o.t0, [0, 3], [0, 1], clamp) : 0;
+  const desk = o.full ? 1 : 0; // a hard cut: the paper backdrop is there from the first frame (no map flash)
   const zoom = o.full ? interpolate(c.frame - o.t0, [0, Math.max(30, o.t1 - o.t0)], [1.45, 1.55], clamp) : 1;
   // full: the torn pages fly off in a flurry (every page torn in the last 14 frames is still in the air)
   const flying: { yr: number; age: number }[] = [];
