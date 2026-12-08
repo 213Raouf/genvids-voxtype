@@ -43,9 +43,10 @@ const tile = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void)
 
 const makePatterns = (ctx: CanvasRenderingContext2D): Patterns => {
   const ink = C.ink;
+  const darkSea = C.seaLine !== C.ink;
   const sea = tile(64, 8, (g) => {
-    g.globalAlpha = 0.16;
-    g.fillStyle = ink;
+    g.globalAlpha = darkSea ? 0.75 : 0.16;
+    g.fillStyle = C.seaLine;
     for (let x = 0; x < 64; x++) g.fillRect(x, 3.5 + Math.sin((x / 64) * Math.PI * 2) * 0.6, 1, 1);
   });
   const stipple = tile(96, 96, (g) => {
@@ -144,8 +145,8 @@ export const BaseMap: React.FC<{
       const step = spec.graticule ?? 10;
       const g = cached(`${specKey}:grat${step}`, () => path(geoGraticule().step([step, step])()));
       ctx.setLineDash([px(6), px(7)]);
-      ctx.strokeStyle = C.ink;
-      ctx.globalAlpha = 0.2;
+      ctx.strokeStyle = C.seaLine;
+      ctx.globalAlpha = C.seaLine !== C.ink ? 0.7 : 0.2;
       ctx.lineWidth = px(1);
       ctx.stroke(g);
       ctx.setLineDash([]);
@@ -160,8 +161,8 @@ export const BaseMap: React.FC<{
       ctx.lineWidth = px(2 * (gaps[gaps.length - 1] + 6));
       ctx.stroke(ringsP);
       for (let i = gaps.length - 1; i >= 0; i--) {
-        ctx.globalAlpha = 0.46 - i * 0.09;
-        ctx.strokeStyle = C.ink;
+        ctx.globalAlpha = C.seaLine !== C.ink ? 1 - i * 0.15 : 0.46 - i * 0.09;
+        ctx.strokeStyle = C.seaLine;
         ctx.lineWidth = px(2 * gaps[i] + 1);
         ctx.stroke(ringsP);
         ctx.globalAlpha = 1;

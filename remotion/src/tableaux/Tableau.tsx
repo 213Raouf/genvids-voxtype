@@ -113,6 +113,7 @@ export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; ne
               <Defs />
               <scene.Art f={f} cues={cues} />
             </svg>
+            {scene.Fore ? <scene.Fore f={f} box={box} w={L.w} h={L.h} /> : null}
             <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.55 }} />
             <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(50,30,10,0.32) 100%)" }} />
           </div>
@@ -151,6 +152,7 @@ export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; ne
             <Defs />
             <scene.Art f={f} cues={cues} />
           </svg>
+          {scene.Fore ? <scene.Fore f={f} box={box} w={L.w} h={L.h} /> : null}
           {/* the print's paper: fibres and grain over the colours */}
           <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.55 }} />
           <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(50,30,10,0.32) 100%)" }} />

@@ -77,8 +77,11 @@ export const DocumentCard: React.FC<{ o: DocumentOverlay; c: Ctx; slot: Slot }> 
   const rot = (o.rot ?? -2.5) + enter * 9;
   const markT = o.mark === undefined ? 0 : interpolate(c.frame - (o.markAt ?? o.t0 + 14), [0, 10], [0, 1], { ...clamp, easing: EASE });
   const font = look === "ledger" ? ELITE : look === "gazette" ? SERIF : ENGRAVED;
+  const signT = o.signAt === undefined ? 0 : interpolate(c.frame - o.signAt, [0, 8], [0, 1], { ...clamp, easing: EASE });
   const lineH = (look === "gazette" ? 50 : 54) * s;
   return (
+    <>
+    {o.desk ? <MerchantDesk c={c} t0={o.t0} /> : null}
     <div
       style={{
         position: "absolute",
@@ -143,7 +146,16 @@ export const DocumentCard: React.FC<{ o: DocumentOverlay; c: Ctx; slot: Slot }> 
           </div>
         );
       })}
-      {o.sign ? <div style={{ fontFamily: MARKER, fontSize: 40 * s, color: C.blue, textAlign: "right", marginTop: 12 * s }}>{o.sign}</div> : null}
+      {o.sign ? (
+        <div style={{ position: "relative", textAlign: "right", marginTop: 12 * s }}>
+          <span style={{ position: "relative", display: "inline-block", fontFamily: MARKER, fontSize: 40 * s, color: C.blue }}>
+            {signT > 0 ? (
+              <span style={{ position: "absolute", left: -10 * s, right: -10 * s, top: "18%", bottom: "8%", background: C.marker, opacity: 0.7, transformOrigin: "0 50%", transform: `scaleX(${signT}) rotate(-1deg)`, mixBlendMode: "multiply", borderRadius: 4 * s }} />
+            ) : null}
+            <span style={{ position: "relative" }}>{o.sign}</span>
+          </span>
+        </div>
+      ) : null}
       {o.seal ? (
         <svg width={96 * s} height={96 * s} viewBox="-50 -50 100 100" style={{ position: "absolute", right: 34 * s, bottom: -26 * s, opacity: interpolate(f, [8, 10], [0, 1], clamp) }}>
           <path d="M0,-44 C22,-46 44,-24 44,0 C46,24 24,44 0,44 C-26,46 -44,22 -44,0 C-46,-24 -24,-42 0,-44 Z" fill="#9E2B25" stroke="#6E1C18" strokeWidth={3} />
@@ -152,11 +164,67 @@ export const DocumentCard: React.FC<{ o: DocumentOverlay; c: Ctx; slot: Slot }> 
         </svg>
       ) : null}
     </div>
+    </>
   );
 };
 
+// the merchant's desk under a document: mahogany, an abacus, the inkwell and its quill, lamp light (period props)
+const MerchantDesk: React.FC<{ c: Ctx; t0: number }> = ({ c, t0 }) => {
+  const L = c.L;
+  const f = c.frame - t0;
+  const flick = 0.3 + Math.sin(f / 3.1) * 0.01 + Math.sin(f / 7.3) * 0.015;
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <svg viewBox="0 0 1080 1920" width={L.w} height={L.h} preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <filter id="mdGrain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.07" numOctaves="3" seed="9" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.035  0 0 0 0 0.015  1.7 0 0 0 -0.6" />
+          </filter>
+          <radialGradient id="mdLamp" gradientUnits="userSpaceOnUse" cx={560} cy={860} r={1150}>
+            <stop offset="0" stopColor="#FFE3A0" stopOpacity={flick} />
+            <stop offset="0.45" stopColor="#000" stopOpacity="0" />
+            <stop offset="1" stopColor="#000" stopOpacity="0.62" />
+          </radialGradient>
+        </defs>
+        <rect width={1080} height={1920} fill="#4A2214" />
+        <rect width={1080} height={1920} filter="url(#mdGrain)" opacity={0.9} />
+        {/* abacus, top left */}
+        <g transform="translate(70 250) rotate(-8)">
+          <rect x={0} y={0} width={360} height={230} rx={10} fill="none" stroke="#2A140A" strokeWidth={22} />
+          <rect x={0} y={0} width={360} height={230} rx={10} fill="none" stroke="#8E5A32" strokeWidth={14} />
+          {[0, 1, 2, 3, 4].map((r) => (
+            <g key={r}>
+              <line x1={10} x2={350} y1={36 + r * 40} y2={36 + r * 40} stroke="#C9A060" strokeWidth={3} />
+              {Array.from({ length: 7 }, (_, b) => {
+                const shift = b < 3 + ((r * 2) % 3) ? 0 : 110;
+                return <ellipse key={b} cx={40 + b * 30 + shift + (r === 2 && f > 20 ? Math.min(30, (f - 20) * 3) * (b === 3 ? -1 : 0) : 0)} cy={36 + r * 40} rx={14} ry={16} fill={b % 2 ? "#6E1C18" : "#2A140A"} stroke="#140804" strokeWidth={1.5} />;
+              })}
+            </g>
+          ))}
+        </g>
+        {/* inkwell and quill, top right */}
+        <g transform="translate(860 330)">
+          <ellipse cx={0} cy={40} rx={90} ry={26} fill="#140804" opacity={0.5} />
+          <path d="M-70,20 L-60,-50 L60,-50 L70,20 Q0,40 -70,20 Z" fill="#20303A" stroke="#0A1014" strokeWidth={3} />
+          <ellipse cx={0} cy={-50} rx={60} ry={16} fill="#2E4552" stroke="#0A1014" strokeWidth={3} />
+          <ellipse cx={0} cy={-50} rx={26} ry={8} fill="#050708" />
+          <path d="M-60,-30 L58,-30" stroke="#C9A060" strokeWidth={4} opacity={0.8} />
+          <g transform={`rotate(${-28 + Math.sin(f / 25) * 1.5}) translate(0 -54)`}>
+            <path d="M0,0 L-6,-320 Q40,-260 40,-160 Q30,-60 0,0 Z" fill="#F2ECDD" stroke="#3A342C" strokeWidth={2} />
+            <path d="M-3,-310 Q10,-160 0,0" stroke="#9C9384" strokeWidth={2} fill="none" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <path key={i} d={`M${-2 + i * 0.2},${-40 - i * 22} q${22 + i},${-6} ${36 - i},${-28}`} stroke="#C8BFAE" strokeWidth={1.2} fill="none" />
+            ))}
+          </g>
+        </g>
+        <rect width={1080} height={1920} fill="url(#mdLamp)" />
+      </svg>
+    </div>
+  );
+};
 // ---------------------------------------------------------------------------------------------------- portrait
-const Bust: React.FC<{ who: string; f: number }> = ({ who, f }) => {
+export const Bust: React.FC<{ who: string; f: number }> = ({ who, f }) => {
   const blink = (f + 40) % 90 < 3 ? 1 : 0;
   if (who === "hussein")
     return (
@@ -448,7 +516,14 @@ export const Calendar: React.FC<{ o: CalendarOverlay; c: Ctx; slot: Slot }> = ({
     </div>
   );
   const desk = o.full ? interpolate(c.frame - o.t0, [0, 3], [0, 1], clamp) : 0;
-  const zoom = o.full ? interpolate(c.frame - o.t0, [0, Math.max(30, o.t1 - o.t0)], [1.15, 1.3], clamp) : 1;
+  const zoom = o.full ? interpolate(c.frame - o.t0, [0, Math.max(30, o.t1 - o.t0)], [1.45, 1.55], clamp) : 1;
+  // full: the torn pages fly off in a flurry (every page torn in the last 14 frames is still in the air)
+  const flying: { yr: number; age: number }[] = [];
+  if (o.full)
+    for (let b = 1; b <= 9; b++) {
+      const yy = yearAt(fr - b);
+      if (yy !== yearAt(fr - b + 1)) flying.push({ yr: yy, age: b });
+    }
   return (
     <>
     {o.full ? <div style={{ position: "absolute", inset: 0, opacity: desk, background: "radial-gradient(ellipse at 50% 45%, #F3EAD2 0%, #E2D4B2 45%, #9C8456 100%)" }} /> : null}
@@ -458,7 +533,19 @@ export const Calendar: React.FC<{ o: CalendarOverlay; c: Ctx; slot: Slot }> = ({
           {o.label ?? "ANNÉE"}
         </div>
         {page(Y, {})}
-        {since <= 2 ? page(prevY, { transformOrigin: "50% 0", transform: `translateY(${-since * 150 * s}px) rotate(${-since * 7}deg)`, opacity: 1 - since / 3, boxShadow: "0 10px 20px rgba(0,0,0,0.25)" }) : null}
+        {o.full
+          ? flying.map(({ yr, age }) => {
+              const r = rand(`${o.id}${yr}`) - 0.5;
+              return page(yr, {
+                transformOrigin: "50% 0",
+                transform: `translate(${(r < 0 ? -1 : 1) * (260 + Math.abs(r) * 700) * (age / 3.5)}px, ${-age * 140 + age * age * 22}px) rotate(${(r < 0 ? -1 : 1) * (25 + Math.abs(r) * 90) * (age / 4)}deg)`,
+                opacity: 1 - age / 9,
+                boxShadow: "0 10px 20px rgba(0,0,0,0.25)",
+                zIndex: 20 - age,
+              });
+            })
+          : null}
+        {!o.full && since <= 2 ? page(prevY, { transformOrigin: "50% 0", transform: `translateY(${-since * 150 * s}px) rotate(${-since * 7}deg)`, opacity: 1 - since / 3, boxShadow: "0 10px 20px rgba(0,0,0,0.25)" }) : null}
         {[0.28, 0.72].map((p) => (
           <div key={p} style={{ position: "absolute", left: W0 * p - 12 * s, top: -22 * s, width: 24 * s, height: 50 * s, borderRadius: 12 * s, border: `${5 * s}px solid ${INK}`, background: "transparent" }} />
         ))}

@@ -178,7 +178,7 @@ const Tag: React.FC<{ x: number; y: number; text: string; style?: string; alpha?
     return <div style={{ ...base, fontFamily: SERIF, fontStyle: "italic", fontSize: size ?? 38, color: tone(color, "ink"), textShadow: `0 0 6px ${C.land}, 0 0 3px ${C.land}` }}>{text}</div>;
   if (style === "ocean")
     return (
-      <div style={{ ...base, fontFamily: ENGRAVED, fontStyle: "italic", fontSize: size ?? 36, letterSpacing: "0.32em", color: tone(color, "ink"), opacity: alpha * 0.72, textTransform: "uppercase" }}>
+      <div style={{ ...base, fontFamily: ENGRAVED, fontStyle: "italic", fontSize: size ?? 36, letterSpacing: "0.32em", color: tone(color, "seaInk"), opacity: alpha * 0.72, textTransform: "uppercase" }}>
         {text}
       </div>
     );

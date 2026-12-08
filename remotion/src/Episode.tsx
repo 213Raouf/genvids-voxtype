@@ -65,7 +65,7 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
   const [jx, jy] = shakeAt(data.overlays ?? [], frame);
   const haze = Math.min(1, Math.max(0, (view.tilt ?? 0) / 35));
   return (
-    <AbsoluteFill style={{ background: C.paper, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: C.sea, overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translate(${jx}px, ${jy}px)` }}>
         <AbsoluteFill style={{ transform: tiltCss(T), transformOrigin: `${T.ox}px ${T.oy}px`, background: C.sea }}>
           {/* tilted: the sheet is drawn larger than the frame (above and on the sides), so its far edge is off screen */}
@@ -76,7 +76,7 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
         </AbsoluteFill>
         {haze > 0 ? (
           // far edge of the tilted sheet: it fades into the paper, like atmospheric distance on an old panorama
-          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.paper} 0%, ${C.paper} ${6 * haze}%, transparent ${22 * haze}%, transparent 84%, ${C.paper} 100%)`, opacity: haze }} />
+          <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.sea} 0%, ${C.sea} ${6 * haze}%, transparent ${22 * haze}%, transparent 100%)`, opacity: haze }} />
         ) : null}
       </AbsoluteFill>
       <PaperTexture />

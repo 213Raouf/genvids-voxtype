@@ -14,6 +14,9 @@ export const C = {
   blue: "#2E4D73", // second side of a two-pole story
   green: "#4F7A4A", // third side, rarely
   card: "#FAF6EC", // paper cards
+  seaLine: "#1F1B16", // engraved lines on the sea (graticule, water lines, wave hatching)
+  seaInk: "#1F1B16", // lettering laid on the sea (ocean names)
+  gold: "#C9A04A", // gilding: medallion rims, seals, coins
 };
 export type Palette = typeof C;
 export type Tone = keyof Palette;

@@ -2,6 +2,7 @@
 // short claim), marker notes (the deadpan joke), ransom-note letters (numbers and punchlines), rubber stamps,
 // paper sheets (letters, treaties) and big cut-out figures. Graphics move on twos, like paper animated by hand.
 import React from "react";
+import { SetScene } from "./Sets";
 import { interpolate } from "remotion";
 import { C, ELITE, EASE, ENGRAVED, MARKER, RANSOM_FONTS, SERIF, TYPE, clamp, rand, stepped, tone, type Layout } from "../theme";
 import type { FigOverlay, FigureOverlay, GeoRef, NoteOverlay, Overlay, PaperOverlay, RansomOverlay, StampOverlay } from "../types";
@@ -314,6 +315,11 @@ const Figure: React.FC<{ o: FigureOverlay; c: Ctx }> = ({ o, c }) => {
   );
 };
 
+// full-frame backdrops first (sets, tableaux, close-ups), then what is laid on them, torn-paper wipes last
+const rank = (o: Overlay) =>
+  o.kind === "set" || o.kind === "tableau" || o.kind === "macro" || (o.kind === "calendar" && o.full === true) ? 0 : o.kind === "wipe" ? 2 : 1;
+const ordered = (os: Overlay[]) => os.map((o, i) => [o, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((p) => p[0]);
+
 export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: number; L: Layout; near: (ref: GeoRef) => [number, number] }> = ({
   overlays,
   frame,
@@ -324,10 +330,11 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
   const c: Ctx = { frame, step, L, near };
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      {overlays.map((o) => {
+      {ordered(overlays).map((o) => {
         // the FIG card is replaced by the next one: no fade, a hard cut like a new sheet laid on top
         // the FIG card and the tableau (it animates its own entrance and exit) are cut in and out
-        const cut = o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || (o.kind === "calendar" && o.full === true);
+        const cut =
+          o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || o.kind === "set" || (o.kind === "calendar" && o.full === true) || (o.kind === "document" && o.desk === true);
         const a =
           o.kind === "wipe"
             ? frame >= o.t0 - WIPE_HALF && frame <= o.t0 + WIPE_HALF ? 1 : 0
@@ -349,6 +356,7 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
         else if (o.kind === "coins") el = <Coins o={o} c={c} slot={slot} />;
         else if (o.kind === "calendar") el = <Calendar o={o} c={c} slot={slot} />;
         else if (o.kind === "wipe") el = <Wipe o={o} c={c} />;
+        else if (o.kind === "set") el = <SetScene o={o} frame={frame} L={L} />;
         return (
           <div key={o.id} style={{ position: "absolute", inset: 0, opacity: a }}>
             {el}

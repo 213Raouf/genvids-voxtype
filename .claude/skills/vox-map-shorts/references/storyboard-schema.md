@@ -15,7 +15,8 @@
   "captions": {"style": "paper"},        // paper (bande déchirée, défaut) | bold | false
   "emphasis": ["342", "cheaper."],       // mots des sous-titres en rouge (avec la ponctuation telle que dite)
   "stutter": 2,                          // graphismes « on twos » (2) ; caméra toujours fluide
-  "palette": {"ochre": "#D7A332"},       // facultatif : paper sea land ink inkSoft ochre marker red blue green card
+  "palette": {"ochre": "#D7A332"},       // facultatif : paper sea land ink inkSoft ochre marker red blue green card seaLine seaInk gold
+                                         // mer sombre (carte marine) : sea #264653 + seaLine #3A6073 (lignes gravées) + seaInk clair
   "map": { ... },                        // le fond
   "places": { ... },                     // les lieux nommés
   "regions": { ... },                    // les zones à peindre
@@ -121,9 +122,24 @@ Toutes : `when`, `until`/`hold`, `id` (facultatif), `sfx` (`false`, un nom, ou `
 | `portrait` | `who` (tête dessinée : hussein, deval) ou `icon`, `name`, `role`, `dates`, `pos`, `rot`, `stamp` + `stampAt` (tampon en travers, avec secousse) — fiche d'identité dès qu'un acteur est nommé | paper (+ stamp) |
 | `macro` | `icon`, `label`, `sub`, `rot` — gros plan d'objet plein cadre, la carte disparaît (coupe franche) | thud |
 | `coins` | `steps[]` : `{"at": "@mot", "landAt": "@nombre\|end", "v": [14, 0, 0], "labels": ["LA FACTURE", "", ""]}` ; `unit` (« MILLIONS » : valeur sous chaque pile, comptée pièce par pièce), `pos` (base des piles), `coin` (diamètre). Une pièce = une unité ; d'une étape à l'autre les pièces volent des piles qui perdent vers celles qui gagnent, les autres s'effacent ou tombent du haut | tick (à chaque étape) |
-| `calendar` | `from`, `to` (années), `landAt`, `label`, `pos`, `full` (gros plan plein cadre) — calendrier qui s'effeuille | page |
+| `document` + `desk: true` | le document posé sur un bureau de marchand plein cadre (acajou, boulier, encrier, plume) : coupe franche, plus de carte vide derrière ; `signAt` surligne la signature | paper |
+| `calendar` | `from`, `to` (années), `landAt`, `label`, `pos`, `full` (plein cadre : les pages s'envolent en rafale) — calendrier qui s'effeuille. Raccord : `"when": "@mot du tampon\|+5"` = coupe à l'impact | page |
 | `wipe` | `dir` — feuille déchirée qui balaie l'écran ; elle couvre tout à `when` : y placer la coupe (changement de lieu, d'époque) | page |
-Un `stamp` secoue l'écran en tombant (`"impact": false` pour l'éviter).
+Un `stamp` secoue l'écran en tombant (`"impact": false` pour l'éviter). **Un tampon se pose dans un coin libre ou un bandeau
+supérieur, jamais sur un visage ni sur un titre.**
+
+### Décors pleins cadres (`overlays/Sets.tsx`) : la carte n'est pas un fond d'écran par défaut
+`{"kind": "set", "art": "<décor>", "cues": {...}}` : un lieu dessiné (matières d'époque : acajou, parchemin, laiton, cire,
+encre typographique, zellige) où la caméra coupe depuis la carte. Il ne fige jamais (poussée lente, lumière qui vit).
+| art | champs et cues | usage |
+|---|---|---|
+| `desk` | `text` + `sub` (ligne typographique imprimée lettre à lettre), cues `fan`, `years`, `yearsLand`, `colon`, `fleet` | accroche et rime finale : registre avec épi gravé, bourse, carte marine roulée |
+| `casbah` | `who` ou `icon`, `name`, `role`, `dates`, `stamp` + cue `stamp` | portrait en médaillon doré sous un arc mauresque, baie floue derrière, cartouche SOUS le portrait, tampon en bandeau haut |
+| `split` | `labels` [haut, bas], cue `alger` (le bas entre en diagonale) | deux mondes face à face (le manque / l'abondance) |
+| `accounts` | `steps[]` `{at, landAt, v: [rangée, plateau gauche, plateau droit]}` (une pile = une unité), `lines[]` `{text, amount, at, strikeAt}` (registre, rayé à la plume rouge), `labels` [rangée, gauche, droite], `unit`, cue `zero` | argent qui change de mains : balance en laiton, compteur qui atterrit avec le nombre dit |
+| `blockade` | `text`, cues `fleet`, `close`, `port`, `blocus` | la baie d'Alger vue de la mer à 45° : flotte en croissant, ligne de blocus, caisses bloquées, sceau de cire qui se brise |
+Règle : pas plus de ~6 s de carte sans élément nouveau ; dès qu'une idée se vit dans un lieu (comptes, port, palais), couper
+vers un décor. Les plans de carte restent pour ce qui est géographique (distances, routes, qui fait face à qui).
 `pos` : `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right` (dans la zone de
 lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la carte (l'élément suit la caméra au moment de son entrée).
 

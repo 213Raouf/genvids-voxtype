@@ -139,7 +139,7 @@ def check_script(sb: dict, ed: Path, text: str) -> None:
     for s in sb["scenes"]:
         items = ([s["fig"]] if s.get("fig") else []) + s.get("overlays", []) + s.get("map", [])
         for o in items:
-            on_screen += [o.get(k, "") for k in ("text", "sub", "label", "title") if isinstance(o.get(k), str)] + list(o.get("lines", []))
+            on_screen += [o.get(k, "") for k in ("text", "sub", "label", "title") if isinstance(o.get(k), str)] + [ln if isinstance(ln, str) else f"{ln.get('text', '')} {ln.get('amount', '')}" for ln in o.get("lines", [])]
     for n in set(digits(text) + digits(" ".join(on_screen))):
         if n and n not in blob:
             W(f"[faits] chiffre '{n}' (voix ou écran) absent de facts.json")
@@ -172,7 +172,8 @@ def check_timing(sb: dict, ep: dict) -> None:
     # motion: a beat = one camera move or one new element; never a still frame longer than ~4 s
     moving = [(k["at"], k["at"] + (k["dur"] if k["dur"] >= 0 else 40)) for k in ep["camera"] if k["move"] != "cut"]
     events = sorted({k["at"] for k in ep["camera"]} | {l["t0"] for l in ep["layers"]} | {o["t0"] for o in ep["overlays"]}
-                    | {o["landAt"] for o in ep["overlays"] if "landAt" in o})
+                    | {o["landAt"] for o in ep["overlays"] if "landAt" in o}
+                    | {v for o in ep["overlays"] if o["kind"] in ("set", "tableau") for v in o.get("cues", {}).values()})
     still_from, worst = 0, (0.0, 0)
     for f in range(total):
         busy = any(a <= f <= b for a, b in moving) or f in events
@@ -248,7 +249,7 @@ def check_timing(sb: dict, ep: dict) -> None:
     # editing grammar: never the same family of shot for long (map / archive card / close-up or drawn scene)
     def family(f: int) -> str:
         live = [o for o in ep["overlays"] if o["t0"] <= f < o["t1"]]
-        if any(o["kind"] in ("tableau", "macro") or (o["kind"] == "calendar" and o.get("full")) for o in live):
+        if any(o["kind"] in ("tableau", "macro", "set") or (o["kind"] == "calendar" and o.get("full")) for o in live):
             return "scène"
         if any(o["kind"] in ("document", "portrait", "coins", "calendar", "paper") for o in live):
             return "archive"

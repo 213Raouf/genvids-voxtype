@@ -273,30 +273,18 @@
    ],
    "overlays": [
     {
-     "kind": "macro",
-     "icon": "wheat",
-     "label": "Le blé",
-     "sub": "Alger, années 1790",
-     "when": 0,
-     "until": "@Un coup"
-    },
-    {
-     "kind": "macro",
-     "icon": "fan",
-     "label": "Le chasse-mouches",
-     "sub": "Alger, avril 1827",
-     "when": "@Un coup",
-     "until": "@Et cent"
-    },
-    {
-     "kind": "ransom",
+     "kind": "set",
+     "art": "desk",
      "text": "132 ANS",
-     "count": true,
-     "pos": "bottom",
      "sub": "DE COLONISATION",
-     "when": "@cent trente-deux",
-     "landAt": "@cent trente-deux|end",
-     "until": "s2"
+     "when": 0,
+     "until": "s2",
+     "cues": {
+      "fan": "@Un coup",
+      "years": "@cent trente-deux",
+      "yearsLand": "@ans|end",
+      "colon": "@colonisation"
+     }
     }
    ]
   },
@@ -460,15 +448,11 @@
    ],
    "overlays": [
     {
-     "kind": "portrait",
+     "kind": "set",
+     "art": "casbah",
      "icon": "dey",
      "name": "Le dey",
      "role": "élu par la milice des janissaires",
-     "dates": "Régence d'Alger",
-     "pos": [
-      520,
-      900
-     ],
      "when": "@Son chef"
     }
    ]
@@ -529,13 +513,17 @@
    ],
    "overlays": [
     {
-     "kind": "note",
-     "text": "la faim",
-     "near": "paris",
-     "dx": 40,
-     "dy": 250,
-     "when": "@faim",
-     "underline": true
+     "kind": "set",
+     "art": "split",
+     "labels": [
+      "FRANCE",
+      "ALGER"
+     ],
+     "when": "@Ses armées",
+     "until": "@vendent",
+     "cues": {
+      "alger": "@Deux familles"
+     }
     },
     {
      "kind": "wipe",
@@ -605,6 +593,7 @@
    "overlays": [
     {
      "kind": "document",
+     "desk": true,
      "look": "ledger",
      "title": "Fournitures de grains",
      "head": "ALGER · ANNÉES 1790",
@@ -614,13 +603,14 @@
       "Marchandise | blé"
      ],
      "mark": 2,
-     "markAt": "@Busnach|end",
+     "markAt": "@blé",
+     "sign": "Bacri & Busnach",
+     "signAt": "@la France",
      "pos": [
-      520,
-      880
+      540,
+      860
      ],
-     "when": "@Deux familles",
-     "until": "@vendent"
+     "when": "@vendent"
     },
     {
      "kind": "stamp",
@@ -629,8 +619,8 @@
      "rot": -6,
      "when": "@crédit",
      "pos": [
-      600,
-      820
+      780,
+      1150
      ]
     }
    ]
@@ -669,28 +659,28 @@
    ],
    "overlays": [
     {
-     "kind": "coins",
-     "pos": [
-      520,
-      1010
+     "kind": "set",
+     "art": "accounts",
+     "labels": [
+      "",
+      "LE DEY",
+      "BACRI & BUSNACH"
      ],
-     "coin": 96,
      "when": "@Et c'est",
      "steps": [
       {
        "at": "@Et c'est",
        "v": [
+        0,
         5,
         0
-       ],
-       "labels": [
-        "LE DEY",
-        "BACRI & BUSNACH"
        ]
       },
       {
        "at": "@avance",
+       "landAt": "@l'argent|end",
        "v": [
+        0,
         0,
         5
        ]
@@ -722,6 +712,7 @@
    "overlays": [
     {
      "kind": "document",
+     "desk": true,
      "look": "letter",
      "title": "Créance du blé",
      "head": "PARIS",
@@ -733,34 +724,48 @@
      "mark": 2,
      "markAt": "@repousse",
      "pos": [
-      480,
-      900
+      540,
+      880
      ],
      "rot": -3,
-     "width": 600,
-     "when": "@promet"
-    },
-    {
-     "kind": "stamp",
-     "text": "REPORTÉ",
-     "pos": [
-      700,
-      620
-     ],
-     "color": "red",
-     "rot": -8,
-     "when": "@repousse"
+     "width": 640,
+     "when": "@promet",
+     "until": "@et encore|+5"
     },
     {
      "kind": "stamp",
      "text": "REPORTÉ",
      "pos": [
       740,
-      800
+      560
+     ],
+     "color": "red",
+     "rot": -8,
+     "when": "@repousse",
+     "until": "@et encore|+5"
+    },
+    {
+     "kind": "stamp",
+     "text": "REPORTÉ",
+     "pos": [
+      330,
+      1170
      ],
      "color": "red",
      "rot": 7,
-     "when": "@et encore"
+     "when": "@et encore",
+     "until": "@et encore|+5"
+    },
+    {
+     "kind": "calendar",
+     "from": 1798,
+     "to": 1819,
+     "full": true,
+     "sfx": false,
+     "label": "ANNÉE",
+     "when": "@et encore|+5",
+     "landAt": "@plus tard|end",
+     "until": "@quatorze"
     }
    ]
   },
@@ -794,30 +799,34 @@
    ],
    "overlays": [
     {
-     "kind": "calendar",
-     "from": 1799,
-     "to": 1819,
-     "label": "ANNÉE",
-     "pos": [
-      540,
-      860
-     ],
-     "when": "@Vingt",
-     "landAt": "@plus tard|end",
-     "until": "@quatorze",
-     "full": true,
-     "sfx": false
-    },
-    {
-     "kind": "coins",
+     "kind": "set",
+     "art": "accounts",
      "unit": "MILLIONS",
-     "pos": [
-      515,
-      1000
+     "labels": [
+      "",
+      "LE DEY",
+      "MARCHANDS & CRÉANCIERS"
      ],
-     "coin": 100,
      "when": "@quatorze",
      "until": "@Avril",
+     "lines": [
+      {
+       "text": "Créance du blé (1819)",
+       "amount": "≈ 14 000 000 F",
+       "at": "@quatorze",
+       "strikeAt": "@coupe en deux"
+      },
+      {
+       "text": "Votés par Paris (1820)",
+       "amount": "7 000 000 F",
+       "at": "@sept"
+      },
+      {
+       "text": "Versé au dey",
+       "amount": "0 F",
+       "at": "@ne touche"
+      }
+     ],
      "steps": [
       {
        "at": "@quatorze",
@@ -826,38 +835,15 @@
         14,
         0,
         0
-       ],
-       "labels": [
-        "LA FACTURE",
-        "",
-        ""
        ]
       },
       {
        "at": "@coupe en deux",
-       "v": [
-        7,
-        7,
-        0
-       ],
-       "labels": [
-        "",
-        "",
-        ""
-       ]
-      },
-      {
-       "at": "@sept",
        "landAt": "@sept millions|end",
        "v": [
         7,
         0,
         0
-       ],
-       "labels": [
-        "VOTÉS EN 1820",
-        "",
-        ""
        ]
       },
       {
@@ -865,33 +851,14 @@
        "landAt": "@créanciers|end",
        "v": [
         0,
-        7,
-        0
-       ],
-       "labels": [
-        "",
-        "MARCHANDS & CRÉANCIERS",
-        ""
-       ]
-      },
-      {
-       "at": "@Le dey",
-       "v": [
         0,
-        7,
-        0
-       ],
-       "labels": [
-        "",
-        "MARCHANDS & CRÉANCIERS",
-        "LE DEY"
+        7
        ]
       }
-     ]
-    },
-    {
-     "kind": "wipe",
-     "when": "@Vingt"
+     ],
+     "cues": {
+      "zero": "@ne touche"
+     }
     }
    ]
   },
@@ -910,18 +877,7 @@
      "1820."
     ]
    },
-   "overlays": [
-    {
-     "kind": "note",
-     "text": "÷ 2",
-     "pos": [
-      820,
-      700
-     ],
-     "size": 90,
-     "when": "@coupe en deux"
-    }
-   ]
+   "overlays": []
   },
   {
    "id": "s11",
@@ -972,8 +928,8 @@
      "kind": "stamp",
      "text": "RIEN",
      "pos": [
-      820,
-      900
+      830,
+      650
      ],
      "color": "red",
      "rot": -9,
@@ -1012,7 +968,8 @@
       "answer": "@Le consul répond",
       "rage": "@Furieux",
       "strike": "@frappe",
-      "title": "@c'est le coup"
+      "title": "@c'est le coup",
+      "roi": "@du roi"
      },
      "origin": "alger"
     },
@@ -1150,10 +1107,11 @@
      "kind": "note",
      "text": "insulte !",
      "near": "paris",
-     "dx": 140,
-     "dy": 40,
+     "dx": -330,
+     "dy": 210,
      "color": "red",
-     "when": "@insulte"
+     "when": "@insulte",
+     "until": "@La France exige"
     },
     {
      "kind": "wipe",
@@ -1171,18 +1129,17 @@
    },
    "overlays": [
     {
-     "kind": "portrait",
+     "kind": "set",
+     "art": "casbah",
      "who": "hussein",
      "name": "Hussein",
      "role": "dey d'Alger",
      "dates": "1818 – 1830",
      "stamp": "REFUSÉ",
-     "stampAt": "@refuse",
-     "pos": [
-      520,
-      880
-     ],
-     "when": "@Le dey"
+     "when": "@Le dey",
+     "cues": {
+      "stamp": "@refuse"
+     }
     }
    ]
   },
@@ -1242,17 +1199,19 @@
      "width": 5,
      "when": "@ferme",
      "until": "s20"
-    },
+    }
+   ],
+   "overlays": [
     {
-     "kind": "icon",
-     "at": "alger",
-     "icon": "lock",
-     "size": 90,
-     "dx": -70,
-     "dy": 90,
-     "anim": "pop",
-     "when": "@ferme",
-     "until": "s20"
+     "kind": "set",
+     "art": "blockade",
+     "text": "BLOCUS",
+     "cues": {
+      "fleet": "@la flotte",
+      "close": "@ferme",
+      "port": "@port d'Alger",
+      "blocus": "@blocus"
+     }
     }
    ]
   },
@@ -1298,20 +1257,30 @@
    ],
    "overlays": [
     {
-     "kind": "macro",
-     "icon": "wheat",
-     "label": "Le blé",
-     "when": "@Une dette",
-     "until": "@Un coup"
-    },
-    {
-     "kind": "macro",
-     "icon": "fan",
-     "label": "Le chasse-mouches",
-     "when": "@Un coup",
-     "until": "@Il ne manque"
+     "kind": "set",
+     "art": "desk",
+     "cues": {
+      "fan": "@Un coup",
+      "fleet": "@la flotte"
+     }
     }
    ]
   }
- ]
+ ],
+ "palette": {
+  "paper": "#E9DEC8",
+  "card": "#F3EBD8",
+  "sea": "#264653",
+  "seaLine": "#3A6073",
+  "seaInk": "#B9CFD6",
+  "land": "#E9DEC8",
+  "ink": "#1F1B16",
+  "inkSoft": "#5E5140",
+  "ochre": "#9E2A2B",
+  "marker": "#E0B872",
+  "red": "#D62828",
+  "blue": "#1D3557",
+  "green": "#2A9D8F",
+  "gold": "#D4A373"
+ }
 }

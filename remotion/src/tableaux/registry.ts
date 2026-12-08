@@ -10,6 +10,7 @@ export type TableauScene = {
   shake?: (f: number, cues: Record<string, number>) => [number, number];
   tags?: (f: number, cues: Record<string, number>) => { name: string; role: string; t: number }[]; // name plates
   Art: React.FC<{ f: number; cues: Record<string, number> }>;
+  Fore?: React.FC<{ f: number; box: Box; w: number; h: number }>; // screen-space foreground (amorce), over the art
 };
 
 export const SCENES: Record<string, TableauScene> = {

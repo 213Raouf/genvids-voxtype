@@ -195,6 +195,8 @@ export type TableauOverlay = Life & { kind: "tableau"; art: string; cues?: Recor
 // ---- archive layer (overlays/Archive.tsx) ----
 // a reconstructed document (letter, ledger, gazette): lines typed or handwritten, a highlighter sweeps one line at markAt
 export type DocumentOverlay = Life & {
+  desk?: boolean; // full-frame merchant desk behind the sheet (abacus, inkwell, quill): a hard cut from the map
+  signAt?: number; // highlighter on the signature
   kind: "document";
   look?: "letter" | "ledger" | "gazette";
   title: string;
@@ -239,7 +241,30 @@ export type CalendarOverlay = Life & { kind: "calendar"; from: number; to: numbe
 // physical transition: a torn sheet sweeps across the frame (the cut happens under it)
 export type WipeOverlay = Life & { kind: "wipe"; style?: "tear"; dir?: "left" | "right" | "up" };
 
+// a full-frame drawn set (hard cut from the map): its animation beats are words of the narration (cues)
+export type SetLine = { text: string; amount?: string; at?: number; strikeAt?: number };
+export type SetStep = { at: number; landAt?: number; v: number[] }; // accounts: units on [row, left pan, right pan]
+export type SetOverlay = Life & {
+  kind: "set";
+  art: "desk" | "casbah" | "split" | "accounts" | "blockade";
+  cues?: Record<string, number>;
+  // casbah: the medallion
+  who?: string;
+  icon?: string;
+  name?: string;
+  role?: string;
+  dates?: string;
+  stamp?: string;
+  // desk: letterpress line(s); split / accounts: plates
+  text?: string;
+  sub?: string;
+  labels?: string[];
+  lines?: SetLine[];
+  steps?: SetStep[];
+  unit?: string;
+};
 export type Overlay =
+  | SetOverlay
   | FigOverlay
   | NoteOverlay
   | RansomOverlay

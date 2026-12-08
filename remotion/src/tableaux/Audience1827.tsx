@@ -20,7 +20,7 @@ const FLOOR = 1250; // base of the back wall
 const SEAT = 1150; // top of the divan
 
 // default cue frames when the storyboard does not give them (a 9 s scene)
-const DEF: Record<string, number> = { hussein: 20, deval: 60, ask: 95, answer: 150, rage: 200, strike: 222, title: 250 };
+const DEF: Record<string, number> = { hussein: 20, deval: 60, ask: 95, roi: 120, answer: 150, rage: 200, strike: 222, title: 250 };
 const cue = (cues: Record<string, number>, k: string) => cues[k] ?? DEF[k];
 
 const arch = (cx: number, yImpost: number, w: number, yBottom: number) => {
@@ -94,8 +94,8 @@ const City: React.FC = () => {
   );
 };
 
-const Ship: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
+const Ship: React.FC<{ x: number; y: number; s: number; f?: number }> = ({ x, y, s, f = 0 }) => (
+  <g transform={`translate(${x + Math.sin(f / 45 + x) * 7 + f * 0.05 * s} ${y + Math.sin(f / 13 + y) * 1.5}) rotate(${Math.sin(f / 17 + x) * 1.6}) scale(${s * (1 + Math.sin(f / 9 + x) * 0.04)} ${s})`}>
     <Shape d="M-30,0 L30,0 L22,9 L-24,9 Z" fill={W.wood} stroke={1.2} />
     <Lines d="M-8,0 L-8,-46 M12,0 L12,-40" w={1.3} />
     <Shape d="M-8,-42 L-26,-8 L-8,-8 Z" fill={W.white} stroke={1} />
@@ -104,7 +104,7 @@ const Ship: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
   </g>
 );
 
-const View: React.FC = () => (
+const View: React.FC<{ f: number }> = ({ f }) => (
   <g>
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -124,15 +124,17 @@ const View: React.FC = () => (
       <Shape d="M880,860 L985,846 L990,852 L885,868 Z" fill={W.stone} stroke={1.4} />
       <Shape d="M972,850 L988,850 L988,800 L972,800 Z" fill={W.white} stroke={1.4} />
       <Shape d="M968,800 L992,800 L986,788 L974,788 Z" fill={W.stone} stroke={1.2} />
-      <Ship x={1120} y={760} s={0.9} />
-      <Ship x={1290} y={815} s={1.1} />
-      <Ship x={1215} y={735} s={0.55} />
+      <Ship x={1120} y={760} s={0.9} f={f} />
+      <Ship x={1290} y={815} s={1.1} f={f} />
+      <Ship x={1215} y={735} s={0.55} f={f} />
+      {/* glints on the water */}
+      <Lines d={[0, 1, 2, 3, 4, 5].map((i) => { const x = 860 + ((i * 97 + f * 1.3) % 540); const y = 735 + i * 22; return `M${x},${y} l${14 + (i % 3) * 8},0`; }).join(" ")} w={2} o={0.55 + 0.3 * Math.sin(f / 6)} color="#FFF8E0" />
       <City />
     </g>
   </g>
 );
 
-const Background: React.FC = () => {
+const Background: React.FC<{ f: number }> = ({ f }) => {
   const tiles: React.ReactNode[] = [];
   const s = 40;
   let k = 0;
@@ -170,7 +172,7 @@ const Background: React.FC = () => {
       <Shape d="M688,560 L722,560 L730,590 L705,620 L680,590 Z" fill={W.gold} stroke={1.6} />
       <Lines d="M684,590 L726,590" w={1} />
       {/* right arch: open on the bay */}
-      <View />
+      <View f={f} />
       <Shape d={arch(1130, 470, 560, 1010)} stroke={3.2} />
       <Shape d={arch(1130, 470, 600, 1010)} stroke={1.6} />
       {/* columns */}
@@ -657,7 +659,7 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
   if (!rise) a = [kf(askT, [[0, 22], [1, 52]]), kf(askT, [[0, -78], [1, 96]])]; // whisk across the lap -> pointed at the consul
   else if (f < strike - 6) a = [kf(f, [[rage + 8, 60], [rage + 16, READY[0]]]), kf(f, [[rage + 8, 70], [rage + 16, READY[1]]])];
   else a = flickArm(f, strike);
-  const angry = kf(f, [[answer, 0], [answer + 20, 0.35], [rage - 2, 0.35], [rage + 4, 1]]);
+  const angry = kf(f, [[ask, 0], [ask + 10, 0.5], [rage - 2, 0.5], [rage + 4, 1]]);
   const pose: Pose = {
     rise,
     x,
@@ -699,23 +701,81 @@ const Art: React.FC<{ f: number; cues: Record<string, number> }> = ({ f, cues })
     }
   return (
     <g>
-      <Background />
+      <Background f={f} />
       {/* the court on Hussein's side, the consulate's chancellor behind Deval */}
-      <Courtier x={300} y={1296} s={0.92} coat="#2B2A33" turban={false} />
+      <Courtier x={235} y={1296} s={0.92} coat="#2B2A33" turban={false} />
       <Divan />
       <Courtier x={1505} y={1300} s={0.92} coat={W.green} flip />
       <Courtier x={1390} y={1292} s={0.88} coat={W.redDark} turban={false} flip />
       {/* sunlight from the open arch falling on the floor */}
-      <path d="M520,1300 L1000,1300 L1120,1600 L360,1600 Z" fill="#FFF4CF" opacity={0.18} style={{ mixBlendMode: "screen" }} />
+      <SunShafts f={f} />
       <Deval p={dpose} />
       <Hussein p={pose} />
       <Swish pts={swish.pts} o={swish.o} />
-      {/* foreground: the edge of a column, for depth */}
-      <g>
-        <rect x={1548} y={0} width={60} height={1600} fill="#3A2A1C" />
-        <path d="M1548,0 L1556,0 L1556,1600 L1548,1600 Z" fill={INK} />
-      </g>
+      <Dust f={f} />
     </g>
+  );
+};
+
+// oblique afternoon sun through the open arch: soft shafts down to the floor, dust turning slowly in them
+const SHAFT = (i: number, f: number) => {
+  const sway = Math.sin(f / 40 + i) * 10;
+  const x0 = 880 + i * 170;
+  return `M${x0},${520 + i * 30} L${x0 + 120},${500 + i * 30} L${x0 - 420 + sway},1600 L${x0 - 640 + sway},1600 Z`;
+};
+const SunShafts: React.FC<{ f: number }> = ({ f }) => (
+  <g style={{ mixBlendMode: "screen" }}>
+    <defs>
+      <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#FFF1C4" stopOpacity={0.5} />
+        <stop offset="1" stopColor="#FFF1C4" stopOpacity={0.05} />
+      </linearGradient>
+    </defs>
+    {[0, 1, 2].map((i) => (
+      <path key={i} d={SHAFT(i, f)} fill="url(#shaft)" opacity={0.42 + 0.08 * Math.sin(f / 23 + i * 2)} filter="url(#soft)" />
+    ))}
+  </g>
+);
+const Dust: React.FC<{ f: number }> = ({ f }) => (
+  <g>
+    {Array.from({ length: 46 }, (_, i) => {
+      const r1 = ((i * 7919) % 997) / 997;
+      const r2 = ((i * 6271) % 991) / 991;
+      const t = (r2 + f * (0.0016 + r1 * 0.0012)) % 1; // drifts down along the shaft
+      const lane = i % 3;
+      const y = 560 + t * 1000;
+      const x = 900 + lane * 170 + 60 - (y - 520) * 0.44 + Math.sin(f / 19 + i) * 18 + (r1 - 0.5) * 120;
+      const tw = 0.35 + 0.65 * Math.abs(Math.sin(f / 11 + i * 1.7));
+      return <circle key={i} cx={x} cy={y} r={1.6 + r1 * 2.2} fill="#FFF6DA" opacity={tw * 0.8 * Math.sin(Math.PI * t)} />;
+    })}
+  </g>
+);
+
+// foreground amorce (screen space, blurred): a red velvet curtain on the left, moving a little faster than the scene
+const Fore: React.FC<{ f: number; box: [number, number, number, number]; w: number; h: number }> = ({ f, box, w, h }) => {
+  const cx = (box[0] + box[2]) / 2;
+  const par = -(cx - 800) * 0.12 - 20;
+  const W0 = 190 * (w / 1080);
+  const folds = [0.12, 0.34, 0.55, 0.78];
+  return (
+    <div style={{ position: "absolute", left: par - 30, top: -40, width: W0 + 60, height: h + 80, filter: "blur(5px)", transform: `rotate(${Math.sin(f / 60) * 0.4}deg)` }}>
+      <svg width="100%" height="100%" viewBox="0 0 100 1000" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#3A0C0A" />
+            {folds.map((p, i) => [
+              <stop key={`a${i}`} offset={p - 0.08} stopColor="#5E1512" />,
+              <stop key={`b${i}`} offset={p} stopColor="#8E2420" />,
+              <stop key={`c${i}`} offset={p + 0.06} stopColor="#4A100E" />,
+            ])}
+            <stop offset="1" stopColor="#2A0807" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L84,0 Q74,300 92,520 Q100,700 80,1000 L0,1000 Z" fill="url(#velvet)" />
+        <path d="M20,520 Q60,540 96,520" stroke="#C8A040" strokeWidth={5} fill="none" />
+        <circle cx={92} cy={560} r={7} fill="#C8A040" />
+      </svg>
+    </div>
   );
 };
 
@@ -731,9 +791,10 @@ const tags = (f: number, cues: Record<string, number>) => {
 const SHOTS: Record<string, Box> = {
   wide: [420, 520, 1340, 1420],
   hussein: [1010, 790, 1300, 1180],
-  deval: [430, 760, 720, 1150],
+  deval: [470, 740, 770, 1170],
+  close: [1010, 770, 1250, 1020], // the dey's face and his hand tight on the whisk handle
   two: [470, 720, 1320, 1250],
-  answer: [420, 730, 800, 1180],
+  answer: [440, 700, 1300, 1240], // the consul and the dey both in frame
   rage: [960, 700, 1240, 980],
   strike: [500, 660, 1180, 1320],
   title: [400, 560, 1300, 1400],
@@ -749,6 +810,7 @@ const camera = (f: number, cues: Record<string, number>): Box => {
     [c("hussein") - 2, "hussein", 14],
     [c("deval") - 2, "deval", 14],
     [c("ask") - 4, "two", 14],
+    [c("roi") - 3, "close", 8],
     [c("answer") - 4, "answer", 12],
     [c("rage") - 1, "rage", 5],
     [c("strike") - 10, "strike", 6],
@@ -762,4 +824,4 @@ const camera = (f: number, cues: Record<string, number>): Box => {
   return box;
 };
 
-export const audience1827: TableauScene = { world: WORLD, ground: W.lime, camera, tags, Art };
+export const audience1827: TableauScene = { world: WORLD, ground: W.lime, camera, tags, Art, Fore };
