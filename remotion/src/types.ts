@@ -194,7 +194,15 @@ export type PaperOverlay = Life & {
 };
 export type FigureOverlay = Life & { kind: "figure"; icon: string; pos?: [number, number] | string; size?: number; label?: string; rot?: number; flip?: boolean };
 // a drawn historical scene (remotion/src/tableaux): full frame, own camera, characters keyed on cues (absolute frames)
-export type TableauOverlay = Life & { kind: "tableau"; art: string; cues?: Record<string, number>; origin?: GeoRef }; // origin: match cut, the scene opens from this place on the map
+export type TableauOverlay = Life & {
+  kind: "tableau";
+  art: string;
+  cues?: Record<string, number>;
+  origin?: GeoRef; // match cut: the scene opens from this place on the map
+  v?: string; // variant of the scene (the same set for another moment: "night", "1867", "end"...), read by the scene
+  enter?: "print" | "cut"; // print (default): laid on the map, then the camera pushes in; cut: full frame at once
+  exit?: "print" | "cut"; // print (default): shrinks back to a print and slides away; cut: hard cut to the next shot
+};
 
 // ---- archive layer (overlays/Archive.tsx) ----
 // a reconstructed document (letter, ledger, gazette): lines typed or handwritten, a highlighter sweeps one line at markAt

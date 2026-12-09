@@ -57,4 +57,18 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   d'un liseré ; un mur s'ouvre déjà garni (pièces sans `at`) ; un poteau net en premier plan coupe l'image (flou, au bord) ;
   un contour de barbe faisait lire le buste comme un casque.
 - Avertissements acceptés : 87,7 s (cible 61-85), 230 mots (155-215), 10 s de bureau d'affilée à 21 s et à 74 s.
+- **Refonte en scènes animées** (refus de l'utilisateur : « trop de truc papier sur fond blanc », il veut des scènes de
+  personnages et d'événements) : 26 plans `{"type": "scene"}` dans 17 lieux dessinés (`remotion/src/tableaux/nobel/`), 0 carte,
+  0 document en fond blanc ; même script, même voix. Moteur : personnage articulé (`rig.tsx`), décors et accessoires
+  (`kit/`), caméra en suite de cadres sur les mots (`plan`), parallaxe (`depthT`), cartouches de noms ; `build_timeline.py`
+  traduit le plan `scene` en overlay plein cadre, `check_episode.py` compte les scènes comme une famille (pas de limite de
+  9 s quand le lieu change).
+- Leçons (cadrage vertical) : une boîte de plus de ~1100 de large donne une vue de toute la hauteur du dessin, et l'action
+  dessinée vers y 2200-2400 tombait à 65-70 % de l'image, sous les sous-titres (bande ≈ 1250-1350 px) : visages cachés sur
+  une douzaine de plans. Correctif : dessins de 2400 x 3400 (sols et premiers plans prolongés), cadres de 700-1100 de large,
+  visages à ≤ 55 % de la hauteur ; les plans larges seulement si l'action est haute dans le dessin.
+- Leçons (scènes) : une porte coulissante s'ouvre en glissant hors de l'ouverture ; un panneau proche du bord se coupe (le
+  poser sur le mur du fond) ; un objet tenu en main se lit mieux posé (revolver à plat sur les genoux) ; pas de figurant
+  inventé quand la source ne le dit pas (pas d'infirmière à Sanremo) ; la variante de fin d'une boucle arrive sur la
+  première image de l'ouverture (même cadre, même instant).
 - Pas encore publié (vues, rétention : à remplir).

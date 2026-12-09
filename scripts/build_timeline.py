@@ -15,9 +15,11 @@ Lifetimes: `when` (default scene start) -> `until` (or `hold` frames). Defaults:
 (region, route, pin, label, zone, line: until the end), the annotations leave with their scene
 (icon, arrow, circle, every overlay). Each item gets its default sound (see SOUND) unless "sfx": false.
 
-Shots: a scene's "shot" ({"type": "desk" | "diorama" | "wall" | "map"}) says which family of shot it is. A period
+Shots: a scene's "shot" ({"type": "desk" | "diorama" | "wall" | "scene" | "map"}) says which family of shot it is. A period
 shot becomes a full-frame overlay covering the scene (the map is not drawn under it); its own times (doc.markAt,
 items[].at, figures[].at, cues) are words of the voice like everything else. "map" (or no shot) = the map scene.
+"scene" is a drawn, animated scene of remotion/src/tableaux (characters and events, its own camera, acting on twos):
+{"type": "scene", "art": "street", "v": "news", "cues": {"paper": "@newspaper", ...}, "sfx": [{"name", "when", "vol"}]}.
 World: the storyboard's "world" (alias "era") is a preset of remotion/src/worlds.json, or an object composed on one
 ({"base": "ops-room", "year": 2019, "grade": {...}, "sound": {"room": "rain"}}): resolved here (deep merge) and written
 whole into episode.json. It gives the look, and the default ambient bed, room tone, stutter and foley.
@@ -37,7 +39,7 @@ TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
 LAYER_KINDS = PERSIST | {"icon", "arrow", "circle"}
 OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau", "document", "portrait", "macro", "coins", "calendar", "wipe", "set", "shot"}
-SHOT_TYPES = {"desk", "diorama", "wall", "map"}
+SHOT_TYPES = {"desk", "diorama", "wall", "map", "scene"}
 WORLDS = {k: v for k, v in read_json(ROOT / "remotion" / "src" / "worlds.json").items() if not k.startswith("_")}
 WORLD_KEYS = {"label", "year", "palette", "grade", "light", "wall", "wallColor", "desk", "deskTexture", "sky", "ground",
               "props", "fonts", "sound", "stutter"}
@@ -77,6 +79,13 @@ SOUND = {
 }
 # default sound of a period shot as it cuts in, and of what happens in it
 SHOT_SOUND = {"desk": ("paper", 0.45), "wall": None, "diorama": None}
+
+
+def tableau_arts() -> set[str]:
+    """Names of the drawn scenes registered in remotion/src/tableaux/registry.ts (SCENES)."""
+    src = (ROOT / "remotion" / "src" / "tableaux" / "registry.ts").read_text(encoding="utf-8")
+    body = src.split("export const SCENES", 1)[1].split("};", 1)[0]
+    return set(re.findall(r"^\s*(\w+)\s*[,:]", body.split("{", 1)[1], re.M))
 
 
 def shot_bed(shot: dict) -> str | None:
@@ -311,43 +320,60 @@ def main() -> None:
         else:
             # a period shot: one full-frame overlay over the scene (by default), its inner beats on words
             t0, t1 = lifetime({**shot, "until": shot.get("until", "scene")}, si, False)
-            out = {kk: vv for kk, vv in shot.items() if kk not in TIME_KEYS + ("ambience",)}
-            out.update({"kind": "shot", "id": shot.get("id", f"{s['id']}.shot"), "t0": t0, "t1": t1, "scene": s["id"]})
-            out["cues"] = {k: cue(v, si, f"shot.cues.{k}") for k, v in shot.get("cues", {}).items()}
-            add_sound(shot.get("sfx"), SHOT_SOUND.get(shot["type"]), max(0, t0), si)
-            if "heroAt" in shot:  # the hero object of a desk lands on a word
-                out["heroAt"] = cue(shot["heroAt"], si, "shot.heroAt")
-                add_sound(None, ("thud", 0.45), out["heroAt"], si)
-            if "doc" in shot:
-                doc = dict(shot["doc"])
-                if doc.get("src"):  # a scan of the real document: copied with the episode
-                    doc["src"] = copy_asset(doc["src"])
-                for k, snd in (("markAt", ("marker", 0.35)), ("strikeAt", ("marker", 0.4)), ("signAt", ("pencil", 0.35)), ("stampAt", ("stamp", 0.6))):
-                    if k in doc:
-                        doc[k] = cue(doc[k], si, f"shot.doc.{k}")
-                        add_sound(None, snd, doc[k], si)
-                out["doc"] = doc
-            if "items" in shot:
-                items = []
-                for n, it in enumerate(shot["items"]):
-                    it = dict(it)
-                    it["at"] = cue(it["at"], si, f"shot.items[{n}].at") if "at" in it else max(0, t0) + 6 + n * 20
-                    if it.get("src"):
-                        it["src"] = copy_asset(it["src"])
-                    add_sound(it.pop("sfx", None), ("pin", 0.45) if shot.get("surface", "cork") in ("cork", "wood") else ("paper", 0.4), it["at"], si)
-                    if "stampAt" in it:  # the stamp falls on its own word (default: 10 frames after the piece)
-                        it["stampAt"] = cue(it["stampAt"], si, f"shot.items[{n}].stampAt")
-                    if it.get("stamp"):
-                        add_sound(None, ("stamp", 0.55), it.get("stampAt", it["at"] + 10), si)
-                    items.append(it)
-                out["items"] = items
-            if "figures" in shot:
-                out["figures"] = [{**p, **({"at": cue(p["at"], si, f"shot.figures[{n}].at")} if "at" in p else {})} for n, p in enumerate(shot["figures"])]
-            overlays.append(out)
-            amb = shot.get("ambience", shot_bed(shot))
-            if amb:
-                name, vol = (amb["name"], amb.get("vol", 0.08)) if isinstance(amb, dict) else (amb, 0.08)
-                beds.append({"src": sfx_path(name), "from": max(0, t0), "to": t1, "vol": vol})
+            if shot["type"] == "scene":
+                # a drawn, animated scene (remotion/src/tableaux): characters and events, full frame, cut in and out;
+                # its cues (words of the narration) drive the acting and the camera
+                out = {kk: vv for kk, vv in shot.items() if kk not in TIME_KEYS + ("ambience", "type", "cues")}
+                if out.get("art") not in tableau_arts():
+                    sys.exit(f"[x] scene {s['id']}: drawn scene {out.get('art')!r} unknown ({', '.join(sorted(tableau_arts()))})")
+                out.update({"kind": "tableau", "enter": shot.get("enter", "cut"), "exit": shot.get("exit", "cut"),
+                            "id": shot.get("id", f"{s['id']}.scene"), "t0": t0, "t1": t1, "scene": s["id"]})
+                out["cues"] = {k: cue(v, si, f"shot.cues.{k}") for k, v in shot.get("cues", {}).items()}
+                overlays.append(out)
+                amb = shot.get("ambience")
+                if amb:
+                    name, vol = (amb["name"], amb.get("vol", 0.08)) if isinstance(amb, dict) else (amb, 0.08)
+                    beds.append({"src": sfx_path(name), "from": max(0, t0), "to": t1, "vol": vol})
+                for fx in shot.get("sfx", []) if isinstance(shot.get("sfx"), list) else []:
+                    add_sound({"name": fx["name"], "vol": fx.get("vol", 0.4), "when": fx.get("when", 0)}, None, 0, si)
+            else:
+                out = {kk: vv for kk, vv in shot.items() if kk not in TIME_KEYS + ("ambience",)}
+                out.update({"kind": "shot", "id": shot.get("id", f"{s['id']}.shot"), "t0": t0, "t1": t1, "scene": s["id"]})
+                out["cues"] = {k: cue(v, si, f"shot.cues.{k}") for k, v in shot.get("cues", {}).items()}
+                add_sound(shot.get("sfx"), SHOT_SOUND.get(shot["type"]), max(0, t0), si)
+                if "heroAt" in shot:  # the hero object of a desk lands on a word
+                    out["heroAt"] = cue(shot["heroAt"], si, "shot.heroAt")
+                    add_sound(None, ("thud", 0.45), out["heroAt"], si)
+                if "doc" in shot:
+                    doc = dict(shot["doc"])
+                    if doc.get("src"):  # a scan of the real document: copied with the episode
+                        doc["src"] = copy_asset(doc["src"])
+                    for k, snd in (("markAt", ("marker", 0.35)), ("strikeAt", ("marker", 0.4)), ("signAt", ("pencil", 0.35)), ("stampAt", ("stamp", 0.6))):
+                        if k in doc:
+                            doc[k] = cue(doc[k], si, f"shot.doc.{k}")
+                            add_sound(None, snd, doc[k], si)
+                    out["doc"] = doc
+                if "items" in shot:
+                    items = []
+                    for n, it in enumerate(shot["items"]):
+                        it = dict(it)
+                        it["at"] = cue(it["at"], si, f"shot.items[{n}].at") if "at" in it else max(0, t0) + 6 + n * 20
+                        if it.get("src"):
+                            it["src"] = copy_asset(it["src"])
+                        add_sound(it.pop("sfx", None), ("pin", 0.45) if shot.get("surface", "cork") in ("cork", "wood") else ("paper", 0.4), it["at"], si)
+                        if "stampAt" in it:  # the stamp falls on its own word (default: 10 frames after the piece)
+                            it["stampAt"] = cue(it["stampAt"], si, f"shot.items[{n}].stampAt")
+                        if it.get("stamp"):
+                            add_sound(None, ("stamp", 0.55), it.get("stampAt", it["at"] + 10), si)
+                        items.append(it)
+                    out["items"] = items
+                if "figures" in shot:
+                    out["figures"] = [{**p, **({"at": cue(p["at"], si, f"shot.figures[{n}].at")} if "at" in p else {})} for n, p in enumerate(shot["figures"])]
+                overlays.append(out)
+                amb = shot.get("ambience", shot_bed(shot))
+                if amb:
+                    name, vol = (amb["name"], amb.get("vol", 0.08)) if isinstance(amb, dict) else (amb, 0.08)
+                    beds.append({"src": sfx_path(name), "from": max(0, t0), "to": t1, "vol": vol})
         if "grade" in s:  # the look changes from this scene: {"when", "dur", "reset": back to the world's, else grade keys}
             if not world:
                 sys.exit(f"[x] scene {s['id']}: a grade change needs a world")

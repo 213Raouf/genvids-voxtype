@@ -76,16 +76,17 @@ main reste possible (« carte marine » d'Alger 1830 : `sea #264653`, `seaLine #
 Chaque scène du storyboard déclare sa famille avec `"shot"` (`references/storyboard-schema.md`).
 | Famille | `shot.type` | Ce qu'on voit | Quand |
 |---|---|---|---|
+| **Scène animée** (le récit joué) | `scene` | un lieu dessiné en couleur, à sa lumière (rue, salon, bureau, gare, laboratoire, villa la nuit) ; des personnages qui jouent l'événement à 12 i/s (marcher, signer, lire, crier, applaudir, charger des caisses), une explosion, un train qui part ; caméra fluide qui va du plan large au visage ou à la main sur le mot dit | **par défaut** : chaque événement, chaque personne, chaque geste du récit. L'utilisateur veut des scènes de personnages et d'événements, pas des plans basiques de papier sur fond blanc |
 | **Bureau d'archives** (gros plan tactile) | `desk` | le bureau du monde (acajou à la bougie, bois et lampe de banquier, plateau gris sous le néon, bureau sombre devant un mur d'écrans), accessoires ; le document posé (lettre, télégramme, une de journal, registre, rapport, dossier), bord déchiré, vraie ombre portée ; surligneur sur la phrase clé, rature à l'encre rouge, tampon, signature, **sur les mots** | une loi, une lettre, un télégramme, un chiffre écrit, une décision, le fait « je ne savais pas ça » |
 | **Diorama** (plan large immersif, dans le monde du sujet) | `diorama` | une rue, un intérieur avec fenêtre, une imprimerie, un port, habillés par l'année et le climat du monde (façades, sol, ciel) ; passants habillés pour l'année (haut-de-forme, melon, fedora, casque, tailleur, tenue d'aujourd'hui...), météo (pluie, brume, neige), jour / crépuscule / nuit ; caméra 2.5D, parallaxe | l'ancrage dans le monde (3-15 s), un moment vécu dans un lieu, une foule, une ville qui réagit |
 | **Mur de coupures** (montage) | `wall` | mur de liège, de briques ou de plâtre ; coupures de presse, photos d'archives à bords blancs ou déchirés, télégrammes, fiches, notes qui s'épinglent **sur les impacts de la voix** ; fil rouge ; la caméra suit la dernière pièce | une série de faits, de réactions, de personnes, une enquête qui s'assemble, la presse du lendemain |
 | **Carte géo / tactique** | (pas de `shot`, ou `"map"`) | la carte gravée, la caméra qui vole, routes, régions, flèches, fronts, zones | **seulement** quand l'espace explique : mouvement de troupes, route commerciale, frontière, distance, siège |
-Briques complémentaires, à l'intérieur de cette grammaire : `tableau` (scène dessinée avec personnages et gestes, pour LE
-moment-clé), `set` (décor sur mesure d'un sujet), `macro` (gros plan d'objet), `coins` / `calendar` (un chiffre qui devient
+Les familles d'archive (bureau, mur) servent au document qu'il faut lire, pas à remplacer une scène. Briques
+complémentaires, à l'intérieur de cette grammaire : `tableau` (ancienne scène dessinée en overlay, ouverte en iris depuis la carte), `set` (décor sur mesure d'un sujet), `macro` (gros plan d'objet), `coins` / `calendar` (un chiffre qui devient
 matière), `portrait` (fiche d'une personne nommée), `document`, `ransom`, `stamp`, `note`, `wipe` (déchirure entre deux époques ou deux mondes).
 
 ### Règles de montage (contrôlées par `check_episode.py`)
-- Jamais deux plans de la même famille de suite ni plus de ~9 s dans une famille (`[montage]`).
+- Jamais deux plans de la même famille d'archive ou de carte de suite ni plus de ~9 s dans une famille (`[montage]`) ; les scènes animées s'enchaînent librement tant que le lieu ou le moment change (au moins 4 lieux dans une vidéo).
 - La carte : au plus ~60 % de la durée (`[carte]` : le piège du tout-carte), et jamais décorative (au moins une route, région,
   flèche, ligne ou zone, bloquant).
 - Au moins deux familles hors carte dans un `long` ou un `reel`.

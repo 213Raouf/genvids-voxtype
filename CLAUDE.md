@@ -33,6 +33,9 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
 ## Ce que l'utilisateur exige
 - **Le paradoxe avant la chronologie** : paradoxe (0-3 s) → ancrage dans le monde (3-15 s) → chaîne mais / donc (15-55 s) →
   résonance avec aujourd'hui (55-75 s).
+- **Des scènes animées de personnages et d'événements** (`"shot": {"type": "scene"}`, moteur `remotion/src/tableaux`) :
+  le récit se joue dans des lieux dessinés en couleur où les gens agissent ; jamais de plans basiques de papier sur fond blanc
+  à la place.
 - **Pas de piège du tout-carte** : la carte est une famille de plans parmi quatre ; zéro fond vide, trois plans de
   profondeur, graphismes à 12 i/s sur caméra fluide.
 - **S'adapter à chaque sujet** : la vibe, l'environnement, l'ambiance (lumière, matières, sons, typo) se composent pour CE

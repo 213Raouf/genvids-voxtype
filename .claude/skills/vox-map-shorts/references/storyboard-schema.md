@@ -78,8 +78,10 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 - **`at` désigne toujours un LIEU**, jamais un temps.
 
 ## scenes
-Chaque scène est un plan d'une des quatre familles : `"shot": {"type": "desk" | "diorama" | "wall"}` (plan plein
-cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `shot`, ou `{"type": "map"}`, avec `camera`).
+Chaque scène est un plan : une **scène animée** `"shot": {"type": "scene", "art": ...}` (personnages et événements
+dessinés, le plan par défaut pour raconter), un plan d'une des familles d'archive `"shot": {"type": "desk" | "diorama" |
+"wall"}` (plan plein cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `shot`, ou `{"type": "map"}`,
+avec `camera`).
 ```json
 {
   "id": "s4",
@@ -104,6 +106,30 @@ Clés communes : `type`, `move` (push, pull, pan-left, pan-right, rise, drift ; 
 que celle du monde : la cérémonie de 1901, le bureau de 2026), `when` / `until` (défaut : toute la scène),
 `sfx`, `ambience` (nappe en boucle sous ce plan : un nom de `sfx_library` ou `{"name", "vol"}`, `null` pour aucune ;
 défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `waves`).
+
+**`scene` : la scène animée (personnages, événements).** Un lieu dessiné de `remotion/src/tableaux` où des personnages
+jouent l'action (à 12 i/s) sous une caméra fluide qui cadre ce que dit la voix (large, gros plan, champ-contrechamp). Plein
+cadre, coupe franche à l'entrée et à la sortie. C'est le plan par défaut pour un événement, une personne, un geste ; les
+plans d'archive (`desk`, `wall`) ne servent qu'au document précis qu'il faut lire.
+```json
+"shot": {"type": "scene", "art": "station", "v": "",
+  "cues": {"crates": "@crates", "sent": "@sent", "sweden": "@Sweden", "train": "@train", "luggage": "@luggage"},
+  "ambience": {"name": "hooves", "vol": 0.1},
+  "sfx": [{"name": "hit", "when": "@crates|-6", "vol": 0.35}, {"name": "whistle", "when": "@train", "vol": 0.4}]}
+```
+- `art` : une scène de `SCENES` (`remotion/src/tableaux/registry.ts`) ; `v` : sa variante (le même lieu à un autre moment :
+  `street` → `news`, `cafe`, `night`, `end`). La liste des scènes, de leurs variantes et de leurs cues est en tête de chaque
+  fichier (`tableaux/nobel/*.tsx`). Une scène manque : on la dessine (`references/decors-sur-mesure.md`).
+- `cues` : les mots qui déclenchent les gestes ET les mouvements de caméra (`"@mot"`, `"@mot|end"`, `"@mot|+4"`, un nombre de
+  frames, `"end"` = fin de la vidéo). Chaque cue tombe sur le mot qui dit l'action ; un cue peut viser un mot d'avant la scène
+  (un personnage déjà en mouvement quand on coupe sur lui : avertissement `[!]` sans gravité).
+- Le `say` d'une scène peut couvrir plusieurs lignes de narration (une scène longue de 5 s qui enchaîne trois gestes vaut
+  mieux que trois plans de 1,5 s) ; il peut aussi couper une ligne en deux scènes (« But his friend Bertha von Suttner » /
+  « fought for one thing: peace. »).
+- Les `fig`, `overlays` (chiffres `ransom` avec `landAt`), `sfx` et `grade` de la scène marchent comme ailleurs ; les
+  chiffres en lettres découpées se posent en haut (y 330-520) pour ne pas masquer l'action.
+- Première scène : elle est déjà en place à la frame 0 (le moteur la démarre 15 frames avant) ; la variante de fin d'une
+  vidéo en boucle retombe exactement sur cette image (`street` / `end`).
 
 **`desk` : bureau d'archives.** Le bureau du monde (plateau, mur flou derrière, lumière, accessoires du monde, ou `props`) et un document.
 ```json

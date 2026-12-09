@@ -15,6 +15,9 @@ Plan donné par l'utilisateur (résumé) et ce qui a été fait.
 - **Canvas pour le fond** (rapide, redessiné à chaque image), **SVG/HTML en espace écran** pour les annotations (taille constante
   au zoom), collages par-dessus, texture en multiply, sous-titres en dernier.
 - **Graphismes « on twos »** (`stutter: 2`) et caméra fluide : le look Vox.
+- **Des scènes animées pour raconter** (décembre 2026, épisode Nobel) : le récit se joue dans des lieux dessinés en couleur
+  où des personnages agissent (plan `scene`, moteur `remotion/src/tableaux`) ; les documents et la carte ne servent que
+  quand ils expliquent. Jamais de plans de papier sur fond blanc à la place d'une scène.
 - **Hors-ligne et déterministe** : aucune tuile, aucune clé, données embarquées ; deux rendus donnent la même vidéo.
 - **Rôles** : Claude fait la recherche, le script et le storyboard ; Gemini challenge (angle, script, plan, planches) ; l'utilisateur valide le script.
 - **Pas de GPL** dans les données ; polices OFL/Apache ; sons procéduraux maison.

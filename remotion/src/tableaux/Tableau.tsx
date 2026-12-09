@@ -8,7 +8,7 @@
 // Each scene file says which cues it reads (unknown cues are ignored, missing ones get a default).
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
-import { ENGRAVED, EASE, EASE_IN_OUT, SERIF, clamp, type Layout } from "../theme";
+import { ENGRAVED, EASE, EASE_IN_OUT, SERIF, clamp, stepped, type Layout } from "../theme";
 import type { GeoRef, TableauOverlay } from "../types";
 import { Defs } from "./art";
 import { SCENES, type Box } from "./registry";
@@ -72,17 +72,39 @@ const Tags: React.FC<{ tags: { name: string; role: string; t: number }[]; L: Lay
   );
 };
 
-export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; near?: (ref: GeoRef) => [number, number] }> = ({ o, frame, L, near }) => {
+export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; near?: (ref: GeoRef) => [number, number]; step?: number }> = ({ o, frame, L, near, step = 2.5 }) => {
   const scene = SCENES[o.art];
   if (!scene) throw new Error(`tableau "${o.art}" unknown (${Object.keys(SCENES).join(", ")})`);
   const f = frame - o.t0;
+  const fs = stepped(f, step); // the acting on twos (12 fps), the camera stays smooth
   const len = o.t1 - o.t0;
+  const v = o.v ?? "";
   const cues: Record<string, number> = {};
-  for (const [k, v] of Object.entries(o.cues ?? {})) cues[k] = v - o.t0;
+  for (const [k, val] of Object.entries(o.cues ?? {})) cues[k] = val - o.t0;
   const aspect = L.w / L.h;
-  const box = fit(scene.camera(f, cues, aspect), L, scene.world);
+  const box = fit(scene.camera(f, cues, aspect, v), L, scene.world);
   // shake on impacts (screen pixels), decays fast
-  const [sx, sy] = scene.shake ? scene.shake(f, cues) : [0, 0];
+  const [sx, sy] = scene.shake ? scene.shake(f, cues, v) : [0, 0];
+  const paper = scene.paper ?? 0.55;
+  if (o.enter === "cut") {
+    // a full-frame shot of the film: cut in at once (a short settle of the camera gives the cut its punch), cut out
+    const settle = interpolate(f, [0, 10], [1.045, 1], { ...clamp, easing: EASE });
+    const vb = `${box[0]} ${box[1]} ${box[2] - box[0]} ${box[3] - box[1]}`;
+    return (
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: scene.ground }}>
+        <div style={{ position: "absolute", inset: 0, transform: `translate(${sx}px, ${sy}px) scale(${settle})`, transformOrigin: "50% 45%" }}>
+          <svg viewBox={vb} preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style={{ display: "block", background: scene.ground }}>
+            <Defs />
+            <scene.Art f={f} fs={fs} cues={cues} v={v} box={box} />
+          </svg>
+          {scene.Fore ? <scene.Fore f={f} fs={fs} box={box} w={L.w} h={L.h} v={v} cues={cues} /> : null}
+        </div>
+        {paper > 0 ? <Img src={staticFile(`textures/paper_${L.h > L.w ? "v" : "h"}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: paper }} /> : null}
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(30,18,8,0.38) 100%)" }} />
+        {scene.tags ? <Tags tags={scene.tags(f, cues, v)} L={L} /> : null}
+      </div>
+    );
+  }
 
   // the print: laid on the map, then the camera pushes in until it fills the frame; reversed at the end
   const pin = interpolate(f, [0, IN], [0, 1], { ...clamp, easing: EASE });
@@ -111,13 +133,13 @@ export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; ne
               style={{ display: "block", background: scene.ground }}
             >
               <Defs />
-              <scene.Art f={f} cues={cues} />
+              <scene.Art f={f} fs={fs} cues={cues} v={v} box={box} />
             </svg>
-            {scene.Fore ? <scene.Fore f={f} box={box} w={L.w} h={L.h} /> : null}
-            <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.55 }} />
+            {scene.Fore ? <scene.Fore f={f} fs={fs} box={box} w={L.w} h={L.h} v={v} cues={cues} /> : null}
+            <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: paper }} />
             <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(50,30,10,0.32) 100%)" }} />
           </div>
-          {scene.tags ? <Tags tags={scene.tags(f, cues)} L={L} /> : null}
+          {scene.tags ? <Tags tags={scene.tags(f, cues, v)} L={L} /> : null}
         </div>
         {f < IN ? (
           <svg width={L.w} height={L.h} style={{ position: "absolute", inset: 0, opacity: ring }}>
@@ -150,14 +172,14 @@ export const Tableau: React.FC<{ o: TableauOverlay; frame: number; L: Layout; ne
             style={{ display: "block", background: scene.ground }}
           >
             <Defs />
-            <scene.Art f={f} cues={cues} />
+            <scene.Art f={f} fs={fs} cues={cues} v={v} box={box} />
           </svg>
-          {scene.Fore ? <scene.Fore f={f} box={box} w={L.w} h={L.h} /> : null}
+          {scene.Fore ? <scene.Fore f={f} fs={fs} box={box} w={L.w} h={L.h} v={v} cues={cues} /> : null}
           {/* the print's paper: fibres and grain over the colours */}
-          <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.55 }} />
+          <Img src={staticFile(`textures/paper_${orient}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: paper }} />
           <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(50,30,10,0.32) 100%)" }} />
         </div>
-        {scene.tags ? <Tags tags={scene.tags(f, cues)} L={L} /> : null}
+        {scene.tags ? <Tags tags={scene.tags(f, cues, v)} L={L} /> : null}
       </div>
     </div>
   );

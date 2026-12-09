@@ -61,6 +61,42 @@ export const Defs: React.FC<{ seed?: number }> = ({ seed = 3 }) => (
     <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="6" />
     </filter>
+    {/* light on the figures and the sets: one shared gradient per side (cheap, no filter) */}
+    <linearGradient id="shR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.38" stopColor="#140C06" stopOpacity="0" />
+      <stop offset="1" stopColor="#140C06" stopOpacity="0.42" />
+    </linearGradient>
+    <linearGradient id="shL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0.38" stopColor="#140C06" stopOpacity="0" />
+      <stop offset="1" stopColor="#140C06" stopOpacity="0.42" />
+    </linearGradient>
+    <linearGradient id="shD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.35" stopColor="#140C06" stopOpacity="0" />
+      <stop offset="1" stopColor="#140C06" stopOpacity="0.32" />
+    </linearGradient>
+    <linearGradient id="shU" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0.5" stopColor="#FFF6DC" stopOpacity="0" />
+      <stop offset="1" stopColor="#FFF6DC" stopOpacity="0.22" />
+    </linearGradient>
+    <radialGradient id="gshadow">
+      <stop offset="0" stopColor="#140C06" stopOpacity="0.42" />
+      <stop offset="1" stopColor="#140C06" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="glowWarm">
+      <stop offset="0" stopColor="#FFE7A8" stopOpacity="0.95" />
+      <stop offset="0.25" stopColor="#FFC566" stopOpacity="0.5" />
+      <stop offset="1" stopColor="#FF9A2E" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="glowFire">
+      <stop offset="0" stopColor="#FFFBE8" stopOpacity="1" />
+      <stop offset="0.3" stopColor="#FFD25A" stopOpacity="0.9" />
+      <stop offset="0.65" stopColor="#F26B1D" stopOpacity="0.6" />
+      <stop offset="1" stopColor="#B3260F" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCool">
+      <stop offset="0" stopColor="#E8F2FF" stopOpacity="0.8" />
+      <stop offset="1" stopColor="#9DB8E0" stopOpacity="0" />
+    </radialGradient>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
       <line x1="0" y1="0" x2="0" y2="7" stroke={INK} strokeWidth="1.1" strokeOpacity="0.55" />
     </pattern>

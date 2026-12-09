@@ -72,6 +72,10 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 - **Une ligne = une idée = un beat d'image.** Jamais plus de ~4 s sans mouvement de caméra ni nouvel élément (contrôlé).
 - **Le paradoxe avant la chronologie** : les 3 premières secondes posent une conséquence absurde ou une contradiction, pas
   une date. La fin revient au plan du début, au présent.
+- **Des scènes animées, pas des plans basiques** : chaque événement et chaque personne du récit se joue dans une scène
+  dessinée (`"shot": {"type": "scene"}` : un lieu en couleur, des personnages qui agissent à 12 i/s, une caméra qui va au
+  visage ou à la main sur le mot dit). Pas de papier sur fond blanc ni de carte pâle à la place d'une scène ; une scène
+  qui manque se dessine (`references/decors-sur-mesure.md`, modèles dans `remotion/src/tableaux/nobel/`).
 - **La carte est une famille de plans, pas le socle** : elle n'entre que pour un mouvement, une route, une frontière, une
   distance (au plus ~60 % de la durée, contrôlé). Alterner les quatre familles, jamais deux fois la même de suite ni plus de
   ~9 s (contrôlé, `[montage]`).

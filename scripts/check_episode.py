@@ -231,7 +231,10 @@ def check_timing(sb: dict, ep: dict) -> None:
           "d'après un préréglage de remotion/src/worlds.json (references/visual-grammar.md)")
     elif dur > 50:
         fams = {o.get("type") for o in ep["overlays"] if o["kind"] == "shot"}
-        if len(fams) < 2:
+        sets = {o.get("art") for o in ep["overlays"] if o["kind"] == "tableau" and o.get("enter") == "cut"}
+        if sets:  # drawn, animated scenes: a family of their own, varied by their sets (street, lab, hall...)
+            fams.add("scène")
+        if len(fams) < 2 and len(sets) < 4:
             W(f"[montage] une seule famille de plan hors carte ({', '.join(sorted(f for f in fams if f)) or 'aucune'}) : alterner bureau d'archives, diorama, mur de coupures (et la carte quand l'espace explique)")
     # nothing new in the last 15 s: a place counts as new only if it is far (300 km+) from every place already shown
     last15 = total - 15 * FPS

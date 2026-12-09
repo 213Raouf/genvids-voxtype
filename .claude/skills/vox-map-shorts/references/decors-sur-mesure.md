@@ -68,17 +68,49 @@ Un monde qui change en cours de vidéo (l'archive sépia qui devient l'or d'une 
 4. Le 16:9 (version YouTube) affiche le décor en entier au centre (`meet`) : vérifier qu'il tient aussi en horizontal.
 5. Documenter la ligne du décor dans `references/storyboard-schema.md` (tableau « Décors sur mesure »).
 
-## Ajouter une scène dessinée (`tableau`)
-Pour LE moment-clé (une rencontre, un geste) : des personnages qui bougent, une caméra qui cadre.
-1. Un fichier `remotion/src/tableaux/<NomDeScene>.tsx` qui exporte un `TableauScene` (`registry.ts`) : `world` (taille du
-   dessin), `ground`, `Art` (le dessin, frame `f` et `cues`), `camera(f, cues, aspect)` → la boîte à cadrer (plans
-   successifs : large, gros plan, champ-contrechamp), facultatifs `shake`, `tags` (cartouches nom / rôle), `Fore` (amorce
-   en premier plan). Modèle complet : `Audience1827.tsx` (commentaire de sources en tête, cues par défaut `DEF`).
-2. Outils de dessin dans `tableaux/art.tsx` : `Shape`, `Lines`, `limb`, `chain` (membres articulés), `kf` (images clés),
-   `ramp`, `blink`, `talk` (bouche qui parle entre deux frames), palette `W`.
-3. L'enregistrer dans `SCENES` (`registry.ts`). Storyboard : `{"kind": "tableau", "art": "<nom>", "cues": {...},
-   "origin": "<lieu>"}` (ouverture en iris depuis ce lieu de la carte).
-4. Un geste violent montré sans contact quand les sources hésitent ; le geste suit le récit sourcé, pas l'effet.
+## Ajouter une scène animée (`scene`, moteur `tableaux`)
+Le plan par défaut pour raconter : un lieu, des personnages qui jouent l'événement, une caméra qui cadre ce que dit la voix.
+Modèles complets : `remotion/src/tableaux/nobel/*.tsx` (rue de Paris, bureau, chambre, salle de rédaction, carrière,
+explosion, laboratoire, salon, salle de congrès et de cérémonie, cercle, salle des coffres, villa la nuit, intérieur de
+fiacre, gare).
+1. Un fichier `remotion/src/tableaux/<sujet>/<Lieu>.tsx` qui exporte un `TableauScene` (`registry.ts`) : `world` (taille du
+   dessin), `ground`, `Art({f, fs, cues, v, box})` (le dessin ; `fs` = la frame sur deux, pour le jeu et les effets à 12 i/s ;
+   `v` = la variante), `camera(f, cues, aspect, v)` → la boîte à cadrer, facultatifs `shake`, `tags` (cartouches nom /
+   rôle), `Fore` (amorce), `paper` (texture, 0.05 pour une scène en couleur). En tête du fichier : le lieu, la date, ce qui
+   se passe, les variantes et leurs cues.
+2. **Cadrage vertical** : `fit()` agrandit la boîte jusqu'au format 9:16 (son centre va vers y ≈ 795 px, au-dessus des
+   sous-titres) et garde la vue dans le dessin ; la vue fait ≈ 1,26 fois la largeur de la boîte, et 1,78 fois cette largeur en
+   hauteur. Une boîte de plus de ~1100 de large donne donc une vue de **toute la hauteur du dessin** : l'action dessinée vers
+   y 2200-2400 tombe alors à 65-70 % de l'image, sous les sous-titres (bande ≈ 1250-1350 px), et les visages disparaissent.
+   D'où : dessin de 2400 x 3400 (pas 3000), action vers y 1800-2450, sol et premier plan (rambarde, dossiers de chaises,
+   meubles, bagages) prolongés jusqu'en bas (y 3000-3400, profondeur 1.1-1.2), mur ou ciel rempli jusqu'en haut ; cadres de
+   700-1100 de large, visages à ≤ 55 % de la hauteur de l'image (≈ 1050 px), objets clés (journal, portrait, mèche, page)
+   hors de la bande des sous-titres. Un plan large d'établissement seulement si l'action est haute dans le dessin (≤ 55 %
+   de sa hauteur) ; le premier cadre de chaque scène compte autant que les autres.
+3. **Trois plans de profondeur** avec `depthT(box, REF, d)` (fond 0.6-0.86, action 1, premier plan 1.1-1.2) ; zéro fond vide :
+   chaque mur a ses tableaux, fenêtres, lampes, chaque sol ses objets.
+4. Les outils :
+   - `tableaux/rig.tsx` : `Figure` (personnage articulé : `look` tête, `wear` costume, `pose` bras / jambes / visage, `hold`
+     objet en main, `face`, `tint` couleur de l'air), `walk`, `run`, `SIT`, `merge`, `anchors` (tête, mains, épaules pour
+     cadrer ou poser un objet), `extra(seed, kind)` (passant, ouvrier, dame, enfant, tenue d'aujourd'hui), `Crowd` (public
+     qui applaudit), `LOOKS` / `WEARS` (les personnages d'un sujet, reconstitués d'après photos du domaine public).
+   - `tableaux/kit.tsx` : `plan` (suite de cadres sur les cues), `lerpBox`, `depthT`, `cueOr`, `rnd`, `shakeAt`.
+   - `tableaux/kit/room.tsx` (murs, sols, fenêtres avec vue, portes, tableaux, bibliothèques, bureaux, chaises, lit,
+     paillasse, bougie, horloge), `kit/city.tsx` (façades, réverbères, kiosque, colonne Morris, platanes, terrasse, cheval,
+     fiacre, pavés), `kit/props.tsx` (journal, lettre, plume, revolver, caisse, actions, pièces, sac, cadenas, dynamite),
+     `kit/fx.tsx` (fumée, vapeur, explosion, pièces qui tombent, flashs, poussière lumineuse, nuages).
+   - `tableaux/art.tsx` : `ramp`, `blink`, `talk`, `kf`, `INK`.
+5. Chaque geste sur un mot (`cueOr(cues, "mot", défaut)`), au moins un nouvel élément ou un mouvement toutes les 2-4 s ;
+   la caméra va où regarde la voix (le visage qui parle, la main qui signe, l'étiquette lue).
+6. L'enregistrer dans `SCENES` (`registry.ts`), puis `cd remotion && npx tsc --noEmit -p .`.
+7. Tester seule, avant le storyboard : un épisode jetable qui montre la scène avec ses cues et en tire des images
+   (`qa_stills.py`), à relire en planche ; corriger ce qui se lit mal sur téléphone (visage trop petit, objet flottant,
+   membre détaché, fond vide, texte coupé).
+8. Honnêteté : un visage réel reste une reconstitution d'après photo ; un détail incertain dans les sources (un geste, un
+   témoin) n'est pas montré ; un texte affiché (étiquette, enseigne) ne dit que ce que disent les sources.
+
+L'ancienne brique `tableau` (overlay `{"kind": "tableau", "art": ..., "origin": ...}`, ouverture en iris depuis la carte)
+marche toujours ; `Audience1827.tsx` en est le modèle.
 
 ## Ajouter une tête de portrait (`who`)
 `Bust` dans `remotion/src/overlays/Archive.tsx` : une branche `if (who === "<nom>")` qui dessine la tête en SVG (même

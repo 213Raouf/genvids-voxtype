@@ -50,7 +50,8 @@ const regionDraw = (l: RegionLayer, frame: number, step: number): RegionDraw => 
 // Full-frame opaque shots (period shots, drawn sets): while one is on screen the map is hidden, so it is not drawn
 // (the map is one family of shots among others, not a permanent background; skipping it also speeds the render).
 const COVERING = new Set<Overlay["kind"]>(["shot", "set"]);
-const coveredAt = (overlays: Overlay[], frame: number) => overlays.some((o) => COVERING.has(o.kind) && o.t0 <= frame && frame < o.t1);
+const covers = (o: Overlay) => COVERING.has(o.kind) || (o.kind === "tableau" && o.enter === "cut"); // a cut-in tableau fills the frame
+const coveredAt = (overlays: Overlay[], frame: number) => overlays.some((o) => covers(o) && o.t0 <= frame && frame < o.t1);
 
 const NoMap: React.FC<{ data: EpisodeData }> = ({ data }) => {
   // an episode (or a stretch) without the map: the frame is always covered by a shot; this is only the safety ground

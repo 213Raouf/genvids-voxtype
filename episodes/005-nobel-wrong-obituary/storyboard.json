@@ -1,765 +1,854 @@
 {
-  "slug": "005-nobel-wrong-obituary",
-  "_note": "Nobel: the newspaper that buried the wrong brother. World composed for the subject: lead and powder (gas light, parchment, charcoal ink, sepia grain) from 1864 to 1896, then institutional gold from the first prizes (1901) to 2026, back to sepia for the loop. Carmine (red) only for the Figaro underline, the error stamp on Ludvig and the 1864 blast; gold only from the 1895 will (prize cards, the will's words, the route of the crates, the 1901 grade, the medal).",
-  "target": "long",
-  "lang": "en",
-  "world": {
-    "base": "1860s-parchment",
-    "label": "Nobel : plomb et poudre (1864-1896), puis l'or institutionnel (1901-2026)",
-    "year": 1888,
-    "palette": {
-      "paper": "#F2ECE1",
-      "card": "#F7F2E7",
-      "land": "#F3EDE2",
-      "sea": "#B3AA94",
-      "seaLine": "#867D69",
-      "ink": "#18181B",
-      "inkSoft": "#57534E",
-      "ochre": "#9C8560",
-      "red": "#B91C1C",
-      "gold": "#D4AF37",
-      "marker": "#EEDC8A",
-      "blue": "#3B4A5E",
-      "green": "#5B6B4A"
-    },
-    "grade": {
-      "filter": "sepia(0.32) saturate(0.74) contrast(1.07) brightness(0.98)",
-      "tint": "#7D6B52",
-      "tintBlend": "soft-light",
-      "tintOpacity": 0.28,
-      "grain": 0.6,
-      "flicker": 0.03,
-      "scratches": 0,
-      "dust": 0.4,
-      "vignette": 0.55,
-      "warm": 0.1
-    },
-    "light": "gas",
-    "wall": "wallpaper",
-    "props": ["inkwell", "pen", "watch", "spectacles"],
-    "fonts": {
-      "head": "'Libre Caslon Text', 'IM Fell English', serif",
-      "doc": "'IM Fell English', 'Libre Caslon Text', serif",
-      "tag": "'Special Elite', 'Courier Prime', monospace",
-      "display": "'Abril Fatface', Georgia, serif",
-      "hand": "'Permanent Marker', 'Comic Sans MS', cursive"
-    },
-    "sound": {"ambient": "pizz", "room": "hearth", "roomVolume": 0.035, "foley": {}}
+ "slug": "005-nobel-wrong-obituary",
+ "_note": "Nobel: the newspaper that buried the wrong brother. Told in drawn, animated scenes (remotion/src/tableaux/nobel): characters acting on twos in their places (a Paris boulevard, Nobel's study, Ludvig's deathbed in Cannes, the Figaro newsroom, a quarry, the Heleneborg blast, the dynamite lab, Bertha von Suttner's salon, a peace congress, the Paris club where he signs, a vault, Sanremo, the fight over the will, Sohlman's fiacre, the Gare du Nord, the 1901 and 2026 ceremonies). Colour and light of each place; gas light and charcoal ink until 1896, institutional gold from 1901, back to the opening street for the loop. Carmine (red) only for the Figaro underline, the mix-up and the 1864 blast; gold only from the 1895 will.",
+ "target": "long",
+ "lang": "en",
+ "world": {
+  "base": "1860s-parchment",
+  "label": "Nobel : plomb et poudre (1864-1896), puis l'or institutionnel (1901-2026)",
+  "year": 1888,
+  "palette": {
+   "paper": "#F2ECE1",
+   "card": "#F7F2E7",
+   "land": "#F3EDE2",
+   "sea": "#B3AA94",
+   "seaLine": "#867D69",
+   "ink": "#18181B",
+   "inkSoft": "#57534E",
+   "ochre": "#9C8560",
+   "red": "#B91C1C",
+   "gold": "#D4AF37",
+   "marker": "#EEDC8A",
+   "blue": "#3B4A5E",
+   "green": "#5B6B4A"
   },
-  "captions": {"style": "paper"},
-  "map": {"projection": "mercator", "graticule": 5, "borders": [], "waterlines": 3, "compass": false},
-  "places": {
-    "cannes": {"at": [7.01275, 43.55135], "label": "Cannes"},
-    "paris": {"at": [2.3488, 48.85341], "label": "Paris"},
-    "sanremo": {"at": [7.7772, 43.81725], "label": "Sanremo"},
-    "stockholm": {"at": [18.06871, 59.32938], "label": "Stockholm"}
+  "grade": {
+   "filter": "saturate(1.08) contrast(1.05)",
+   "tint": "#6B4A2A",
+   "tintBlend": "soft-light",
+   "tintOpacity": 0.12,
+   "grain": 0.35,
+   "flicker": 0.015,
+   "scratches": 0,
+   "dust": 0.15,
+   "vignette": 0.4,
+   "warm": 0.06
   },
-  "regions": {
-    "france": {
-      "_note": "France in 1896 (1871-1918 borders: Alsace and Moselle were German), traced by hand, clipped to the land; generous at sea.",
-      "polygon": [
-        [2.546, 51.1], [2.6, 50.96], [2.88, 50.7], [3.15, 50.78], [3.27, 50.53], [3.6, 50.46], [3.7, 50.32],
-        [4.02, 50.35], [4.22, 50.05], [4.43, 49.95], [4.68, 49.99], [4.83, 50.16], [4.87, 49.8], [5.1, 49.77],
-        [5.45, 49.52], [5.82, 49.55], [5.95, 49.47], [5.97, 49.25], [6.0, 49.03], [6.24, 48.9], [6.52, 48.72],
-        [6.81, 48.65], [7.17, 48.51], [7.08, 48.28], [7.08, 48.13], [7.0, 47.98], [6.84, 47.82], [6.93, 47.72],
-        [7.08, 47.62], [7.12, 47.49], [6.93, 47.42], [6.7, 47.22], [6.45, 46.95], [6.1, 46.6], [6.07, 46.42],
-        [5.96, 46.21], [6.12, 46.15], [6.3, 46.36], [6.8, 46.4], [6.86, 46.15], [7.04, 45.92], [6.8, 45.8],
-        [6.97, 45.62], [7.1, 45.47], [6.88, 45.17], [6.62, 45.1], [6.72, 44.92], [6.97, 44.68], [6.88, 44.42],
-        [7.0, 44.24], [7.22, 44.08], [7.38, 43.97], [7.5, 43.88], [7.53, 43.78], [7.7, 43.55], [5.4, 42.75],
-        [3.4, 42.55], [3.17, 42.435], [2.65, 42.35], [2.0, 42.4], [1.73, 42.5], [1.45, 42.6], [0.95, 42.79],
-        [0.66, 42.84], [0.0, 42.69], [-0.31, 42.84], [-0.75, 42.95], [-1.39, 43.04], [-1.47, 43.27], [-1.78, 43.37],
-        [-2.2, 43.7], [-2.8, 45.2], [-5.4, 47.6], [-5.4, 48.75], [-4.8, 48.95], [-3.0, 48.95], [-2.25, 48.75],
-        [-1.78, 48.8], [-1.85, 49.2], [-1.95, 49.55], [-2.02, 49.8], [-1.2, 49.8], [0.1, 49.6], [1.3, 50.2],
-        [1.5, 50.85], [1.85, 51.03]
-      ]
-    },
-    "corsica": {"polygon": [[8.45, 43.05], [9.65, 43.05], [9.65, 41.34], [8.45, 41.34]]}
+  "light": "gas",
+  "wall": "wallpaper",
+  "props": [
+   "inkwell",
+   "pen",
+   "watch",
+   "spectacles"
+  ],
+  "fonts": {
+   "head": "'Libre Caslon Text', 'IM Fell English', serif",
+   "doc": "'IM Fell English', 'Libre Caslon Text', serif",
+   "tag": "'Special Elite', 'Courier Prime', monospace",
+   "display": "'Abril Fatface', Georgia, serif",
+   "hand": "'Permanent Marker', 'Comic Sans MS', cursive"
   },
-  "scenes": [
-    {
-      "id": "s1",
-      "say": "In 1888, a French newspaper announced the death of Alfred Nobel.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "ambience": {"name": "press", "vol": 0.06},
-        "doc": {
-          "look": "column",
-          "paper": "Le Figaro",
-          "head": "Dimanche 15 avril 1888",
-          "section": "Hors Paris",
-          "rot": -2,
-          "lines": [
-            "Un homme qu'on ne pourra que", "très difficilement faire passer", "pour un bienfaiteur de l'humanité",
-            "est mort hier à Cannes. C'est", "M. Nobel, inventeur de la", "dynamite. M. Nobel était Suédois."
-          ],
-          "mark": [3, 4],
-          "markAt": "@the death"
-        }
-      },
-      "fig": {"text": "Paris, 15 April 1888"},
-      "overlays": [{"kind": "ransom", "text": "1888", "tones": "ink", "pos": [790, 500], "size": 130, "landAt": "@1888|end"}]
+  "sound": {
+   "ambient": "pizz",
+   "room": "hearth",
+   "roomVolume": 0.0,
+   "foley": {}
+  }
+ },
+ "captions": {
+  "style": "paper"
+ },
+ "map": {
+  "projection": "mercator",
+  "graticule": 5,
+  "borders": [],
+  "waterlines": 3,
+  "compass": false
+ },
+ "places": {
+  "cannes": {
+   "at": [
+    7.01275,
+    43.55135
+   ],
+   "label": "Cannes"
+  },
+  "paris": {
+   "at": [
+    2.3488,
+    48.85341
+   ],
+   "label": "Paris"
+  },
+  "sanremo": {
+   "at": [
+    7.7772,
+    43.81725
+   ],
+   "label": "Sanremo"
+  },
+  "stockholm": {
+   "at": [
+    18.06871,
+    59.32938
+   ],
+   "label": "Stockholm"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "say": "In 1888, a French newspaper announced the death of Alfred Nobel.",
+   "shot": {
+    "type": "scene",
+    "art": "street",
+    "v": "news",
+    "cues": {
+     "paper": "@newspaper",
+     "death": "@the death",
+     "nobel": "@Nobel"
     },
-    {
-      "id": "s2",
-      "say": "One problem: he was still alive.",
-      "shot": {
-        "type": "desk",
-        "move": "pull",
-        "doc": {"src": "img/alfred.jpg", "ratio": 1.267, "label": "ALFRED NOBEL, PHOTOGRAPH", "rot": 2}
-      },
-      "overlays": [
-        {
-          "kind": "note",
-          "text": "STILL ALIVE",
-          "pos": "bottom-right",
-          "dx": -40,
-          "size": 76,
-          "rot": -7,
-          "underline": true,
-          "when": "@still alive"
-        }
-      ]
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.07
     },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": "@newspaper",
+      "vol": 0.35
+     }
+    ]
+   },
+   "fig": {
+    "text": "Paris, 15 April 1888"
+   },
+   "overlays": [
     {
-      "id": "s3",
-      "say": "His brother Ludvig had died. The paper mixed them up.",
-      "shot": {
-        "type": "wall",
-        "surface": "wood",
-        "pin": "ochre",
-        "items": [
-          {
-            "kind": "photo",
-            "src": "img/alfred_wall.jpg",
-            "text": "Alfred Nobel",
-            "x": 0.76,
-            "y": 0.2,
-            "w": 360,
-            "rot": 3
-          },
-          {
-            "kind": "photo",
-            "src": "img/ludvig.jpg",
-            "text": "Ludvig Nobel",
-            "at": "@Ludvig",
-            "x": 0.3,
-            "y": 0.34,
-            "w": 440,
-            "rot": -3,
-            "stamp": "MIXED UP",
-            "stampAt": "@mixed",
-            "stampColor": "red"
-          },
-          {
-            "kind": "card",
-            "text": "Cannes",
-            "sub": "died 12 April 1888",
-            "accent": "ink",
-            "at": "@died",
-            "x": 0.28,
-            "y": 0.8,
-            "rot": 2
-          },
-          {
-            "kind": "clipping",
-            "text": "C'est M. Nobel, inventeur de la dynamite.",
-            "sub": "Le Figaro, 15 April 1888",
-            "at": "@The paper",
-            "x": 0.74,
-            "y": 0.74,
-            "rot": -2
-          }
-        ]
-      }
-    },
-    {
-      "id": "s4",
-      "say": "And it called Alfred \"a man who can hardly pass for a benefactor of humanity.\"",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "doc": {
-          "look": "column",
-          "paper": "Le Figaro",
-          "head": "Dimanche 15 avril 1888",
-          "section": "Hors Paris",
-          "rot": -2,
-          "lines": [
-            "Un homme qu'on ne pourra que", "très difficilement faire passer", "pour un bienfaiteur de l'humanité",
-            "est mort hier à Cannes. C'est", "M. Nobel, inventeur de la", "dynamite. M. Nobel était Suédois."
-          ],
-          "mark": [0, 1, 2],
-          "markStyle": "underline",
-          "markColor": "red",
-          "markAt": "@hardly"
-        }
-      }
-    },
-    {
-      "id": "s5",
-      "say": "His crime? Explosives.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "hero": "dynamite",
-        "heroAt": "@His crime",
-        "sfx": {"name": "fuse", "vol": 0.35}
-      },
-      "overlays": [
-        {
-          "kind": "ransom",
-          "text": "EXPLOSIVES",
-          "tones": "ink",
-          "pos": [515, 520],
-          "size": 104,
-          "when": "@Explosives"
-        }
-      ]
-    },
-    {
-      "id": "s6",
-      "say": "In 1864, an explosion in the family lab killed his little brother, Emil.",
-      "shot": {"type": "diorama", "place": "works", "year": 1864, "move": "push", "cues": {"blast": "@explosion"}},
-      "fig": {"text": "September 1864", "sub": "Stockholm", "mark": ["1864"]},
-      "overlays": [
-        {
-          "kind": "note",
-          "text": "Emil Nobel",
-          "pos": "bottom-left",
-          "size": 66,
-          "rot": -4,
-          "underline": true,
-          "when": "@little brother"
-        }
-      ],
-      "sfx": [{"name": "boom", "when": "@explosion", "vol": 0.75}]
-    },
-    {
-      "id": "s7",
-      "say": "Three years later, Alfred patented a safer explosive: dynamite.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "hero": "dynamite",
-        "heroAt": "@dynamite",
-        "doc": {
-          "look": "certificate",
-          "title": "Patent No. 102",
-          "head": "Sweden, 1867",
-          "lines": ["Dynamite,", "or Nobel's gunpowder"],
-          "stamp": "PATENTED",
-          "stampAt": "@patented",
-          "stampColor": "ink"
-        }
-      },
-      "fig": {"text": "Sweden, 1867", "mark": ["1867"]}
-    },
-    {
-      "id": "s8",
-      "say": "It made him rich: companies in over 20 countries, and 355 patents.",
-      "shot": {
-        "type": "desk",
-        "move": "pan-left",
-        "doc": {
-          "look": "report",
-          "title": "Patents of A. Nobel",
-          "head": "England, 1857-1896",
-          "rot": 1,
-          "lines": [
-            "Gas meter | 1857", "Dynamite | 1867", "Blasting gelatine | 1875", "Smokeless powder | 1888",
-            "Artificial rubber | 1893", "War rockets | 1896"
-          ]
-        }
-      },
-      "overlays": [
-        {
-          "kind": "ransom",
-          "text": "20+",
-          "tones": "ink",
-          "sub": "COUNTRIES",
-          "pos": [515, 520],
-          "size": 120,
-          "when": "@over 20",
-          "landAt": "@20|end",
-          "until": "@and 355"
-        },
-        {
-          "kind": "ransom",
-          "text": "355",
-          "tones": "ink",
-          "count": true,
-          "sub": "PATENTS",
-          "pos": [515, 520],
-          "size": 140,
-          "when": "@and 355",
-          "landAt": "@355|end"
-        }
-      ]
-    },
-    {
-      "id": "s9",
-      "say": "But his friend Bertha von Suttner fought for one thing: peace.",
-      "shot": {
-        "type": "wall",
-        "surface": "wood",
-        "pin": "ochre",
-        "items": [
-          {
-            "kind": "photo",
-            "src": "img/alfred_wall.jpg",
-            "text": "Alfred Nobel",
-            "x": 0.22,
-            "y": 0.78,
-            "w": 300,
-            "rot": 3
-          },
-          {
-            "kind": "photo",
-            "src": "img/bertha.jpg",
-            "text": "Bertha von Suttner",
-            "at": "@friend",
-            "x": 0.3,
-            "y": 0.3,
-            "w": 440,
-            "rot": -2
-          },
-          {
-            "kind": "clipping",
-            "text": "Lay Down Your Arms!",
-            "sub": "her novel, 1889",
-            "at": "@fought",
-            "x": 0.74,
-            "y": 0.28,
-            "w": 460,
-            "rot": 3
-          },
-          {"kind": "note", "text": "PEACE", "at": "@peace", "x": 0.68, "y": 0.8, "w": 320, "rot": -4}
-        ]
-      }
-    },
-    {
-      "id": "s10",
-      "say": "In 1893, he told her he wanted to fund a peace prize.",
-      "shot": {"type": "desk", "move": "push", "doc": {"look": "letter", "head": "January 1893", "scribble": 9, "rot": 3}},
-      "fig": {"text": "January 1893", "sub": "Nobel writes to Bertha von Suttner", "mark": ["1893"]},
-      "overlays": [
-        {
-          "kind": "note",
-          "text": "a prize for peace",
-          "pos": "bottom-right",
-          "dx": -70,
-          "size": 70,
-          "rot": -5,
-          "underline": true,
-          "when": "@fund"
-        }
-      ]
-    },
-    {
-      "id": "s11",
-      "say": "In 1895, in Paris, he signed his will.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "doc": {
-          "src": "img/will.jpg",
-          "ratio": 0.952,
-          "label": "THE WILL OF ALFRED NOBEL, 1895",
-          "rot": -1.5,
-          "box": [0.52, 0.53, 0.47, 0.125],
-          "markStyle": "underline",
-          "markColor": "gold",
-          "markAt": "@signed"
-        }
-      },
-      "fig": {"text": "27 November 1895", "sub": "Paris", "mark": ["1895"], "when": "@in Paris"}
-    },
-    {
-      "id": "s12",
-      "say": "Almost all his fortune, 31 million Swedish kronor, would pay for five prizes,",
-      "shot": {
-        "type": "wall",
-        "surface": "wood",
-        "pin": "ochre",
-        "items": [
-          {"kind": "photo", "src": "img/will.jpg", "text": "His will", "x": 0.2, "y": 0.2, "w": 280, "rot": -4},
-          {
-            "kind": "card",
-            "text": "Physics",
-            "accent": "gold",
-            "at": "@five prizes",
-            "x": 0.79,
-            "y": 0.25,
-            "rot": 2,
-            "w": 300
-          },
-          {
-            "kind": "card",
-            "text": "Chemistry",
-            "accent": "gold",
-            "at": "@five prizes|+4",
-            "x": 0.21,
-            "y": 0.5,
-            "rot": -3,
-            "w": 300
-          },
-          {
-            "kind": "card",
-            "text": "Medicine",
-            "accent": "gold",
-            "at": "@five prizes|+8",
-            "x": 0.79,
-            "y": 0.53,
-            "rot": 2,
-            "w": 300
-          },
-          {
-            "kind": "card",
-            "text": "Literature",
-            "accent": "gold",
-            "at": "@five prizes|+12",
-            "x": 0.21,
-            "y": 0.78,
-            "rot": 2,
-            "w": 300
-          },
-          {
-            "kind": "card",
-            "text": "Peace",
-            "accent": "gold",
-            "at": "@five prizes|+16",
-            "x": 0.79,
-            "y": 0.81,
-            "rot": -2,
-            "w": 300
-          }
-        ]
-      },
-      "overlays": [
-        {"kind": "coins", "gold": true, "pos": [515, 1110], "steps": [{"at": 0, "landAt": "@million|end", "v": [31]}]},
-        {
-          "kind": "ransom",
-          "text": "31 MILLION",
-          "tones": "gold",
-          "count": true,
-          "sub": "SWEDISH KRONOR",
-          "pos": [515, 300],
-          "size": 112,
-          "landAt": "@million|end"
-        }
-      ]
-    },
-    {
-      "id": "s13",
-      "say": "for \"the greatest benefit to humankind.\"",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "doc": {
-          "look": "report",
-          "title": "Alfred Nobel's will",
-          "head": "Paris, 27 November 1895",
-          "label": "TRANSLATION",
-          "rot": 1,
-          "lines": [
-            "...prizes to those who,", "during the preceding year,", "shall have conferred", "the greatest benefit",
-            "to humankind."
-          ],
-          "mark": [3, 4],
-          "markStyle": "underline",
-          "markColor": "gold",
-          "markAt": "@the greatest"
-        }
-      }
-    },
-    {
-      "id": "s14",
-      "say": "A year later, he died in Italy. And the fight began.",
-      "camera": [
-        {"move": "cut", "center": "sanremo", "span": 700, "drift": 0.05},
-        {"move": "fly", "fit": ["sanremo", "paris"], "pad": 0.22, "when": "@And the fight"}
-      ],
-      "map": [
-        {"kind": "label", "at": [10.9, 44.6], "text": "ITALY", "style": "country", "until": "s15"},
-        {
-          "kind": "pin",
-          "at": "sanremo",
-          "label": "Sanremo, Italy",
-          "labelStyle": "tag",
-          "color": "ink",
-          "when": "@died",
-          "until": "s15"
-        }
-      ],
-      "fig": {"text": "10 December 1896", "mark": ["1896"]},
-      "overlays": [
-        {
-          "kind": "stamp",
-          "text": "CONTESTED",
-          "color": "ink",
-          "pos": "top-right",
-          "size": 64,
-          "rot": -8,
-          "when": "@fight"
-        }
-      ]
-    },
-    {
-      "id": "s15",
-      "say": "His family wanted the money. France could block it.",
-      "camera": {"move": "glide", "fit": ["france"], "pad": 0.1},
-      "map": [
-        {"kind": "icon", "at": "paris", "icon": "moneybag_kr", "size": 120, "anim": "drop", "when": "@the money"},
-        {
-          "kind": "region",
-          "region": "france",
-          "fill": "inkSoft",
-          "opacity": 0.5,
-          "reveal": "paint",
-          "when": "@France",
-          "until": "s16"
-        },
-        {
-          "kind": "region",
-          "region": "corsica",
-          "fill": "inkSoft",
-          "opacity": 0.5,
-          "reveal": "paint",
-          "when": "@France",
-          "until": "s16",
-          "sfx": false
-        },
-        {"kind": "label", "at": [2.2, 46.4], "text": "FRANCE", "style": "country", "when": "@France", "until": "s16"},
-        {
-          "kind": "icon",
-          "at": "paris",
-          "icon": "lock",
-          "size": 92,
-          "anim": "drop",
-          "dx": 48,
-          "dy": 6,
-          "when": "@block"
-        }
-      ],
-      "overlays": [
-        {
-          "kind": "figure",
-          "icon": "crowd",
-          "pos": "bottom-left",
-          "size": 220,
-          "label": "THE FAMILY",
-          "when": "@His family"
-        }
-      ]
-    },
-    {
-      "id": "s16",
-      "say": "So his assistant, Ragnar Sohlman, 26,",
-      "shot": {
-        "type": "wall",
-        "surface": "wood",
-        "pin": "ochre",
-        "items": [
-          {
-            "kind": "photo",
-            "src": "img/sohlman.jpg",
-            "text": "Ragnar Sohlman, years later",
-            "at": "@assistant",
-            "x": 0.33,
-            "y": 0.36,
-            "w": 440,
-            "rot": -2
-          },
-          {
-            "kind": "card",
-            "text": "His assistant",
-            "sub": "a young Swedish chemist",
-            "accent": "ink",
-            "at": "@Ragnar",
-            "x": 0.68,
-            "y": 0.8,
-            "rot": 3
-          }
-        ]
-      },
-      "overlays": [
-        {
-          "kind": "ransom",
-          "text": "26",
-          "tones": "ink",
-          "sub": "YEARS OLD",
-          "pos": [760, 540],
-          "size": 150,
-          "when": "@Sohlman",
-          "landAt": "@26|end"
-        }
-      ]
-    },
-    {
-      "id": "s16b",
-      "say": "went round the Paris banks by horse and carriage.",
-      "shot": {
-        "type": "diorama",
-        "place": "street",
-        "time": "dusk",
-        "year": 1897,
-        "sign": "BANQUE",
-        "move": "push",
-        "ambience": {"name": "hooves", "vol": 0.16},
-        "figures": [
-          {"who": "carriage", "x": 0.02, "depth": 0.5, "walk": 0.35},
-          {"who": "man", "x": 0.82, "depth": 0.62, "walk": -1},
-          {"who": "woman", "x": 0.95, "depth": 0.3, "walk": -1}
-        ]
-      }
-    },
-    {
-      "id": "s17",
-      "say": "He guarded the shares with a pistol on his lap, he said,",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "light": "lamp",
-        "hero": "revolver",
-        "heroAt": "@pistol",
-        "doc": {"look": "certificate", "title": "Share certificate", "head": "Paris"}
-      }
-    },
-    {
-      "id": "s18",
-      "say": "packed them in crates, and sent them to Sweden by train, as luggage.",
-      "camera": [
-        {"move": "cut", "center": "paris", "span": 900},
-        {"move": "fly", "fit": ["paris", "stockholm"], "pad": 0.2, "when": "@sent"}
-      ],
-      "map": [
-        {
-          "kind": "icon",
-          "at": "paris",
-          "icon": "crate",
-          "count": 3,
-          "spread": 40,
-          "size": 80,
-          "anim": "drop",
-          "when": "@crates"
-        },
-        {
-          "kind": "route",
-          "from": "paris",
-          "to": "stockholm",
-          "curve": "arc",
-          "style": "dashed",
-          "color": "gold",
-          "width": 9,
-          "draw": 50,
-          "traveler": "train",
-          "travelerAccent": "gold",
-          "travelerSize": 100,
-          "when": "@sent",
-          "casing": "ink"
-        },
-        {"kind": "pin", "at": "stockholm", "color": "ink", "when": "@Sweden", "sfx": false},
-        {"kind": "label", "at": [15.5, 62.0], "text": "SWEDEN", "style": "country", "when": "@Sweden"},
-        {"kind": "label", "at": [14.2, 57.4], "text": "LUGGAGE", "style": "tag", "when": "@luggage"}
-      ],
-      "sfx": [{"name": "whistle", "when": "@train", "vol": 0.35}]
-    },
-    {
-      "id": "s19",
-      "say": "On December 10th, 1901, the first Nobel Prizes were handed out.",
-      "shot": {
-        "type": "diorama",
-        "place": "hall",
-        "year": 1901,
-        "move": "push",
-        "cues": {"applause": "@handed out"},
-        "figures": [{"who": "official", "x": 0.66, "depth": 0.7, "walk": -1, "at": "@the first"}]
-      },
-      "fig": {"text": "10 December 1901", "sub": "Stockholm", "mark": ["1901"]},
-      "grade": {
-        "when": "@1901",
-        "dur": 20,
-        "filter": "sepia(0.08) saturate(1.02) contrast(1.08) brightness(1.05)",
-        "tint": "#D4AF37",
-        "tintOpacity": 0.16,
-        "grain": 0.28,
-        "flicker": 0,
-        "dust": 0.12,
-        "scratches": 0,
-        "vignette": 0.34,
-        "warm": 0.22
-      },
-      "sfx": [{"name": "applause", "when": "@handed out", "vol": 0.42}]
-    },
-    {
-      "id": "s20",
-      "say": "This year, they turn 125. Each prize: 12 million kronor.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "year": 2026,
-        "light": "daylight",
-        "wall": "boiserie",
-        "desk": "#E6E1D6",
-        "deskTexture": "plain",
-        "props": [],
-        "hero": "medal",
-        "heroAt": "@they turn",
-        "doc": {"src": "img/will.jpg", "ratio": 0.952, "label": "THE WILL, 1895", "rot": 2}
-      },
-      "fig": {"text": "10 December 2026", "mark": ["2026"]},
-      "overlays": [
-        {
-          "kind": "ransom",
-          "text": "125",
-          "tones": "gold",
-          "sub": "YEARS",
-          "pos": [515, 480],
-          "size": 140,
-          "when": "@turn",
-          "landAt": "@125|end"
-        },
-        {
-          "kind": "ransom",
-          "text": "12 MILLION",
-          "tones": "gold",
-          "count": true,
-          "sub": "KRONOR PER PRIZE",
-          "pos": [515, 1080],
-          "size": 110,
-          "when": "@Each prize",
-          "landAt": "@million|end"
-        }
-      ]
-    },
-    {
-      "id": "s21",
-      "say": "A newspaper once said he was no benefactor of humanity. It had the wrong brother. Maybe the wrong man, too.",
-      "shot": {
-        "type": "desk",
-        "move": "push",
-        "doc": {
-          "look": "column",
-          "paper": "Le Figaro",
-          "head": "Dimanche 15 avril 1888",
-          "section": "Hors Paris",
-          "rot": -2,
-          "lines": [
-            "Un homme qu'on ne pourra que", "très difficilement faire passer", "pour un bienfaiteur de l'humanité",
-            "est mort hier à Cannes. C'est", "M. Nobel, inventeur de la", "dynamite. M. Nobel était Suédois."
-          ],
-          "mark": [0, 1, 2],
-          "markStyle": "underline",
-          "markColor": "red",
-          "markAt": "@no benefactor",
-          "stamp": "WRONG BROTHER",
-          "stampAt": "@wrong brother|end",
-          "stampColor": "ink",
-          "stampPos": [0.55, 0.6]
-        }
-      },
-      "grade": {"reset": true, "dur": 10}
+     "kind": "ransom",
+     "text": "1888",
+     "tones": "ink",
+     "pos": [
+      790,
+      500
+     ],
+     "size": 130,
+     "landAt": "@1888|end",
+     "until": "@newspaper"
     }
-  ]
+   ]
+  },
+  {
+   "id": "s2",
+   "say": "One problem: he was still alive.",
+   "shot": {
+    "type": "scene",
+    "art": "study",
+    "v": "1888",
+    "cues": {
+     "still": "@still",
+     "alive": "@alive"
+    },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": "@still",
+      "vol": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "say": "His brother Ludvig had died.",
+   "shot": {
+    "type": "scene",
+    "art": "cannes",
+    "cues": {
+     "ludvig": "@Ludvig",
+     "died": "@died"
+    },
+    "ambience": {
+     "name": "waves",
+     "vol": 0.06
+    }
+   },
+   "fig": {
+    "text": "Cannes, 12 April 1888",
+    "mark": [
+     "1888"
+    ]
+   }
+  },
+  {
+   "id": "s3b",
+   "say": "The paper mixed them up.",
+   "shot": {
+    "type": "scene",
+    "art": "newsroom",
+    "v": "mix",
+    "cues": {
+     "mixed": "@mixed",
+     "up": "@up"
+    },
+    "ambience": {
+     "name": "press",
+     "vol": 0.08
+    },
+    "sfx": [
+     {
+      "name": "thud",
+      "when": "@up",
+      "vol": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "say": "And it called Alfred \"a man who can hardly pass for a benefactor of humanity.\"",
+   "shot": {
+    "type": "scene",
+    "art": "street",
+    "v": "cafe",
+    "cues": {
+     "read": "@called",
+     "insult": "@a man",
+     "laugh": "@humanity"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.06
+    },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": "@called",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "say": "His crime? Explosives.",
+   "shot": {
+    "type": "scene",
+    "art": "quarry",
+    "cues": {
+     "crime": "@crime",
+     "boom": "@Explosives"
+    },
+    "sfx": [
+     {
+      "name": "fuse",
+      "when": "@crime",
+      "vol": 0.35
+     },
+     {
+      "name": "boom",
+      "when": "@Explosives",
+      "vol": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "say": "In 1864, an explosion in the family lab killed his little brother, Emil.",
+   "shot": {
+    "type": "scene",
+    "art": "heleneborg",
+    "cues": {
+     "explosion": "@explosion",
+     "killed": "@killed",
+     "little": "@little",
+     "emil": "@Emil"
+    },
+    "ambience": {
+     "name": "wind",
+     "vol": 0.05
+    },
+    "sfx": [
+     {
+      "name": "boom",
+      "when": "@explosion",
+      "vol": 0.75
+     }
+    ]
+   },
+   "fig": {
+    "text": "Stockholm, 3 September 1864",
+    "mark": [
+     "1864"
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "say": "Three years later, Alfred patented a safer explosive: dynamite.",
+   "shot": {
+    "type": "scene",
+    "art": "lab",
+    "cues": {
+     "alfred": "@Alfred",
+     "patented": "@patented",
+     "safer": "@safer",
+     "dynamite": "@dynamite"
+    },
+    "sfx": [
+     {
+      "name": "stamp",
+      "when": "@patented",
+      "vol": 0.35
+     },
+     {
+      "name": "thud",
+      "when": "@safer|+6",
+      "vol": 0.3
+     }
+    ]
+   },
+   "fig": {
+    "text": "Sweden, 1867",
+    "sub": "the dynamite patent",
+    "mark": [
+     "1867"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "say": "It made him rich: companies in over 20 countries, and 355 patents.",
+   "shot": {
+    "type": "scene",
+    "art": "empire",
+    "cues": {
+     "rich": "@rich",
+     "companies": "@companies",
+     "twenty": "@20",
+     "patents355": "@355",
+     "patents": "@patents"
+    }
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "20+",
+     "tones": "ink",
+     "sub": "COUNTRIES",
+     "pos": [
+      515,
+      470
+     ],
+     "size": 120,
+     "when": "@over 20",
+     "landAt": "@20|end",
+     "until": "@and 355"
+    },
+    {
+     "kind": "ransom",
+     "text": "355",
+     "tones": "ink",
+     "count": true,
+     "sub": "PATENTS",
+     "pos": [
+      515,
+      470
+     ],
+     "size": 140,
+     "when": "@and 355",
+     "landAt": "@355|end"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "say": "But his friend Bertha von Suttner",
+   "shot": {
+    "type": "scene",
+    "art": "salon",
+    "v": "talk",
+    "cues": {
+     "bertha": "@Bertha"
+    },
+    "ambience": {
+     "name": "tick",
+     "vol": 0.05
+    }
+   }
+  },
+  {
+   "id": "s9b",
+   "say": "fought for one thing: peace.",
+   "shot": {
+    "type": "scene",
+    "art": "hall",
+    "v": "congress",
+    "cues": {
+     "thing": "@thing",
+     "peace": "@peace"
+    },
+    "sfx": [
+     {
+      "name": "applause",
+      "when": "@peace",
+      "vol": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "say": "In 1893, he told her",
+   "shot": {
+    "type": "scene",
+    "art": "study",
+    "v": "1893",
+    "cues": {
+     "told": "@told"
+    },
+    "sfx": [
+     {
+      "name": "pencil",
+      "when": 0,
+      "vol": 0.25
+     }
+    ]
+   },
+   "fig": {
+    "text": "January 1893",
+    "sub": "Nobel writes to Bertha von Suttner",
+    "mark": [
+     "1893"
+    ]
+   }
+  },
+  {
+   "id": "s10b",
+   "say": "he wanted to fund a peace prize.",
+   "shot": {
+    "type": "scene",
+    "art": "salon",
+    "v": "letter",
+    "cues": {
+     "fund": "@fund",
+     "peace": "@peace"
+    },
+    "sfx": [
+     {
+      "name": "page",
+      "when": 0,
+      "vol": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "say": "In 1895, in Paris, he signed his will.",
+   "shot": {
+    "type": "scene",
+    "art": "office",
+    "v": "club",
+    "cues": {
+     "paris": "@Paris",
+     "signed": "@signed",
+     "will": "@will"
+    },
+    "ambience": {
+     "name": "hearth",
+     "vol": 0.06
+    },
+    "sfx": [
+     {
+      "name": "pencil",
+      "when": "@signed",
+      "vol": 0.35
+     }
+    ]
+   },
+   "fig": {
+    "text": "27 November 1895",
+    "sub": "Paris",
+    "mark": [
+     "1895"
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "say": "Almost all his fortune, 31 million Swedish kronor, would pay for five prizes,",
+   "shot": {
+    "type": "scene",
+    "art": "vault",
+    "v": "fortune",
+    "cues": {
+     "fortune": "@fortune",
+     "n31": "@31",
+     "five": "@five",
+     "prizes": "@prizes"
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@fortune|-4",
+      "vol": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "31 MILLION",
+     "tones": "gold",
+     "count": true,
+     "sub": "SWEDISH KRONOR",
+     "pos": [
+      515,
+      330
+     ],
+     "size": 112,
+     "when": "@31",
+     "landAt": "@million|end",
+     "until": "@five"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "say": "for \"the greatest benefit to humankind.\"",
+   "shot": {
+    "type": "scene",
+    "art": "vault",
+    "v": "benefit",
+    "cues": {
+     "greatest": "@greatest",
+     "benefit": "@benefit",
+     "humankind": "@humankind"
+    },
+    "ambience": {
+     "name": "wind",
+     "vol": 0.04
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "say": "A year later, he died in Italy.",
+   "shot": {
+    "type": "scene",
+    "art": "sanremo",
+    "cues": {
+     "died": "@died",
+     "italy": "@Italy"
+    },
+    "ambience": {
+     "name": "waves",
+     "vol": 0.07
+    }
+   },
+   "fig": {
+    "text": "10 December 1896",
+    "sub": "Sanremo, Italy",
+    "mark": [
+     "1896"
+    ]
+   }
+  },
+  {
+   "id": "s14b",
+   "say": "And the fight began. His family wanted the money. France could block it.",
+   "shot": {
+    "type": "scene",
+    "art": "office",
+    "v": "dispute",
+    "cues": {
+     "fight": "@fight",
+     "family": "@family",
+     "money": "@money",
+     "france": "@France",
+     "block": "@block"
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@fight",
+      "vol": 0.5
+     },
+     {
+      "name": "paper",
+      "when": "@fight|+2",
+      "vol": 0.3
+     },
+     {
+      "name": "thud",
+      "when": "@block",
+      "vol": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "say": "So his assistant, Ragnar Sohlman, 26, went round the Paris banks by horse and carriage.",
+   "shot": {
+    "type": "scene",
+    "art": "street",
+    "v": "night",
+    "cues": {
+     "sohlman": "@Ragnar",
+     "go": "@went"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.1
+    }
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "26",
+     "tones": "ink",
+     "sub": "YEARS OLD",
+     "pos": [
+      760,
+      470
+     ],
+     "size": 150,
+     "when": "@Sohlman",
+     "landAt": "@26|end",
+     "until": "@went"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "say": "He guarded the shares with a pistol on his lap, he said,",
+   "shot": {
+    "type": "scene",
+    "art": "cab",
+    "cues": {
+     "guarded": "@guarded",
+     "shares": "@shares",
+     "pistol": "@pistol",
+     "lap": "@lap",
+     "said": "@said"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.12
+    }
+   }
+  },
+  {
+   "id": "s18",
+   "say": "packed them in crates, and sent them to Sweden by train, as luggage.",
+   "shot": {
+    "type": "scene",
+    "art": "station",
+    "cues": {
+     "packed": "@packed",
+     "crates": "@crates",
+     "sent": "@sent",
+     "sweden": "@Sweden",
+     "train": "@train",
+     "luggage": "@luggage"
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@crates|-6",
+      "vol": 0.35
+     },
+     {
+      "name": "hit",
+      "when": "@crates|-2",
+      "vol": 0.35
+     },
+     {
+      "name": "hit",
+      "when": "@crates|+2",
+      "vol": 0.35
+     },
+     {
+      "name": "thud",
+      "when": "@sent|+26",
+      "vol": 0.35
+     },
+     {
+      "name": "whistle",
+      "when": "@train",
+      "vol": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "say": "On December 10th, 1901, the first Nobel Prizes were handed out.",
+   "shot": {
+    "type": "scene",
+    "art": "hall",
+    "v": "1901",
+    "cues": {
+     "first": "@first",
+     "handed": "@handed",
+     "out": "@out"
+    },
+    "sfx": [
+     {
+      "name": "applause",
+      "when": "@handed",
+      "vol": 0.42
+     }
+    ]
+   },
+   "fig": {
+    "text": "10 December 1901",
+    "sub": "Stockholm",
+    "mark": [
+     "1901"
+    ]
+   },
+   "grade": {
+    "when": "@1901",
+    "dur": 20,
+    "filter": "saturate(1.12) contrast(1.06) brightness(1.03)",
+    "tint": "#D4AF37",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.14,
+    "grain": 0.25,
+    "flicker": 0,
+    "dust": 0.08,
+    "scratches": 0,
+    "vignette": 0.32,
+    "warm": 0.12
+   }
+  },
+  {
+   "id": "s20",
+   "say": "This year, they turn 125. Each prize: 12 million kronor.",
+   "shot": {
+    "type": "scene",
+    "art": "hall",
+    "v": "2026",
+    "cues": {
+     "turn": "@turn",
+     "each": "@Each",
+     "twelve": "@12"
+    },
+    "sfx": [
+     {
+      "name": "applause",
+      "when": "@Each",
+      "vol": 0.35
+     }
+    ]
+   },
+   "fig": {
+    "text": "10 December 2026",
+    "mark": [
+     "2026"
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "125",
+     "tones": "gold",
+     "sub": "YEARS",
+     "pos": [
+      515,
+      470
+     ],
+     "size": 140,
+     "when": "@turn",
+     "landAt": "@125|end",
+     "until": "@Each"
+    },
+    {
+     "kind": "ransom",
+     "text": "12 MILLION",
+     "tones": "gold",
+     "count": true,
+     "sub": "KRONOR PER PRIZE",
+     "pos": [
+      515,
+      470
+     ],
+     "size": 110,
+     "when": "@Each prize",
+     "landAt": "@million|end"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "say": "A newspaper once said he was no benefactor of humanity.",
+   "shot": {
+    "type": "scene",
+    "art": "street",
+    "v": "cafe",
+    "cues": {
+     "read": "@newspaper",
+     "insult": "@no benefactor",
+     "laugh": "@humanity"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.06
+    },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": 0,
+      "vol": 0.3
+     }
+    ]
+   },
+   "grade": {
+    "reset": true,
+    "dur": 10
+   }
+  },
+  {
+   "id": "s21b",
+   "say": "It had the wrong brother.",
+   "shot": {
+    "type": "scene",
+    "art": "newsroom",
+    "v": "swap",
+    "cues": {
+     "wrong": "@wrong"
+    },
+    "sfx": [
+     {
+      "name": "stamp",
+      "when": "@wrong",
+      "vol": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s21c",
+   "say": "Maybe the wrong man, too.",
+   "shot": {
+    "type": "scene",
+    "art": "street",
+    "v": "end",
+    "cues": {
+     "alfred": "@It had",
+     "smile": "@man",
+     "end": "end"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.07
+    }
+   }
+  }
+ ]
 }

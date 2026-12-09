@@ -367,7 +367,7 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
         else if (o.kind === "stamp") el = <Stamp o={o} c={c} />;
         else if (o.kind === "paper") el = <Paper o={o} c={c} />;
         else if (o.kind === "figure") el = <Figure o={o} c={c} />;
-        else if (o.kind === "tableau") el = <Tableau o={o} frame={frame} L={L} near={near} />;
+        else if (o.kind === "tableau") el = <Tableau o={o} frame={frame} L={L} near={near} step={step} />;
         else if (o.kind === "document") el = <DocumentCard o={o} c={c} slot={slot} />;
         else if (o.kind === "portrait") el = <PortraitCard o={o} c={c} slot={slot} />;
         else if (o.kind === "macro") el = <Macro o={o} c={c} />;

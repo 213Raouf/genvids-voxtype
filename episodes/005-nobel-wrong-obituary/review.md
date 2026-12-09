@@ -4,6 +4,10 @@
 (syntaxe de base, chiffres clairs), produit directement à sa demande. Format `long` (61-85 s), 9:16, narration **anglaise**,
 voix **locale** Qwen3-TTS (Ryan), monde visuel composé pour le sujet.
 
+**Refonte des images (décembre 2026)** : la première version (bureau d'archives, murs de coupures, cartes) a été refusée par
+l'utilisateur : trop de papier sur fond blanc, aucune scène. Tout le visuel est refait en **26 scènes animées** (17 lieux
+dessinés en couleur, personnages qui jouent l'événement à 12 i/s, caméra fluide), même script, même voix, mêmes sources.
+
 ## Angle
 En 1888, un journal français annonce la mort d'Alfred Nobel et le traite de « bienfaiteur de l'humanité » douteux. Il s'est
 trompé de frère. Sept ans plus tard, l'homme des explosifs lègue presque toute sa fortune à des prix « pour le plus grand bien
@@ -27,6 +31,8 @@ la bloquent. 125 ans de prix plus tard : le journal avait le mauvais frère, et 
 - L15 « France could block it » : OUI, la fortune est en France, la France peut la retenir (zone hachurée, cadenas sur Paris).
 - L18 « sent them to Sweden by train » : OUI, la route d'or Paris → Stockholm, le train qui file.
 - Tout le reste se vit dans un lieu ou sur un document (bureau, diorama, mur) : pas de carte.
+- **Montage final (refonte) : 0 plan de carte.** Sanremo, la France qui peut bloquer et le train vers la Suède se jouent dans
+  leurs lieux (la villa au bord de la mer, le coffre enchaîné, la gare du Nord), la FIG dit où et quand.
 
 ## Fait surprenant
 Le testament ne suffisait pas : il fallait encore sortir les titres de France. Sohlman (26 ans) et Lilljequist font la tournée des
@@ -41,16 +47,19 @@ prix porté à 12 millions de couronnes. Sources : [communiqué de la Fondation 
 [la première cérémonie, 1901](https://www.nobelprize.org/ceremonies/from-the-first-nobel-prize-award-ceremony-1901/).
 
 ## Monde visuel (composé pour ce sujet)
-- **Plomb et poudre (1864-1896)** : parchemin #F2ECE1, encre charbon #18181B, grain sépia, bec de gaz, papier peint parisien.
-- **Or institutionnel (1901-2026)** : l'étalonnage s'éclaircit et se réchauffe d'un coup sur la cérémonie de 1901 (moins de
-  grain, plus de lumière), puis revient au sépia pour la boucle finale sur le Figaro.
-- **Carmin #B91C1C** seulement trois fois : le soulignement de la phrase du Figaro, le tampon « WRONG BROTHER » sur Ludvig,
-  l'explosion de 1864. **Or Nobel #D4AF37** seulement à partir du testament (1895) : le soulignement de « greatest benefit », la
-  route d'or des caisses, la médaille finale (générique, pas le dessin de Lindberg).
-- Typo : IM Fell English (citations de presse), Libre Caslon (titres), Special Elite (horodatages), Abril Fatface (grands
-  chiffres), Permanent Marker (annotations).
-- Sons : bec de gaz et presse en fond, déflagration sourde en 1864, sabots et roues sur les pavés à Paris, sifflet de train,
-  salle qui applaudit en 1901.
+- **Des lieux en couleur où les gens agissent** : rue haussmannienne au matin, bureau en damas vert, chambre de Cannes au
+  couchant, rédaction au gaz, carrière, rive de Heleneborg, laboratoire en planches, bureau ouvert sur les usines, salon de
+  Bertha, congrès de la paix, cercle tendu de rouge, salle des coffres, villa de Sanremo sous la lune, rue des banques la nuit,
+  intérieur de fiacre, gare du Nord, salles de 1901 et de 2026. Trois plans de profondeur dans chaque lieu, zéro fond vide.
+- **Étalonnage** : léger sépia (teinte #6B4A2A en soft-light 12 %, grain 0,35, vignette) jusqu'en 1896 ; il passe à l'or
+  (#D4AF37 en soft-light 14 %, moins de grain, plus de lumière) sur « 1901 », puis revient pour la boucle sur le Figaro.
+- **Carmin #B91C1C** seulement trois fois : la phrase du Figaro soulignée, la flèche et la croix de l'erreur dans la
+  rédaction, l'explosion de 1864. **Or Nobel #D4AF37** seulement à partir du testament (1895) : la page qui s'illumine, la
+  salle des coffres, l'aube dorée, les salles de 1901 et 2026, la médaille (générique, pas le dessin de Lindberg).
+- Typo : Libre Caslon (sous-titres, FIG, cartouches de noms), Abril Fatface et lettres découpées (grands chiffres), IM Fell
+  English (Le Figaro reconstitué).
+- Sons : sabots sur les pavés (rues, fiacre), vagues (Cannes, Sanremo), presse (rédaction), mèche et déflagrations (carrière,
+  1864), tic-tac (salon), cheminée (cercle), coups de marteau et sifflet (gare), applaudissements (congrès, 1901, 2026).
 
 ## Script (voix)
 1. In 1888, a French newspaper announced the death of Alfred Nobel. *(hook, drop)*
@@ -85,54 +94,47 @@ et la paix → 1893 : l'idée d'un prix → 1895 : le testament (31 M de couronn
 famille veut l'argent, la France peut bloquer → **donc** Sohlman fait sortir les titres en bagages → 1901 : premiers prix →
 2026 : 125 ans → retour au journal : le mauvais frère, peut-être le mauvais homme.
 
-## Plan de plans (calé sur la voix après génération)
-Familles : **B** bureau d'archives, **D** diorama, **M** mur, **C** carte.
-1. **B** Le Figaro du 15 avril 1888 (reconstitution, colonne « HORS PARIS ») sous un bec de gaz ; « 1888 » en lettres découpées.
-2. **B** Le portrait réel d'Alfred glisse sur le journal ; annotation au feutre « STILL ALIVE ».
-3. **M** Ludvig et Alfred côte à côte (photos du domaine public) ; tampon carmin WRONG BROTHER sur Ludvig ; fiche CANNES, 12 APRIL 1888.
-4. **B** Gros plan sur la phrase française, soulignée en carmin ; traduction anglaise tapée dessous.
-5. **B** Bâtons de dynamite sur le bureau, mèche qui grésille ; « EXPLOSIVES ».
-6. **D** Heleneborg, Stockholm, 1864 : l'atelier en bois au bord de l'eau, éclair carmin et fumée sur « explosion » ; fiche EMIL NOBEL.
-7. **B** Brevet suédois n° 102 (1867) « Dynamite or Nobel's gunpowder », tampon à l'encre ; « 1867 ».
-8. **B** Registre de vrais brevets anglais (compteur à gaz 1857 → fusées de guerre 1896) : « 20+ » pays puis compteur « 355 ».
-9. **M** Bertha von Suttner (photo 1906), le livre *Lay Down Your Arms* (1889), fiche PEACE.
-10. **B** Lettre à Bertha, janvier 1893 (écriture illisible, rien n'est cité) ; annotation au feutre « A PRIZE FOR PEACE ».
-11. **B** Le testament (document réel, 1895), signature, FIG PARIS · 27 NOV 1895 ; premier or.
-12. **B** Pièces d'or : « 31 000 000 KR », cinq piles ; les cinq prix.
-13. **B** « the greatest benefit to humankind » souligné à l'or (rime visuelle avec la phrase du Figaro).
-14. **C** Sanremo, Italie, 10 décembre 1896 : épingle, puis la carte s'ouvre vers Paris ; tampon CONTESTED.
-15. **C** La France hachurée, cadenas sur Paris ; « THE FAMILY » / « FRANCE ».
-16. **M** puis **D** Sohlman (photo), « 26 » ; rue de Paris la nuit, fiacre qui passe de banque en banque sous les becs de gaz.
-17. **B** Titres et obligations en pile, un revolver posé dessus, lumière de lampe basse.
-18. **C** Caisses à Paris, route d'or vers Stockholm avec le train, étiquette « LUGGAGE ».
-19. **D** Stockholm, 10 décembre 1901 : la scène (buste blanc sans visage, couronne de laurier, obélisques PHYSICS, CHEMISTRY,
-    MEDICINE, LITERATURE), applaudissements ; l'étalonnage passe à l'or.
-20. **B/macro** La médaille d'or générique, « 125 » puis « 12 000 000 KR », FIG 10 DEC 2026.
-21. **B** Retour au Figaro (sépia), la phrase soulignée.
-22. **B** WRONG BROTHER revient ; poussée sur le portrait d'Alfred ; dernière image = première image (boucle).
-
-## Montage final : écarts avec le plan
-- 3. Le tampon sur Ludvig dit **MIXED UP** (carmin, sur « mixed them up ») ; WRONG BROTHER est gardé pour la fin. Mur en bois,
-  épingles ocre (le rouge reste réservé), portrait d'Alfred déjà épinglé, coupure « C'est M. Nobel, inventeur de la dynamite ».
-- 7. Le brevet est un titre gravé (`certificate`, tampon PATENTED) avec les bâtons de dynamite posés dessus.
-- 11. La **vraie** page du testament (photo Wikimedia Commons, page de gauche : « Paris den 27 November 1895 », la signature,
-  les témoins), la signature soulignée à l'or sur « signed ».
-- 12. Mur : la page du testament épinglée, les cinq prix en fiches dorées un par un, la pile de pièces d'or et « 31 MILLION /
-  SWEDISH KRONOR » posé sur la fin de « million ».
-- 13. La traduction anglaise des mots du testament, soulignée à l'or (rime avec le Figaro souligné en carmin).
-- 14. Plan serré sur Sanremo (étiquette ITALY, épingle), puis la carte s'ouvre jusqu'à Paris sur « And the fight began ».
-- 16. La vraie photo de Ragnar Sohlman (prise des années plus tard : « years later » sur la fiche), puis la rue de Paris la nuit
-  avec le fiacre (sabots sur les pavés).
-- 17. Un titre gravé et le revolver posé dessus.
-- 18. Caisses à Paris, route d'or bordée d'encre jusqu'à Stockholm avec le train, étiquette LUGGAGE.
-- 20. Bureau clair de 2026, la page du testament, la médaille générique qui tombe sur « they turn », « 125 » puis
-  « 12 MILLION ».
-- 21-22. Retour au Figaro, la phrase soulignée en carmin, tampon WRONG BROTHER (encre) sur les lignes de la fausse mort, sépia
-  revenu : la dernière image rejoint la première.
+## Plan de plans : 26 scènes animées (calées sur les mots de la voix)
+Moteur `remotion/src/tableaux` (fichiers `nobel/*.tsx`), plans `{"type": "scene"}` du `storyboard.json`.
+1. **Rue de Paris, matin du 15 avril 1888** : un crieur brandit Le Figaro au milieu des passants, la caméra plonge dans la
+   colonne « HORS PARIS » (FIG Paris, 15 April 1888 ; « 1888 » en lettres découpées).
+2. **Le bureau d'Alfred** : il lit, le journal devant le visage ; le journal tombe sur « still », il nous regarde sur
+   « alive » (cartouche « Alfred Nobel, alive, 15 April 1888 »).
+3. **Cannes, 12 avril 1888, au couchant** : Ludvig au lit, un médecin prend le pouls, une femme veille ; la bougie s'éteint
+   sur « died » (FIG).
+4. **La rédaction du Figaro** : le metteur en page hésite entre les deux portraits et colle celui d'Alfred (flèche carmin).
+5. **Une terrasse de café** : des lecteurs ; gros plan sur la phrase française soulignée en carmin.
+6. **Une carrière** : la mèche allumée sur « His crime? », l'équipe court, la paroi saute sur « Explosives ».
+7. **Heleneborg, Stockholm, 3 septembre 1864** : l'atelier au bord de l'eau, Emil au travail, l'explosion (carmin), la
+   fumée, puis le portrait d'Emil en deuil (FIG, cartouche « Emil Nobel, 1843 – 1864 »).
+8. **Le laboratoire, 1867** : Alfred pétrit la nitroglycérine et le kieselguhr, le brevet, les bâtons de dynamite (FIG).
+9. **Le bureau de l'empire** : Alfred à sa fenêtre, les usines aux drapeaux (« 20+ COUNTRIES »), un commis apporte la pile
+   de brevets (« 355 PATENTS »).
+10. **Le salon** : Bertha von Suttner plaide, Alfred écoute (cartouche).
+11. **Un congrès de la paix** : Bertha à la tribune sous « PAX », la salle applaudit sur « peace ».
+12. **Le bureau, la nuit, janvier 1893** : il écrit la lettre (illisible) et lève les yeux sur « told » (FIG).
+13. **Le salon** : Bertha lit la lettre (illisible).
+14. **Le cercle de Paris, 27 novembre 1895** : il signe devant quatre témoins, la page s'illumine d'or (FIG).
+15. **La salle des coffres** : un employé ouvre la porte ronde : l'or et les titres, « 31 MILLION / SWEDISH KRONOR » ; cinq
+    socles s'allument, un par prix.
+16. **L'aube dorée** : des gens de tous âges et de tous métiers, d'hier et d'aujourd'hui, tournent le visage vers la lumière.
+17. **Sanremo, 10 décembre 1896, la nuit** : la villa au bord de la mer, la lampe de sa chambre s'éteint (FIG).
+18. **Le cercle, la dispute** : la famille se dispute la fortune, un sac « Kr » arraché, un officiel français enchaîne le
+    coffre sur « block ».
+19. **La rue des banques, la nuit** : Ragnar Sohlman (cartouche, « 26 YEARS OLD ») marche avec son sac vers un fiacre qui part.
+20. **Dans le fiacre** : les liasses de titres à côté de lui, le revolver posé à plat sur les genoux, un regard à la fenêtre.
+21. **La gare du Nord** : il cloue les caisses (étiquette SWEDEN), le porteur les charge dans le fourgon BAGAGES, le train part.
+22. **Stockholm, 10 décembre 1901** : la salle aux bannières PHYSICS, CHEMISTRY, MEDICINE, LITERATURE, les premiers prix
+    remis, l'étalonnage passe à l'or (FIG).
+23. **10 décembre 2026** : la cérémonie d'aujourd'hui, projecteurs et flashs, « 125 YEARS », la médaille remise,
+    « 12 MILLION / KRONOR PER PRIZE » (FIG).
+24. **Retour à la terrasse** : la phrase du Figaro, relue.
+25. **La même page** : une croix carmin sur le portrait d'Alfred, le mauvais frère.
+26. **La rue** : Alfred passe et sourit ; la caméra revient sur la première image de la vidéo (boucle).
 
 ## Chiffres dits = chiffres à l'écran
 1888 · 1864 · « Three years later » (1867) · « over 20 countries » (20+) · 355 · 1893 · 1895 · « 31 million Swedish kronor »
-(31 MILLION, SWEDISH KRONOR) · « five prizes » (5 fiches) · « A year later » (1896) · « 26 » · « December 10th, 1901 » · « 125 » · « 12 million
+(31 MILLION, SWEDISH KRONOR) · « five prizes » (cinq socles qui s'allument) · « A year later » (1896) · « 26 » · « December 10th, 1901 » · « 125 » · « 12 million
 kronor » (12 MILLION). Chaque chiffre posé au plus tard à la fin du nombre dit (`landAt`).
 
 ## Sources principales
@@ -153,5 +155,10 @@ kronor » (12 MILLION). Chaque chiffre posé au plus tard à la fin du nombre di
 - « Le marchand de la mort est mort » n'est **pas** dans le Figaro du 15 avril 1888 : on cite la vraie phrase.
 - « Almost all » plutôt qu'un pourcentage (94 % selon des sources secondaires) ; le pistolet est attribué (« he said ») ;
   Lilljequist, l'autre exécuteur, n'est pas nommé (simplification).
-- Visages réels : seulement des photos du domaine public. Le Figaro et la lettre de 1893 sont des **reconstitutions**
-  dessinées, marquées comme telles. Médaille générique (le dessin de Lindberg et la marque Nobel ne sont pas reproduits).
+- Aucune photo ni document d'archive dans cette version : tout est dessiné. Les visages d'Alfred, Ludvig, Emil, Bertha et
+  Sohlman sont des **reconstitutions** d'après les photos du domaine public, pas des portraits. Le Figaro est reconstitué
+  (seuls les fragments sourcés sont lisibles) ; la lettre de 1893 et le testament restent illisibles. Médaille générique (le
+  dessin de Lindberg et la marque Nobel ne sont pas reproduits).
+- Figurants sans nom : le médecin et la femme au chevet de Ludvig, la famille et l'officiel français de la dispute, le
+  porteur et le chef de gare, les lauréats de 1901 et de 2026. Le coffre enchaîné est une image de la menace (« France
+  could block it »), pas un événement. Pas d'infirmière à Sanremo : rien de sourcé.

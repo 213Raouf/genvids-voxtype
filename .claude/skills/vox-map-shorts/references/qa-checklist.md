@@ -27,6 +27,8 @@ Pour chaque image, comparer avec les mots dits à ce moment (heure sous l'étiqu
 - [ ] Le surligneur et le rouge restent lisibles malgré l'étalonnage du monde.
 - [ ] Documents et photos dessinés marqués RECONSTITUTION ; aucun vrai nom de journal inventé (`paper`), aucun visage réel.
 - [ ] Aucun texte coupé, aucune étiquette sous une icône ou sous la FIG, rien sous les sous-titres.
+- [ ] Scènes animées : visages et objets clés au-dessus de la bande des sous-titres (≈ 1250-1350 px) sur chaque image,
+  premier cadre de chaque scène compris (sinon resserrer la boîte ou agrandir le dessin vers le bas).
 - [ ] Le chiffre affiché est celui qui est dit (et il est déjà posé).
 - [ ] Les régions ont la bonne forme (pas de mer remplie, pas de pays manquant).
 - [ ] La route suit un trajet plausible (pas à travers les continents pour un navire).
