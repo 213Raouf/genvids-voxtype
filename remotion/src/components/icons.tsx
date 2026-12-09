@@ -74,9 +74,13 @@ const ICONS: Record<string, Def> = {
     tags: "box, goods, export",
     render: (f) => (
       <g stroke={f.ink} strokeWidth={sw}>
-        <rect x={10} y={10} width={80} height={70} fill={f.accent} />
-        <path d="M10 10 L90 80 M90 10 L10 80" fill="none" />
-        <rect x={10} y={10} width={80} height={70} fill="none" strokeWidth={5} />
+        {/* a wooden crate: planks, two end battens, one diagonal brace (an X would read as an envelope) */}
+        <rect x={8} y={12} width={84} height={70} fill={f.accent} />
+        <path d="M8 35 H92 M8 59 H92" fill="none" />
+        <rect x={8} y={12} width={14} height={70} fill={f.accent} />
+        <rect x={78} y={12} width={14} height={70} fill={f.accent} />
+        <path d="M22 18 L78 76" fill="none" strokeWidth={sw * 1.6} />
+        <rect x={8} y={12} width={84} height={70} fill="none" strokeWidth={5} />
       </g>
     ),
   },
@@ -366,12 +370,12 @@ const ICONS: Record<string, Def> = {
   },
   train: {
     ratio: 0.66,
-    accent: "dark",
+    accent: "red", // the cab
     tags: "railway, locomotive",
     render: (f) => (
       <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
         <rect x={8} y={26} width={58} height={26} fill={f.dark} />
-        <rect x={60} y={12} width={26} height={40} fill={C.red} />
+        <rect x={60} y={12} width={26} height={40} fill={f.accent} />
         <rect x={16} y={10} width={10} height={16} fill={f.dark} />
         <rect x={66} y={18} width={14} height={12} fill={f.body} />
         {[22, 44, 74].map((x) => (
@@ -471,6 +475,20 @@ const ICONS: Record<string, Def> = {
         <path d="M36 20 H64" />
         <text x={50} y={78} textAnchor="middle" fontSize={40} fontFamily="'Abril Fatface', serif" fill={f.ink} stroke="none">
           F
+        </text>
+      </g>
+    ),
+  },
+  moneybag_kr: {
+    ratio: 1.05,
+    accent: "ochre",
+    tags: "money bag marked Kr: Swedish kronor, a Scandinavian fortune",
+    render: (f) => (
+      <g stroke={f.ink} strokeWidth={sw} strokeLinejoin="round">
+        <path d="M36 20 L30 8 H70 L64 20 C88 34 96 62 88 84 C82 100 18 100 12 84 C4 62 12 34 36 20 Z" fill={f.accent} />
+        <path d="M36 20 H64" />
+        <text x={50} y={78} textAnchor="middle" fontSize={34} fontFamily="'Abril Fatface', serif" fill={f.ink} stroke="none">
+          Kr
         </text>
       </g>
     ),

@@ -91,12 +91,17 @@ cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `sho
   "sfx": [{"name": "thud", "when": "@London", "vol": 0.4}]
 }
 ```
+`grade` (facultatif) : l'étalonnage du monde change à partir de cette scène, en fondu sur `dur` frames (défaut 18). Clés de
+`grade` du monde : `{"when": "@1901", "dur": 20, "filter": "sepia(0.08) saturate(1.02) contrast(1.08) brightness(1.05)",
+"tint": "#D4AF37", "tintOpacity": 0.16, "grain": 0.28, "dust": 0.12, "vignette": 0.34, "warm": 0.22}` (l'archive sépia qui
+s'éclaire dans l'or d'une cérémonie) ; `{"reset": true, "dur": 10}` revient à l'étalonnage du monde (la boucle de fin).
 
 ### shot : les plans hors carte (`scenes/PeriodShot.tsx`), habillés par le monde
 Trois plans en profondeur (fond flou en parallaxe, plan éclairé, premier plan actif + objet flou devant), caméra organique
 (`move`), graphismes à 12 i/s. Tous les temps (`markAt`, `items[].at`, `figures[].at`, `cues`) sont des mots de la voix.
 Clés communes : `type`, `move` (push, pull, pan-left, pan-right, rise, drift ; défaut push, pan-right pour un diorama),
-`light` (candle, gas, lamp, fluorescent, daylight, neon ; défaut celle du monde), `when` / `until` (défaut : toute la scène),
+`light` (candle, gas, lamp, fluorescent, daylight, neon ; défaut celle du monde), `year` (habille ce plan pour une autre année
+que celle du monde : la cérémonie de 1901, le bureau de 2026), `when` / `until` (défaut : toute la scène),
 `sfx`, `ambience` (nappe en boucle sous ce plan : un nom de `sfx_library` ou `{"name", "vol"}`, `null` pour aucune ;
 défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `waves`).
 
@@ -108,15 +113,21 @@ défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `
 ```
 | clé de `doc` | sens |
 |---|---|
-| `look` | letter (lettre à la plume), telegram (bandes collées ; TELEGRAPH avant 1920), newspaper (une de journal : manchette, titre, colonnes, photo tramée), ledger (registre à colonnes), report (rapport tapé), file (dossier cartonné) |
-| `paper` | journal : le titre de la manchette (défaut « LATE EDITION » ; un vrai titre de journal seulement si la source est ce journal) |
+| `look` | letter (lettre à la plume), telegram (bandes collées ; TELEGRAPH avant 1920), newspaper (une de journal : manchette, titre, colonnes, photo tramée), column (page de quotidien du XIXe en petits caractères : manchette, filet de date, rubrique, texte courant, sans photo), certificate (action ou obligation gravée : guillochis, rosaces, sceau), ledger (registre à colonnes), report (rapport tapé), file (dossier cartonné) |
+| `paper` | journal, column : le titre de la manchette (défaut « LATE EDITION » ; un vrai titre de journal seulement si la source est ce journal) ; `section` : column, la rubrique sous le filet de date (« HORS PARIS ») |
 | `title`, `head` (lieu · date), `lines[]` | le texte ; une ligne = une phrase courte et lisible |
-| `mark` + `markAt` | n° de ligne (ou liste) balayée au surligneur jaune sur le mot dit |
+| `mark` + `markAt` | n° de ligne (ou liste) balayée au surligneur jaune sur le mot dit ; `markStyle: "underline"` : soulignée à l'encre, couleur `markColor` (nom de palette ou CSS, défaut red) |
 | `strike` + `strikeAt` | ligne(s) rayée(s) à l'encre rouge (l'erreur, la promesse trahie) |
-| `stamp` + `stampAt` | tampon qui tombe (secousse) ; `sign` + `signAt` : signature tracée à l'encre |
+| `stamp` + `stampAt` | tampon qui tombe (secousse) ; `stampColor` (défaut red) ; `stampPos` [x, y] en fractions de la feuille (défaut coin bas droit), tampon toujours gardé dans la feuille : le poser sur les lignes qu'il dément ; `sign` + `signAt` : signature tracée à l'encre |
+| `src`, `crop`, `ratio`, `box` | le VRAI document (photo ou scan de l'épisode, licence dans facts.json) à la place d'un document dessiné : `crop` [x, y, w, h] partie montrée (fractions de l'image), `ratio` hauteur / largeur de cette partie (défaut 1,3), `box` [x, y, w, h] zone surlignée ou soulignée à `markAt` ; mention par défaut ARCHIVE |
+| `scribble` | n lignes d'écriture illisible : une lettre montrée sans inventer ses mots |
 | `torn`, `rot`, `label` | bord déchiré (défaut oui), inclinaison, mention (défaut RECONSTITUTION) |
 `props` : accessoires du bureau (inkwell, quill, pen, watch, spectacles, telegram, typewriter, cigarette, phone, reel, coffee,
-folder, phone_modern) ; défaut : ceux du monde.
+folder, phone_modern) ; défaut : ceux du monde. `[]` : bureau nu.
+`hero` + `heroAt` : un gros objet posé sur le document ou seul sur le bureau (dynamite, revolver, medal, shares) ; absent
+avant son mot, il tombe dessus avec un choc sourd (`thud`). Un nouvel objet s'ajoute dans `remotion/src/scenes/heroes.tsx`.
+`desk` (couleur CSS du plateau), `deskTexture` (wood, plain), `wall` (boiserie, wallpaper, plaster, panel, cork, brick,
+screens, concrete) : ce bureau-ci, autrement que celui du monde (le bureau clair de 2026 dans un monde de 1888).
 
 **`diorama` : le lieu vécu.** En 2.5D, habillé par le monde : costumes, façades et navires de son `year`, ciel (`sky`), sol (`ground`).
 ```json
@@ -126,10 +137,11 @@ folder, phone_modern) ; défaut : ceux du monde.
 ```
 | clé | sens |
 |---|---|
-| `place` | street (façades, lampadaires, pavés), interior (fenêtre sur le temps qu'il fait, lampe, table), printshop (presse, feuilles qui sèchent), harbor (quai, grues, navire de l'époque) |
+| `place` | street (façades, lampadaires, pavés), interior (fenêtre sur le temps qu'il fait, lampe, table), printshop (presse, feuilles qui sèchent), harbor (quai, grues, navire de l'époque), works (usine du XIXe au bord de l'eau : hangars, tonneaux, caisses, bonbonnes ; cue `blast` = l'explosion : éclair, boule de feu dentelée, onde, planches qui volent, fumée), hall (cérémonie : tentures, buste blanc sans visage sous une couronne de laurier, obélisques gravés des mots `labels`, public de dos ; cue `applause` = les mains applaudissent) |
 | `time` | day, dusk, night ; `weather` : clear, rain, fog, snow |
 | `sign` | texte peint dans le décor : enseigne, affiche sur le fil de l'imprimerie, nom du navire |
-| `figures[]` | `who` (man, woman, worker, soldier, official, child, crowd), `x` (0-1), `depth` (0 loin et brumeux, 1 près et net), `walk` (-1, 0, 1), `at` (entre sur ce mot), `act` (stand, read, point, wait, work), `flip`, `label` (nom sous la silhouette) |
+| `figures[]` | `who` (man, woman, worker, soldier, official, child, crowd, carriage : fiacre fermé avec son cocher, lanternes allumées la nuit), `x` (0-1), `depth` (0 loin et brumeux, 1 près et net), `walk` (-1, 0, 1), `at` (entre sur ce mot), `act` (stand, read, point, wait, work), `flip`, `label` (nom sous la silhouette) |
+| `cues` | `{"blast": "@explosion"}`, `{"applause": "@handed out"}` : les gestes du lieu sur les mots de la voix |
 Les silhouettes sont habillées par l'année (haut-de-forme, melon, fedora, casque, crinoline, tailleur...) : jamais un visage réel.
 
 **`wall` : mur de coupures.** Une pièce s'épingle par mot ; la caméra suit la dernière ; fil rouge en option.
@@ -142,9 +154,12 @@ Les silhouettes sont habillées par l'année (haut-de-forme, melon, fedora, casq
 | clé | sens |
 |---|---|
 | `surface` | cork (défaut), brick, plaster, wood ; épingles sur liège et bois, ruban adhésif ailleurs |
-| `items[]` | `kind` : clipping (coupure de presse), photo (`src` = image de l'épisode avec licence dans facts.json, sinon silhouettes tramées `who` ou objet `icon`), note (fiche manuscrite), headline (gros titre sur sa propre rangée), telegram, card (fiche d'une personne : nom, rôle) ; `text`, `sub`, `at` (mot), `stamp`, `mark` (surligné), `x` / `y` (0-1, sinon placées automatiquement), `rot`, `w` |
+| `items[]` | `kind` : clipping (coupure de presse), photo (`src` = image de l'épisode avec licence dans facts.json, sinon silhouettes tramées `who` ou objet `icon`), note (fiche manuscrite), headline (gros titre sur sa propre rangée), telegram, card (fiche d'une personne : nom, rôle ; `accent` = couleur du bandeau, défaut red) ; `text`, `sub`, `at` (mot), `stamp` + `stampAt` (le tampon tombe sur son propre mot ; défaut 10 frames après la pièce) + `stampColor` (défaut red), `mark` (surligné), `x` / `y` (0-1, sinon placées automatiquement), `rot`, `w` |
 | `thread` | fil rouge d'épingle en épingle, dans l'ordre d'arrivée |
-4 à 6 pièces par mur au plus ; une pièce par impact de la voix.
+| `pin` | couleur des têtes d'épingle sur liège et bois (défaut red ; `"ochre"` quand le rouge est réservé à autre chose) |
+4 à 6 pièces par mur au plus ; une pièce par impact de la voix. Une pièce sans `at` s'épingle dès l'ouverture du plan
+(6 frames après la coupe, 20 de plus par rang dans la liste) : pas de mur vide à l'entrée (le portrait du héros, le document
+de la scène d'avant).
 
 ### camera (objet ou liste) : scènes de carte seulement
 | clé | sens |
@@ -162,7 +177,7 @@ carte, pas de caméra du tout. Un `fly` a un whoosh doux par défaut (`"sfx": fa
 | kind | champs | son par défaut |
 |---|---|---|
 | `region` | `region`, `fill` (ochre, red, blue, green ou CSS), `hatch`, `reveal` (paint, fade, flash, none), `dur`, `opacity`, `landClip` | marker |
-| `route` | `from`, `to`, `via[]`, `curve` (arc, straight, great), `bend`, `style` (dashed, solid, dotted, marker), `color`, `width`, `draw` (frames), `arrow`, `traveler` (icône qui roule sur la tête), `travelerSize`, `label` | pencil |
+| `route` | `from`, `to`, `via[]`, `curve` (arc, straight, great), `bend`, `style` (dashed, solid, dotted, marker), `color`, `width`, `draw` (frames), `arrow`, `traveler` (icône qui roule sur la tête), `travelerSize`, `travelerAccent` (couleur d'accent de l'icône : la cabine du train), `casing` (liseré sombre sous chaque tiret : une route claire, dorée, reste lisible sur une carte pâle), `label` | pencil |
 | `pin` | `at`, `style` (dot, x, star, ring, none), `label`, `labelStyle` (tag, caps, marker, serif), `side` (right, left, top, bottom), `color` | pop |
 | `label` | `at`, `text`, `style` (ocean, country, caps, tag, marker, serif), `size`, `rot`, `color` | — |
 | `icon` | `at`, `icon`, `size`, `count` + `spread` (dispersion en tournesol), `anim` (pop, drop, splash, bob, shake, none), `style` (cutout, ink), `dx`, `dy`, `rot`, `flip`, `label` | pop (splash : splash) |
@@ -176,7 +191,7 @@ Toutes : `when`, `until`/`hold`, `id` (facultatif), `sfx` (`false`, un nom, ou `
 | kind | champs | son |
 |---|---|---|
 | `fig` (clé `fig` de la scène) | `text`, `mark[]` (mots surlignés au jaune), `markAt`, `sub`, `tag` ; numérotée FIG. 01, 02... | paper |
-| `ransom` | `text` (lettres découpées), `pos`/`near`, `size`, `sub` (bande dessous), `count` (les chiffres défilent), `landAt` (**obligatoire pour un chiffre**) | snip |
+| `ransom` | `text` (lettres découpées), `pos`/`near`, `size`, `sub` (bande dessous), `count` (les chiffres défilent), `landAt` (**obligatoire pour un chiffre**), `tones` (mixed par défaut ; ink : noir et papier seulement ; gold : + or, pour un monde aux couleurs réservées) | snip |
 | `note` | `text` (feutre écrit de gauche à droite), `pos`/`near`, `dx`, `dy`, `size`, `rot`, `color`, `underline` | marker |
 | `stamp` | `text`, `pos`, `rot`, `color`, `size` — tampon encreur | stamp |
 | `paper` | `title`, `lines[]`, `sign`, `stamp`, `pos`, `rot`, `width` — document qui glisse | paper |
@@ -214,6 +229,7 @@ lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la car
 ## Icônes disponibles
 ship steamer chest crate container crown king queen soldier general president worker sailor merchant person crowd fish letter
 scroll cannon swords barrel derrick factory train plane tank castle capitol moneybag coin goldbar wheat anchor flag teapot bomb
-wall fire burst splash compass pin house mountain lock dey janissary consul fan moneybag_f coin_f whiteflag
-(`moneybag_f` / `coin_f` : francs, pour toute histoire avant l'euro hors monde anglophone).
+wall fire burst splash compass pin house mountain lock dey janissary consul fan moneybag_f coin_f whiteflag moneybag_kr
+(`moneybag_f` / `coin_f` : francs, pour toute histoire avant l'euro hors monde anglophone ; `moneybag_kr` : couronnes
+suédoises ; `crate` : caisse en planches avec une écharpe en diagonale, une croix se lisait comme une enveloppe).
 Une icône manquante s'ajoute dans `remotion/src/components/icons.tsx` (viewBox 100 de large, `ratio`, `accent`, `tags`).

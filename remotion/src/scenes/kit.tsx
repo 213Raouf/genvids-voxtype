@@ -312,6 +312,37 @@ export const Strike: React.FC<{ x: number; y: number; w: number; f: number; at: 
   );
 };
 
+/** Hand-drawn underline in `color` (a pen or brush stroke under a line of text), drawn left to right from `at`. */
+export const Underline: React.FC<{ x: number; y: number; w: number; f: number; at: number; seed: string; color: string; width?: number }> = ({ x, y, w, f, at, seed, color, width = 6 }) => {
+  if (f < at) return null;
+  const p = interpolate(f - at, [0, 8], [0, 1], { ...clamp, easing: EASE });
+  const k = (n: string) => (rand(`${seed}${n}`) - 0.5) * 7;
+  return (
+    <g>
+      <path
+        d={`M${x - 6},${y + k("a")} Q${x + w * 0.35},${y + 5 + k("b")} ${x + w * 0.6},${y + k("c")} T${x + w + 8},${y - 3 + k("d")}`}
+        stroke={color}
+        strokeWidth={width}
+        strokeLinecap="round"
+        fill="none"
+        pathLength={1}
+        strokeDasharray={1}
+        strokeDashoffset={1 - p}
+      />
+      <path
+        d={`M${x + w * 0.1},${y + 11 + k("e")} Q${x + w * 0.5},${y + 15 + k("f")} ${x + w * 0.92},${y + 9 + k("g")}`}
+        stroke={color}
+        strokeWidth={width * 0.55}
+        strokeLinecap="round"
+        fill="none"
+        opacity={0.8}
+        pathLength={1}
+        strokeDasharray={1}
+        strokeDashoffset={1 - Math.max(0, p * 1.4 - 0.4)}
+      />
+    </g>
+  );
+};
 /** Rubber stamp slammed at `at` (squash, ink grain). */
 export const StampMark: React.FC<{ text: string; x: number; y: number; f: number; at: number; id: string; rot?: number; size?: number; color?: string }> = ({ text, x, y, f, at, id, rot = -9, size = 70, color }) => {
   if (f < at) return null;
@@ -350,11 +381,11 @@ export const Signature: React.FC<{ text: string; x: number; y: number; f: number
 };
 
 /** Red pushpin (cork, wood) or a strip of yellowed tape (brick, plaster). */
-export const Fixing: React.FC<{ x: number; y: number; kind: "pin" | "tape"; seed: string }> = ({ x, y, kind, seed }) =>
+export const Fixing: React.FC<{ x: number; y: number; kind: "pin" | "tape"; seed: string; color?: string }> = ({ x, y, kind, seed, color }) =>
   kind === "pin" ? (
     <g>
       <ellipse cx={x + 8} cy={y + 10} rx={14} ry={6} fill="#000" opacity={0.35} />
-      <circle cx={x} cy={y} r={14} fill="#B3261E" stroke={C.ink} strokeWidth={2} />
+      <circle cx={x} cy={y} r={14} fill={color ?? "#B3261E"} stroke={C.ink} strokeWidth={2} />
       <circle cx={x - 4} cy={y - 4} r={4} fill="#FFFFFF" opacity={0.6} />
     </g>
   ) : (

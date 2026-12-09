@@ -188,9 +188,10 @@ def check_timing(sb: dict, ep: dict) -> None:
     events = sorted({k["at"] for k in ep["camera"]} | {l["t0"] for l in ep["layers"]} | {o["t0"] for o in ep["overlays"]}
                     | {o["landAt"] for o in ep["overlays"] if "landAt" in o}
                     | {v for o in ep["overlays"] if o["kind"] in ("set", "tableau", "shot") for v in o.get("cues", {}).values()}
-                    | {it["at"] for o in ep["overlays"] if o["kind"] == "shot" for it in o.get("items", []) if "at" in it}
+                    | {it[k] for o in ep["overlays"] if o["kind"] == "shot" for it in o.get("items", []) for k in ("at", "stampAt") if k in it}
                     | {p["at"] for o in ep["overlays"] if o["kind"] == "shot" for p in o.get("figures", []) if "at" in p}
-                    | {v for o in ep["overlays"] if o["kind"] == "shot" for k, v in (o.get("doc") or {}).items() if k.endswith("At")})
+                    | {v for o in ep["overlays"] if o["kind"] == "shot" for k, v in (o.get("doc") or {}).items() if k.endswith("At")}
+                    | {o["heroAt"] for o in ep["overlays"] if o["kind"] == "shot" and "heroAt" in o})
     still_from, worst = 0, (0.0, 0)
     for f in range(total):
         busy = any(a <= f <= b for a, b in moving) or f in events

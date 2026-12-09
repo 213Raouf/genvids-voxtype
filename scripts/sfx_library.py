@@ -13,6 +13,8 @@ World foley (remotion/src/worlds.json): typewriter (a few keys), pin (thumbtack 
 Room tones and shot ambiences (seamless loops, played low under the voice): hearth (fire crackle), press (printing press),
 teletype, radio (valve static), hum (air conditioning and servers of a modern room, a faint beep), cicadas (heat),
 rain, wind (snow), waves (harbour).
+Belle Epoque (build_belle_epoque): hooves (a cab trotting on cobbles, loop), applause (a hall clapping), whistle (steam
+locomotive), fuse (a lit fuse fizzing).
 """
 from __future__ import annotations
 
@@ -309,7 +311,59 @@ def build_period():
     save("cicadas", loop(cc), 0.22)
 
 
+
+def build_belle_epoque():
+    """19th-century street and ceremony sounds (first used by the Alfred Nobel episode)."""
+    # hooves: a cab horse trotting on cobbles (two-beat trot, ~1.6 strides a second) over the rumble of iron-tyred wheels
+    T = 8
+    hv = lowpass(r.standard_normal(sec(T)), 70) * 0.35
+    hv += band(r.standard_normal(sec(T)), 30, 6) * (0.5 + 0.5 * np.sin(2 * np.pi * t(T) * 3.1) ** 2) * 0.12
+    k = 0.0
+    while k < T - 0.2:
+        for off in (0.0, 0.05):  # each beat: a diagonal pair of hooves, a hair apart
+            i = min(sec(T) - sec(0.07), max(0, sec(k + off + (r.random() - 0.5) * 0.012)))
+            n = sec(0.07)
+            f0 = 520 + r.random() * 260
+            hv[i: i + n] += (np.sin(2 * np.pi * f0 * t(0.07)) * 0.7 + band(r.standard_normal(n), 4, 1) * 0.6) * env(n, 0.0005, 0.012) * (0.8 + 0.4 * r.random())
+        k += 0.31 + (r.random() - 0.5) * 0.02
+    save("hooves", loop(hv), 0.5)
+
+    # applause: a hall clapping (a few hundred hands), swelling in, holding, dying away (one shot, 5 s)
+    T = 5.0
+    ap = np.zeros(sec(T))
+    for _ in range(int(T * 160)):
+        at = r.random() * (T - 0.06)
+        dens = min(1.0, at / 0.6) * min(1.0, (T - at) / 1.2)
+        if r.random() > dens:
+            continue
+        i, n = sec(at), sec(0.03)
+        ap[i: i + n] += band(r.standard_normal(n), 3, 1) * env(n, 0.0004, 0.006 + r.random() * 0.01) * (0.4 + r.random() * 0.6)
+    ap += lowpass(r.standard_normal(sec(T)), 6) * 0.05 * np.clip(t(T) / 0.6, 0, 1) * np.clip((T - t(T)) / 1.2, 0, 1)
+    save("applause", ap, 0.55)
+
+    # whistle: a steam locomotive's whistle (two pipes a third apart, breathy), rising into the note, then letting go
+    T = 1.9
+    tt_ = t(T)
+    pitch = 1 + 0.03 * np.exp(-tt_ * 6) * -1
+    wh = np.zeros(len(tt_))
+    for f0, amp in ((466, 0.6), (587, 0.45), (932, 0.15)):
+        wh += np.sin(2 * np.pi * np.cumsum(f0 * pitch) / SR) * amp
+    wh += band(r.standard_normal(len(tt_)), 6, 1) * 0.18
+    wh *= np.clip(tt_ / 0.12, 0, 1) * np.clip((T - tt_) / 0.45, 0, 1)
+    save("whistle", wh, 0.5)
+
+    # fuse: a lit fuse fizzing and spitting sparks (one shot, 3 s)
+    T = 3.0
+    fz = band(r.standard_normal(sec(T)), 3, 1) * 0.25 * (0.7 + 0.3 * np.sin(2 * np.pi * t(T) * 9))
+    for _ in range(int(T * 30)):
+        i = int(r.random() * (sec(T) - sec(0.01)))
+        fz[i: i + sec(0.01)] += band(r.standard_normal(sec(0.01)), 2, 1) * env(sec(0.01), 0.0002, 0.002) * (0.5 + r.random())
+    fz *= np.clip(t(T) / 0.05, 0, 1) * np.clip((T - t(T)) / 0.4, 0, 1)
+    save("fuse", fz, 0.45)
+
+
 if __name__ == "__main__":
     build()
     build_period()
+    build_belle_epoque()
     print(f"[ok] sounds written to {SFX_DIR}")

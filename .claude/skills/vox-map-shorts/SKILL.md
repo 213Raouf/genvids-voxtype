@@ -42,7 +42,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    avant les révélations). `review.md` : angle, Go/No-Go, fait surprenant, pont, monde visuel, plan de plans, script numéroté,
    chaîne causale, chiffres. Facultatif : `gemini_review.py <slug> script`.
    **Puis faire valider `review.md` par l'utilisateur.**
-4. **Voix** juste après la validation (`references/voice.md`) : demander A (ElevenLabs, payant) ou B (Kokoro, gratuit, anglais).
+4. **Voix** juste après la validation (`references/voice.md`) : demander A (ElevenLabs, payant) ou B (locale, gratuite, anglais :
+   Qwen3-TTS `ryan`, le conteur expressif dirigé ligne par ligne par `delivery.json`, ou Kokoro, rapide).
    A : vérifier d'abord le compte du connecteur et la voix ; noms difficiles dans `pronounce.json` ; une prise, jamais de
    « réessai ». Aperçu gratuit sans voix : `python3 scripts/tts.py <slug> --dry` (minutage estimé).
 5. **Carte des temps** : `python3 scripts/beats.py <slug> --words`.
@@ -97,6 +98,7 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 |---|---|
 | Voix muette (aperçu) | `python3 scripts/tts.py <slug> --dry` |
 | Voix locale B (anglais) | `bash scripts/setup_local_tts.sh` puis `python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael --speed 1.1 --target <s>` |
+| Voix locale B, conteur expressif | `bash scripts/setup_local_tts.sh --qwen` puis `python3 scripts/tts_local.py <slug> --engine qwen --speaker ryan --target <s>` |
 | Voix A (connecteur ElevenLabs) | `python3 scripts/tts.py <slug> --print` (texte à envoyer + voix), puis `voice_pauses.py` et `tts.py --import` : `references/voice.md` |
 | Temps des mots | `python3 scripts/beats.py <slug> --words` |
 | Compiler + contrôler + planches | `python3 scripts/produce.py <slug> --stills` |

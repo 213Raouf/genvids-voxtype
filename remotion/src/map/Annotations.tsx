@@ -109,6 +109,10 @@ const Route: React.FC<{ l: RouteLayer; c: Ctx }> = ({ l, c }) => {
   return (
     <>
       <svg style={{ position: "absolute", inset: 0, overflow: "visible" }} width="100%" height="100%">
+        {l.casing ? (
+          // a darker edge under each dash: a light line (gold on paper) stays readable on a pale map
+          <path d={pathD(pts)} fill="none" stroke={tone(l.casing, "ink")} strokeWidth={w + 6} strokeDasharray={DASH[l.style ?? "dashed"]} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} />
+        ) : null}
         <path
           d={pathD(pts)}
           fill="none"
@@ -141,7 +145,7 @@ const Route: React.FC<{ l: RouteLayer; c: Ctx }> = ({ l, c }) => {
             transform: `translate(-50%, -62%) rotate(${Math.max(-18, Math.min(18, ((angle * 180) / Math.PI) * (dir > 0 ? 1 : -1) * 0.3))}deg)`,
           }}
         >
-          <IconArt name={l.traveler} size={l.travelerSize ?? 110} flip={dir < 0} />
+          <IconArt name={l.traveler} size={l.travelerSize ?? 110} flip={dir < 0} accent={l.travelerAccent} />
         </div>
       ) : null}
       {l.label && t > 0.6 ? <Tag x={mid[0]} y={mid[1] - 34} text={l.label} style="tag" alpha={popT(c, l.t0 + (l.draw ?? 24) * 0.6)} /> : null}

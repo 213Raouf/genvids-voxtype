@@ -10,12 +10,14 @@
 // Everything is dressed by the episode's world (worlds.ts): its year, wall, desk, light, sky, ground, props, fonts.
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
-import { C, EASE, F, clamp, rand, stepped, type Layout } from "../theme";
+import { C, EASE, F, clamp, rand, stepped, tone, type Layout } from "../theme";
 import { world as currentWorld, worldYear, type World, type LightKind } from "../worlds";
 import type { ShotDoc, ShotFigure, ShotOverlay, WallItem } from "../types";
 import { IconArt } from "../components/icons";
-import { BankerLamp, Candle, FitText, Fixing, H, Highlight, KitDefs, LightPool, Plane, Sheet, Signature, StampMark, Strike, camAt, jolt, type Box, type Cam } from "./kit";
+import { BankerLamp, Candle, FitText, Fixing, H, Highlight, KitDefs, LightPool, Plane, Sheet, Signature, StampMark, Strike, Underline, camAt, jolt, type Box, type Cam } from "./kit";
 import { Crowd, Person } from "./people";
+import { Carriage, Hero } from "./heroes";
+import { hallPlace, worksPlace, type PlaceDraw } from "./places";
 
 // u: size of the paper things (documents, props, wall pieces) - 1 in 9:16, larger in 16:9 where the world is wider
 type SP = { o: ShotOverlay; f: number; fs: number; len: number; W: number; box: Box; id: string; cam: Cam; e: World; year: number; u: number };
@@ -303,8 +305,192 @@ const Prop: React.FC<{ kind: string; x: number; y: number; f: number; id: string
   return null;
 };
 
-/** The document of an archive desk: letter, telegram, newspaper, ledger, report or file. */
+/** A mark on a line of a document: the highlighter (behind the text) or an ink underline in the doc's mark colour. */
+const markOf = (d: ShotDoc, k: number, x: number, ly: number, tw: number, size: number, fs: number, seed: string): React.ReactNode =>
+  d.markAt === undefined ? null : d.markStyle === "underline" ? (
+    <Underline key={`u${seed}`} x={x} y={ly + size * 0.24} w={tw} f={fs} at={d.markAt + k * 6} seed={seed} color={tone(d.markColor, "red")} width={Math.max(5, size * 0.15)} />
+  ) : (
+    <Highlight key={`h${seed}`} x={x} y={ly - size * 0.95} w={tw} h={size * 1.25} f={fs} at={d.markAt + k * 4} seed={seed} />
+  );
+
+/** The stamp of a document: at `stampPos` (fractions of the sheet) or the look's default spot, never past its edges. */
+const DocStamp: React.FC<{ d: ShotDoc; w: number; h: number; x: number; y: number; fs: number; id: string }> = ({ d, w, h, x, y, fs, id }) => {
+  if (!d.stamp || d.stampAt === undefined) return null;
+  const half = (d.stamp.length * 70 * 0.56 + 56) / 2;
+  const px = d.stampPos ? d.stampPos[0] * w : x;
+  const py = d.stampPos ? d.stampPos[1] * h : y;
+  return <StampMark text={d.stamp} x={Math.max(half + 12, Math.min(w - half - 12, px))} y={py} f={fs} at={d.stampAt} id={id} color={d.stampColor ? tone(d.stampColor, "red") : undefined} />;
+};
+
+/** A scan or photograph of the real document (public domain, credited in facts.json), on a mat like an archive print. */
+const ScanDoc: React.FC<{ d: ShotDoc; fs: number; id: string; w: number }> = ({ d, fs, id, w }) => {
+  const m = 26;
+  const iw = w - 2 * m;
+  const ih = iw * (d.ratio ?? 1.3);
+  const h = ih + 2 * m + 44;
+  const [cx, cy, cw, ch] = d.crop ?? [0, 0, 1, 1];
+  const b = d.box;
+  return (
+    <g>
+      <g filter={`url(#${id}shadow)`}>
+        <rect width={w} height={h} fill="#F4F0E6" />
+      </g>
+      <rect width={w} height={h} filter={`url(#${id}fibre)`} opacity={0.25} />
+      <svg x={m} y={m} width={iw} height={ih} viewBox={`${cx} ${cy} ${cw} ${ch}`} preserveAspectRatio="none">
+        <image href={staticFile(d.src ?? "")} x={0} y={0} width={1} height={1} preserveAspectRatio="none" />
+      </svg>
+      <rect x={m} y={m} width={iw} height={ih} fill="none" stroke="#5C4E34" strokeWidth={2} opacity={0.5} />
+      {b && d.markAt !== undefined
+        ? d.markStyle === "underline"
+          ? <Underline x={m + b[0] * iw} y={m + (b[1] + b[3]) * ih} w={b[2] * iw} f={fs} at={d.markAt} seed={`${id}sb`} color={tone(d.markColor, "red")} width={8} />
+          : <Highlight x={m + b[0] * iw} y={m + b[1] * ih} w={b[2] * iw} h={b[3] * ih} f={fs} at={d.markAt} seed={`${id}sb`} />
+        : null}
+      {d.label !== false ? (
+        <text x={m} y={h - 16} fontFamily={F.tag} fontSize={20} letterSpacing={3} fill={C.inkSoft} opacity={0.8}>
+          {d.label ?? "ARCHIVE"}
+        </text>
+      ) : null}
+      <DocStamp d={d} w={w} h={h} x={w - 200} y={h - 150} fs={fs} id={id} />
+    </g>
+  );
+};
+
+/** A 19th-century newspaper page set in small type: masthead, date between rules, a section, the body (no photo). */
+const ColumnDoc: React.FC<{ d: ShotDoc; fs: number; id: string; w: number }> = ({ d, fs, id, w }) => {
+  const pad = 50;
+  const size = 40;
+  const lh = size * 1.42;
+  const lines = d.lines ?? [];
+  const maxW = w - pad * 2;
+  const mastH = 122;
+  const dateH = 58;
+  const secH = d.section ? 66 : 0;
+  const fillTop = d.section ? 0 : 1; // the body starts high: the quoted lines stay above the captions
+  const fillBottom = 3;
+  const h = pad + mastH + dateH + secH + (fillTop + lines.length + fillBottom) * lh + 60;
+  const marks = new Set(asList(d.mark));
+  const strikes = new Set(asList(d.strike));
+  const bars = (y0: number, n: number, seed: string) =>
+    Array.from({ length: n }, (_, k) => (
+      <rect key={`${seed}${k}`} x={pad} y={y0 + k * lh + size * 0.45} width={k === n - 1 && seed === "b" ? maxW * 0.55 : maxW * (0.94 + rand(`${id}${seed}${k}`) * 0.06)} height={13} fill={C.ink} opacity={0.26} />
+    ));
+  let y = pad;
+  const out: React.ReactNode[] = [];
+  out.push(<FitText key="mast" x={w / 2} y={y + 86} text={(d.paper ?? "LATE EDITION").toUpperCase()} size={98} max={maxW} font={F.head} anchor="middle" ratio={0.68} weight={700} spacing={4} />);
+  y += mastH;
+  out.push(<path key="r1" d={`M${pad},${y - 14} H${w - pad} M${pad},${y - 6} H${w - pad}`} stroke={C.ink} strokeWidth={3} />);
+  if (d.head) out.push(<FitText key="date" x={w / 2} y={y + 36} text={d.head} size={28} max={maxW} font={NEWS} anchor="middle" italic spacing={2} fill={C.ink} />);
+  out.push(<path key="r2" d={`M${pad},${y + dateH - 8} H${w - pad}`} stroke={C.ink} strokeWidth={2} />);
+  y += dateH;
+  if (d.section) {
+    out.push(<FitText key="sec" x={w / 2} y={y + 44} text={d.section.toUpperCase()} size={32} max={maxW - 160} font={NEWS} anchor="middle" spacing={8} weight={700} />);
+    out.push(<path key="sr" d={`M${pad + 20},${y + 33} H${pad + 70} M${w - pad - 70},${y + 33} H${w - pad - 20}`} stroke={C.ink} strokeWidth={2} />);
+    y += secH;
+  }
+  out.push(<g key="ft">{bars(y, fillTop, "t")}</g>);
+  y += fillTop * lh;
+  lines.forEach((ln, i) => {
+    const ly = y + i * lh + size;
+    if (fs < 4 + i * 3) return;
+    const tw = Math.min(maxW, ln.length * size * 0.46);
+    if (marks.has(i) && d.markStyle !== "underline") out.push(markOf(d, [...marks].indexOf(i), pad, ly, tw, size, fs, `${id}m${i}`));
+    out.push(<FitText key={`t${i}`} x={pad} y={ly} text={ln} size={size} max={maxW} font={F.doc} ratio={0.46} />);
+    if (marks.has(i) && d.markStyle === "underline") out.push(markOf(d, [...marks].indexOf(i), pad, ly, tw, size, fs, `${id}m${i}`));
+    if (strikes.has(i) && d.strikeAt !== undefined) out.push(<Strike key={`k${i}`} x={pad} y={ly - size * 0.35} w={tw} f={fs} at={d.strikeAt} seed={`${id}k${i}`} />);
+  });
+  y += lines.length * lh;
+  out.push(<g key="fb">{bars(y, fillBottom, "b")}</g>);
+  const label = d.label === false ? null : (d.label ?? "RECONSTITUTION");
+  return (
+    <g>
+      <g filter={`url(#${id}shadow)`}>
+        <Sheet w={w} h={h} fill="#ECE3CE" id={id} seed={`${id}col`} tear={d.torn === false ? "none" : "bottom"} />
+      </g>
+      {out}
+      {label ? (
+        <text x={pad} y={h - 22} fontFamily={F.tag} fontSize={20} letterSpacing={3} fill={C.inkSoft} opacity={0.75}>
+          {label}
+        </text>
+      ) : null}
+      <DocStamp d={d} w={w} h={h} x={w - 210} y={h - 160} fs={fs} id={id} />
+    </g>
+  );
+};
+
+/** An engraved share or bond on top of a small pile of them: guilloche border, corner rosettes, a seal. */
+const CertificateDoc: React.FC<{ d: ShotDoc; fs: number; id: string; w: number }> = ({ d, fs, id, w }) => {
+  const h = w * 0.7;
+  const rosette = (x: number, y: number) => (
+    <g key={`${x}${y}`} transform={`translate(${x} ${y})`}>
+      {Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx={0} cy={-16} rx={6} ry={16} fill="none" stroke="#5C4E34" strokeWidth={2} transform={`rotate(${i * 30})`} />)}
+      <circle r={6} fill="#5C4E34" />
+    </g>
+  );
+  const lines = d.lines ?? [];
+  return (
+    <g>
+      {[-8, -3].map((r, i) => (
+        <g key={r} transform={`rotate(${r} ${w / 2} ${h / 2}) translate(${-26 + i * 14} ${-18 + i * 8})`} filter={`url(#${id}shadow)`}>
+          <rect width={w} height={h} fill={i ? "#E9DFC4" : "#E2D7BA"} stroke="#5C4E34" strokeWidth={3} />
+        </g>
+      ))}
+      <g filter={`url(#${id}shadow)`}>
+        <rect width={w} height={h} fill="#EFE7D0" stroke="#5C4E34" strokeWidth={3} />
+      </g>
+      <rect width={w} height={h} filter={`url(#${id}fibre)`} opacity={0.3} />
+      <rect x={18} y={18} width={w - 36} height={h - 36} fill="none" stroke="#5C4E34" strokeWidth={7} strokeDasharray="2 7" />
+      <rect x={36} y={36} width={w - 72} height={h - 72} fill="none" stroke="#5C4E34" strokeWidth={2} />
+      {[
+        [56, 56],
+        [w - 56, 56],
+        [56, h - 56],
+        [w - 56, h - 56],
+      ].map(([x, y]) => rosette(x, y))}
+      <FitText x={w / 2} y={128} text={(d.title ?? "SHARE").toUpperCase()} size={58} max={w - 220} font={F.head} anchor="middle" spacing={8} weight={700} />
+      {d.head ? <FitText x={w / 2} y={176} text={d.head} size={26} max={w - 220} font={F.tag} anchor="middle" fill={C.inkSoft} /> : null}
+      {lines.length
+        ? lines.map((ln, i) => <FitText key={i} x={w / 2} y={236 + i * 48} text={ln} size={34} max={w - 200} font={F.doc} anchor="middle" />)
+        : Array.from({ length: 4 }, (_, i) => <rect key={i} x={w * 0.22} y={214 + i * 40} width={w * (0.56 - i * 0.06)} height={10} fill={C.ink} opacity={0.3} />)}
+      <g transform={`translate(${w * 0.2} ${h - 120})`}>
+        <circle r={58} fill="none" stroke="#5C4E34" strokeWidth={4} />
+        {Array.from({ length: 24 }, (_, i) => <line key={i} x1={0} y1={-42} x2={0} y2={-52} stroke="#5C4E34" strokeWidth={2} transform={`rotate(${i * 15})`} />)}
+      </g>
+      {d.sign ? <Signature text={d.sign} x={w * 0.52} y={h - 90} f={fs} at={d.signAt ?? 12} size={44} /> : null}
+      {d.label !== false ? (
+        <text x={60} y={h - 14} fontFamily={F.tag} fontSize={18} letterSpacing={3} fill={C.inkSoft} opacity={0.75}>
+          {d.label ?? "RECONSTITUTION"}
+        </text>
+      ) : null}
+      <DocStamp d={d} w={w} h={h} x={w * 0.74} y={h - 150} fs={fs} id={id} />
+    </g>
+  );
+};
+
+/** Illegible handwriting: the shape of a written line without its words (a letter shown, not quoted). */
+const Scribble: React.FC<{ x: number; y: number; w: number; seed: string; size: number }> = ({ x, y, w, seed, size }) => {
+  let d = `M${x},${y}`;
+  let cx = x;
+  let i = 0;
+  while (cx < x + w) {
+    const word = 40 + rand(`${seed}w${i}`) * 110;
+    const end = Math.min(x + w, cx + word);
+    d += ` M${cx},${y}`;
+    for (let px = cx; px < end; px += 9) {
+      const up = rand(`${seed}u${i}${px}`) > 0.82 ? size * 0.55 : size * 0.22;
+      d += ` Q${px + 3},${y - up} ${px + 5},${y} T${px + 9},${y + (rand(`${seed}d${i}${px}`) > 0.9 ? size * 0.3 : 0)}`;
+    }
+    cx = end + 22;
+    i++;
+  }
+  return <path d={d} stroke={C.ink} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.82} />;
+};
+
+/** The document of an archive desk: letter, telegram, newspaper, ledger, report or file; or a newspaper column,
+ *  a share certificate, or a scan of the real document (`src`). */
 const DeskDoc: React.FC<{ d: ShotDoc; f: number; fs: number; id: string; w: number; year: number }> = ({ d, f, fs, id, w, year }) => {
+  if (d.src) return <ScanDoc d={d} fs={fs} id={id} w={w} />;
+  if (d.look === "column") return <ColumnDoc d={d} fs={fs} id={id} w={w} />;
+  if (d.look === "certificate") return <CertificateDoc d={d} fs={fs} id={id} w={w} />;
   const look = d.look ?? "letter";
   const lines = d.lines ?? [];
   const size = look === "newspaper" ? 32 : look === "letter" ? 38 : 37;
@@ -315,7 +501,8 @@ const DeskDoc: React.FC<{ d: ShotDoc; f: number; fs: number; id: string; w: numb
   const mastH = look === "newspaper" || look === "telegram" ? 96 : 0;
   const photoH = look === "newspaper" ? 220 : 0;
   const signH = d.sign ? 110 : 30;
-  const h = pad + mastH + headH + titleH + photoH + lines.length * lh + signH + pad;
+  const scribbles = d.scribble ?? 0;
+  const h = pad + mastH + headH + titleH + photoH + (lines.length + scribbles) * lh + signH + pad;
   const fill = look === "telegram" ? "#EAD99A" : look === "newspaper" ? "#E6E0CC" : look === "report" || look === "file" ? "#F1EEE4" : "#F2E8CF";
   const font = look === "newspaper" ? NEWS : F.doc;
   const marks = new Set(asList(d.mark));
@@ -376,14 +563,20 @@ const DeskDoc: React.FC<{ d: ShotDoc; f: number; fs: number; id: string; w: numb
     const tw = Math.min(maxW - (right ? 190 : 0), left.length * size * 0.52);
     if (look === "ledger") out.push(<line key={`r${i}`} x1={pad} x2={w - pad} y1={ly + 12} y2={ly + 12} stroke={C.blue} strokeWidth={1.5} opacity={0.35} />);
     if (look === "telegram") out.push(<rect key={`s${i}`} x={pad - 10} y={ly - size} width={tw + 24} height={size * 1.3} fill="#F7F1DE" />);
-    if (marks.has(i) && d.markAt !== undefined) out.push(<Highlight key={`h${i}`} x={pad + (look === "ledger" ? 40 : 0)} y={ly - size * 0.95} w={tw} h={size * 1.25} f={fs} at={d.markAt} seed={`${id}h${i}`} />);
+    if (marks.has(i) && d.markAt !== undefined && d.markStyle !== "underline") out.push(markOf(d, 0, pad + (look === "ledger" ? 40 : 0), ly, tw, size, fs, `${id}h${i}`));
     out.push(
       <FitText key={`t${i}`} x={pad + (look === "ledger" ? 40 : 0)} y={ly} text={look === "telegram" ? left.toUpperCase() : left} size={size} max={maxW - (right ? 190 : 0) - (look === "ledger" ? 40 : 0)} font={font} />,
     );
     if (right) out.push(<FitText key={`a${i}`} x={w - pad} y={ly} text={right} size={size} max={170} font={F.tag} anchor="end" weight={700} />);
+    if (marks.has(i) && d.markAt !== undefined && d.markStyle === "underline") out.push(markOf(d, [...marks].indexOf(i), pad + (look === "ledger" ? 40 : 0), ly, tw, size, fs, `${id}h${i}`));
     if (strikes.has(i) && d.strikeAt !== undefined) out.push(<Strike key={`k${i}`} x={pad} y={ly - size * 0.35} w={right ? maxW : tw} f={fs} at={d.strikeAt} seed={`${id}k${i}`} />);
   });
   y += lines.length * lh;
+  for (let i = 0; i < scribbles; i++) {
+    if (fs < 4 + (lines.length + i) * 3) continue;
+    out.push(<Scribble key={`sc${i}`} x={pad + (i === 0 ? 40 : 0)} y={y + i * lh + size * 0.7} w={maxW - (i === 0 ? 40 : 0) - (i === scribbles - 1 ? maxW * 0.35 : rand(`${id}sl${i}`) * 40)} seed={`${id}sc${i}`} size={size} />);
+  }
+  y += scribbles * lh;
   if (d.sign) {
     out.push(<Signature key="sig" text={d.sign} x={w - pad - d.sign.length * 27 - 30} y={y + 80} f={fs} at={d.signAt ?? 12} />);
     if (d.signAt !== undefined) out.push(<Highlight key="hs" x={w - pad - d.sign.length * 27 - 40} y={y + 30} w={d.sign.length * 27 + 50} h={70} f={fs} at={d.signAt + 14} seed={`${id}hs`} />);
@@ -402,9 +595,17 @@ const DeskDoc: React.FC<{ d: ShotDoc; f: number; fs: number; id: string; w: numb
           {label}
         </text>
       ) : null}
-      {d.stamp && d.stampAt !== undefined ? <StampMark text={d.stamp} x={w - 200} y={h - 150} f={fs} at={d.stampAt} id={id} /> : null}
+      <DocStamp d={d} w={w} h={h} x={w - 200} y={h - 150} fs={fs} id={id} />
     </g>
   );
+};
+
+// the hero object of a desk: where it lies and how big, by kind (it rests on the lower half of the document)
+const HERO_POSE: Record<string, { rot: number; s: number; dy: number }> = {
+  dynamite: { rot: -62, s: 0.82, dy: 300 },
+  revolver: { rot: -14, s: 0.9, dy: 360 },
+  medal: { rot: 0, s: 0.78, dy: 330 },
+  shares: { rot: 4, s: 0.95, dy: 300 },
 };
 
 const DeskShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
@@ -412,10 +613,16 @@ const DeskShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
   const deskTop = box.y0 + 20 * u;
   const cx = W / 2;
   const dw = Math.min(780, (box.x1 - box.x0) / u - 30);
-  const d: ShotDoc = o.doc ?? { look: "letter", lines: [] };
+  const d: ShotDoc | null = o.doc ?? (o.hero ? null : { look: "letter", lines: [] });
+  const wall = o.wall ?? e.wall;
+  const deskCol = o.desk ?? e.desk ?? deskWood(year);
+  const deskTex = o.deskTexture ?? e.deskTexture;
+  const pose = HERO_POSE[o.hero ?? ""] ?? { rot: 0, s: 0.9, dy: 320 };
+  const heroIn = o.hero ? interpolate(fs - (o.heroAt ?? -40), [0, 6], [1, 0], { ...clamp, easing: EASE }) : 0;
+  const heroShown = !!o.hero && (o.heroAt === undefined || fs >= o.heroAt); // not on the desk before its word
   const docTop = deskTop + 70 * u;
   const enter = interpolate(fs, [0, 8], [1, 0], { ...clamp, easing: EASE });
-  const rot = d.rot ?? (rand(`${id}rot`) - 0.5) * 4;
+  const rot = d?.rot ?? (rand(`${id}rot`) - 0.5) * 4;
   const props = o.props ?? e.props;
   const lightX = light === "candle" ? box.x1 - 40 : box.x0 + 60;
   const lightY = deskTop + 180 * u;
@@ -438,11 +645,11 @@ const DeskShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
   return (
     <>
       <Plane d={0.25} cam={cam} cx={cx} cy={H / 2} filter={`url(#${id}far)`}>
-        <WallBack kind={e.wall} W={W} h={deskTop + 30} id={id} year={year} f={f} color={e.wallColor} />
+        <WallBack kind={wall} W={W} h={deskTop + 30} id={id} year={year} f={f} color={e.wallColor} />
       </Plane>
       <Plane d={0.6} cam={cam} cx={cx} cy={H / 2}>
-        <rect x={-300} y={deskTop} width={W + 600} height={H} fill={e.desk ?? deskWood(year)} />
-        <rect x={-300} y={deskTop} width={W + 600} height={H} filter={`url(#${id}wood)`} opacity={e.deskTexture === "plain" ? 0.1 : e.deskTexture === "wood" ? 0.85 : year >= 1990 ? 0.2 : 0.85} />
+        <rect x={-300} y={deskTop} width={W + 600} height={H} fill={deskCol} />
+        <rect x={-300} y={deskTop} width={W + 600} height={H} filter={`url(#${id}wood)`} opacity={deskTex === "plain" ? 0.1 : deskTex === "wood" ? 0.85 : year >= 1990 ? 0.2 : 0.85} />
         <rect x={-300} y={deskTop} width={W + 600} height={14} fill="#FFFFFF" opacity={0.18} />
         <rect x={-300} y={deskTop + 14} width={W + 600} height={60} fill="#000" opacity={0.25} filter={`url(#${id}soft)`} />
       </Plane>
@@ -454,9 +661,16 @@ const DeskShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
         {light === "lamp" || light === "gas" ? <BankerLamp x={lightX} y={lightY} s={0.9 * u} /> : null}
       </Plane>
       <Plane d={1} cam={cam} cx={cx} cy={H / 2}>
-        <g transform={`translate(${cx} ${docTop + enter * 900 * u}) rotate(${rot + enter * 9}) scale(${u}) translate(${-dw / 2} 0)`}>
-          <DeskDoc d={d} f={f} fs={fs} id={id} w={dw} year={year} />
-        </g>
+        {d ? (
+          <g transform={`translate(${cx} ${docTop + enter * 900 * u}) rotate(${rot + enter * 9}) scale(${u}) translate(${-dw / 2} 0)`}>
+            <DeskDoc d={d} f={f} fs={fs} id={id} w={dw} year={year} />
+          </g>
+        ) : null}
+        {heroShown ? (
+          <g transform={`translate(${cx + 30 * u} ${(d ? docTop + pose.dy * u : (box.y0 + box.y1) / 2 + 40 * u) - heroIn * 1400 * u}) rotate(${pose.rot + heroIn * 12}) scale(${pose.s * u * (d ? 1 : 1.15)})`} filter={`url(#${id}shadow)`}>
+            <Hero kind={o.hero ?? ""} f={f} id={id} />
+          </g>
+        ) : null}
       </Plane>
       {/* foreground, out of focus: the depth that says "a real desk, a real lens" */}
       <Plane d={1.45} cam={cam} cx={cx} cy={H / 2} filter={`url(#${id}near)`}>
@@ -621,6 +835,7 @@ const mix = (a: string, b: string, k: number): string => {
 };
 
 const defaultFigures = (place: string, year: number): ShotFigure[] => {
+  if (place === "works" || place === "hall") return [];
   if (place === "printshop") return [{ who: "worker", x: 0.3, depth: 0.85, act: "work" }];
   if (place === "interior") return [{ who: "man", x: 0.66, depth: 0.9, act: "read", flip: true }];
   if (place === "harbor") return [{ who: "worker", x: 0.2, depth: 0.8, walk: 1 }, { who: year < 1925 ? "man" : "official", x: 0.72, depth: 0.6, act: "stand", flip: true }];
@@ -633,7 +848,7 @@ const defaultFigures = (place: string, year: number): ShotFigure[] => {
 
 const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
   const place = o.place ?? "street";
-  const time = o.time ?? (place === "interior" || place === "printshop" ? "day" : "dusk");
+  const time = o.time ?? (place === "interior" || place === "printshop" || place === "works" || place === "hall" ? "day" : "dusk");
   const weather = o.weather ?? "clear";
   const night = time !== "day";
   const [skyTop, skyLow] = e.sky?.[time] ?? SKY[time];
@@ -653,7 +868,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
         if (p.at !== undefined && fs < t0) return null;
         const walk = p.walk ?? 0;
         const since = p.at !== undefined ? fs - t0 : fs;
-        const x = (p.x ?? 0.5) * W + walk * since * 4.2 * s;
+        const x = (p.x ?? 0.5) * W + walk * since * (p.who === "carriage" ? 11 : 4.2) * s;
         const y = base + (G - base) * dep + 10;
         const appear = p.at !== undefined && walk === 0 ? interpolate(since, [0, 4], [0, 1], clamp) : 1;
         const flip = p.flip ?? walk < 0;
@@ -661,10 +876,12 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
         const lk = { ...look, fill: mix(look.fill, fogCol, haze) };
         return (
           <g key={`${i}${p.who}`} opacity={appear}>
-            <ellipse cx={x} cy={y + 4} rx={70 * s} ry={12 * s} fill="#000" opacity={0.35} />
+            <ellipse cx={x + (p.who === "carriage" ? (flip ? 1 : -1) * 120 * s : 0)} cy={y + 4} rx={(p.who === "carriage" ? 760 : 70) * s} ry={(p.who === "carriage" ? 26 : 12) * s} fill="#000" opacity={0.35} />
             <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
               {p.who === "crowd" ? (
                 <Crowd look={lk} f={fs} seed={`${id}${i}`} walking={walk !== 0} />
+              ) : p.who === "carriage" ? (
+                <Carriage f={fs} fill={lk.fill} rim={lk.rim} night={night} moving={walk !== 0} />
               ) : (
                 <Person who={p.who} look={lk} seed={`${id}${i}`} pose={{ phase: since * 0.34 + i, walking: walk !== 0, act: p.act ?? "stand", f: fs }} />
               )}
@@ -687,6 +904,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
   let fore: React.ReactNode = null;
   let lightX = cx;
   let lightY = base - 400;
+  let own: PlaceDraw | null = null; // a place drawn in places.tsx (works, hall) brings its own light
   const wetGround = weather === "rain";
   if (place === "street" || place === "harbor") {
     back = (
@@ -759,7 +977,15 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
         {wetGround && night ? [W * 0.12, W * 0.88].map((x) => <rect key={x} x={x - 30} y={base + 90} width={60} height={320} fill="#FFD27A" opacity={0.18} filter={`url(#${id}soft)`} />) : null}
       </g>
     );
-    fore = <rect x={W * 0.94} y={-200} width={70} height={H + 400} fill="#0E0E10" />;
+    // a lamp-post right against the lens, out of focus: depth without a flat black band
+    fore = (
+      <g fill="#0E0E10">
+        <rect x={W * 0.95} y={120} width={44} height={H + 400} />
+        <rect x={W * 0.95 - 16} y={H - 520} width={76} height={60} />
+        <path d={`M${W * 0.95 - 40},${120} L${W * 0.95 + 84},${120} L${W * 0.95 + 64},${10} L${W * 0.95 - 20},${10} Z`} />
+        <rect x={W * 0.95 - 30} y={10} width={104} height={110} fill={night ? "#F3C46A" : "#3A3A3C"} opacity={night ? 0.8 : 1} />
+      </g>
+    );
     lightX = W * 0.12;
     lightY = base - 450;
   } else if (place === "harbor") {
@@ -857,6 +1083,9 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
     lightX = night ? W * 0.3 + 150 : winX;
     lightY = night ? G - 400 : base - 580;
     fore = <rect x={-200} y={-200} width={160} height={H + 400} fill="#120C08" />;
+  } else if (place === "works" || place === "hall") {
+    own = (place === "works" ? worksPlace : hallPlace)({ W, base, G, f, fs, id, year, cues: o.cues ?? {}, night, sky: [skyTop, skyLow], labels: o.labels });
+    ({ back, mid, ground, fore, lightX, lightY } = own);
   } else {
     // printshop: brick, high windows with shafts of light, sheets drying on lines, the press and its flywheel
     back = (
@@ -948,7 +1177,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
         {fore}
         {place !== "interior" ? <Weather kind={weather} f={f} W={W} near /> : null}
       </Plane>
-      <LightPool kind={night ? (year < 1925 ? "gas" : "lamp") : "daylight"} x={lightX} y={lightY} W={W} f={f} id={id} warm={e.grade.warm} strength={night ? 1 : 0.7} />
+      <LightPool kind={own ? own.light : night ? (year < 1925 ? "gas" : "lamp") : "daylight"} x={lightX} y={lightY} W={W} f={f} id={id} warm={e.grade.warm} strength={own ? own.strength : night ? 1 : 0.7} />
     </>
   );
 };
@@ -995,7 +1224,7 @@ const pieceHeight = (it: WallItem, w: number): number => {
   return it.kind === "card" ? 260 : 220;
 };
 
-const WallPiece: React.FC<{ it: WallItem; w: number; id: string; seed: string; fs: number; at: number; fixing: "pin" | "tape"; year: number }> = ({ it, w, id, seed, fs, at, fixing, year }) => {
+const WallPiece: React.FC<{ it: WallItem; w: number; id: string; seed: string; fs: number; at: number; fixing: "pin" | "tape"; year: number; pin?: string }> = ({ it, w, id, seed, fs, at, fixing, year, pin }) => {
   let h = 300;
   let body: React.ReactNode = null;
   const marks = new Set((it.mark ?? []).map((m) => m.toLowerCase()));
@@ -1086,7 +1315,7 @@ const WallPiece: React.FC<{ it: WallItem; w: number; id: string; seed: string; f
     h = 260;
     body = (
       <Sheet w={w} h={h} fill="#F2EEE2" id={id} seed={seed} tear="none">
-        <rect x={0} y={0} width={w} height={14} fill={C.red} opacity={0.7} />
+        <rect x={0} y={0} width={w} height={14} fill={tone(it.accent, "red")} opacity={0.7} />
         {[90, 140, 190, 240].map((y) => <line key={y} x1={20} x2={w - 20} y1={y + 10} y2={y + 10} stroke={C.blue} strokeWidth={1.5} opacity={0.35} />)}
         <FitText x={24} y={80} text={it.text ?? ""} size={46} max={w - 48} font={F.head} weight={700} />
         {it.sub ? <FitText x={24} y={140} text={it.sub} size={30} max={w - 48} font={F.doc} fill={C.inkSoft} /> : null}
@@ -1105,8 +1334,8 @@ const WallPiece: React.FC<{ it: WallItem; w: number; id: string; seed: string; f
   return (
     <g transform={`translate(${-w / 2} ${-h / 2})`}>
       <g filter={`url(#${id}shadow)`}>{body}</g>
-      {it.stamp ? <StampMark text={it.stamp} x={w * 0.62} y={h * 0.7} f={fs} at={at + 10} id={id} size={48} /> : null}
-      <Fixing x={w / 2} y={8} kind={fixing} seed={seed} />
+      {it.stamp ? <StampMark text={it.stamp} x={w * 0.62} y={h * 0.7} f={fs} at={it.stampAt ?? at + 10} id={id} size={48} color={it.stampColor ? tone(it.stampColor, "red") : undefined} /> : null}
+      <Fixing x={w / 2} y={8} kind={fixing} seed={seed} color={pin} />
     </g>
   );
 };
@@ -1154,7 +1383,7 @@ const WallShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
           const p = lay[i];
           return (
             <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rot}) scale(${s * u})`} opacity={interpolate(t, [0, 1], [0, 1], clamp)}>
-              <WallPiece it={it} w={p.w} id={id} seed={`${id}i${i}`} fs={fs} at={ats[i]} fixing={fixing} year={year} />
+              <WallPiece it={it} w={p.w} id={id} seed={`${id}i${i}`} fs={fs} at={ats[i]} fixing={fixing} year={year} pin={o.pin ? tone(o.pin, "red") : undefined} />
             </g>
           );
         })}
@@ -1183,8 +1412,10 @@ export const PeriodShot: React.FC<{ o: ShotOverlay; frame: number; step: number;
   const o: ShotOverlay = {
     ...abs,
     doc: abs.doc ? { ...abs.doc, markAt: loc(abs.doc.markAt), strikeAt: loc(abs.doc.strikeAt), signAt: loc(abs.doc.signAt), stampAt: loc(abs.doc.stampAt) } : undefined,
-    items: abs.items?.map((it, i) => ({ ...it, at: loc(it.at) ?? 6 + i * 20 })),
+    items: abs.items?.map((it, i) => ({ ...it, at: loc(it.at) ?? 6 + i * 20, stampAt: loc(it.stampAt) })),
     figures: abs.figures?.map((p) => ({ ...p, at: loc(p.at) })),
+    cues: abs.cues ? Object.fromEntries(Object.entries(abs.cues).map(([k, v]) => [k, v - abs.t0])) : undefined,
+    heroAt: loc(abs.heroAt),
   };
   if (!Shot) throw new Error(`shot type "${o.type}" unknown (${Object.keys(SHOTS).join(", ")})`);
   const f = frame - o.t0;
@@ -1197,7 +1428,7 @@ export const PeriodShot: React.FC<{ o: ShotOverlay; frame: number; step: number;
   const e = currentWorld();
   const cam0 = camAt(f, len, o.move ?? (o.type === "diorama" ? "pan-right" : "push"), id);
   // impacts (stamps) jolt the whole shot
-  const hits = [o.doc?.stampAt, ...(o.items ?? []).filter((it) => it.stamp).map((it) => (it.at ?? 0) + 10)];
+  const hits = [o.doc?.stampAt, ...(o.items ?? []).filter((it) => it.stamp).map((it) => it.stampAt ?? (it.at ?? 0) + 10)];
   let jx = 0;
   let jy = 0;
   for (const h of hits) {
@@ -1205,12 +1436,15 @@ export const PeriodShot: React.FC<{ o: ShotOverlay; frame: number; step: number;
     jx += a;
     jy += b;
   }
+  const [bx, by] = jolt(f, o.cues?.blast, 26); // an explosion shakes the whole shot harder
+  jx += bx;
+  jy += by;
   const cam: Cam = { ...cam0, px: cam0.px - jx, py: cam0.py - jy };
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#120C08" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width={L.w} height={L.h} style={{ display: "block" }}>
         <KitDefs id={id} />
-        <Shot o={o} f={f} fs={fs} len={len} W={W} box={box} id={id} cam={cam} e={e} year={worldYear()} u={Math.min(1.8, (box.y1 - box.y0) / 640)} />
+        <Shot o={o} f={f} fs={fs} len={len} W={W} box={box} id={id} cam={cam} e={e} year={o.year ?? worldYear()} u={Math.min(1.8, (box.y1 - box.y0) / 640)} />
       </svg>
       <Img src={staticFile(`textures/paper_${L.h > L.w ? "v" : "h"}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.28 }} />
     </div>

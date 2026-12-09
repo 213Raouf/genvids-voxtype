@@ -32,8 +32,10 @@ Sons libres d'une scène : `"sfx": [{"name": "tick", "when": "@three"}]`.
    main : `"ambience": "hearth"` ou `{"name": "radio", "vol": 0.06}`, `null` pour aucune.
 3. **Nappe musicale** (`ambient`, ci-dessous) : défaut du monde (`drone` pour la tension et la gravité, `pizz` pour la curiosité).
 L'ancrage dans le monde (3-15 s) doit s'entendre : un diorama avec sa nappe, ou un bureau avec la pièce qui vit.
-Sons d'ambiance de la bibliothèque : pin, typewriter, teletype, press, rain, wind, waves, hearth, radio, hum, cicadas (un
-nouveau son s'ajoute dans `scripts/sfx_library.py`).
+Sons d'ambiance de la bibliothèque : pin, typewriter, teletype, press, rain, wind, waves, hearth, radio, hum, cicadas, hooves
+(fiacre au trot sur les pavés, en boucle) ; sons ponctuels d'époque : applause (salle qui applaudit), whistle (sifflet de
+locomotive à vapeur), fuse (mèche qui grésille) (un nouveau son s'ajoute dans `scripts/sfx_library.py`).
+Un objet héros (`hero` + `heroAt` d'un bureau) tombe avec `thud`.
 
 ## Nappe musicale
 `"ambient": "pizz"` (pizzicato curieux, 100 bpm, ton explicatif à la Vox) ou `"drone"` (grave) ou `null`.

@@ -143,7 +143,16 @@ const LETTER_STYLES: [string, string][] = [
   ["#E9DFC7", "#1F1B16"],
 ];
 
-export const RansomText: React.FC<{ text: string; size: number; seed: string; shown: number; frame: number; t0: number; stepF: number }> = ({ text, size, seed, shown, frame, t0, stepF }) => {
+// a world with strict colour rules picks its letters: ink (charcoal and paper only) or gold (+ gold, for a gilded era)
+const lettersFor = (tones?: string): [string, string][] =>
+  tones === "ink"
+    ? [[C.ink, "#FAF6EC"], ["#FAF6EC", C.ink], ["#FFFFFF", C.ink], ["#E2D9C6", C.ink], [C.inkSoft, "#FAF6EC"]]
+    : tones === "gold"
+      ? [[C.ink, C.gold], [C.gold, C.ink], ["#FAF6EC", C.ink], ["#FFFFFF", C.ink], [C.ink, "#FAF6EC"]]
+      : LETTER_STYLES;
+
+export const RansomText: React.FC<{ text: string; size: number; seed: string; shown: number; frame: number; t0: number; stepF: number; tones?: string }> = ({ text, size, seed, shown, frame, t0, stepF, tones }) => {
+  const styles = lettersFor(tones);
   let k = 0;
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: size * 0.06, flexWrap: "nowrap" }}>
@@ -152,7 +161,7 @@ export const RansomText: React.FC<{ text: string; size: number; seed: string; sh
         const idx = k++;
         if (idx >= shown) return <div key={i} style={{ width: size * 0.62, visibility: "hidden" }} />;
         const r = (n: string) => rand(`${seed}${i}${n}`);
-        const [bg, fg] = LETTER_STYLES[Math.floor(r("c") * LETTER_STYLES.length)];
+        const [bg, fg] = styles[Math.floor(r("c") * styles.length)];
         const font = RANSOM_FONTS[Math.floor(r("f") * RANSOM_FONTS.length)];
         const appear = t0 + idx * stepF;
         const pop = interpolate(frame - appear, [0, 2, 4], [1.6, 0.92, 1], clamp);
@@ -200,7 +209,7 @@ const Ransom: React.FC<{ o: RansomOverlay; c: Ctx }> = ({ o, c }) => {
   const size = o.size ?? 120;
   return (
     <div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%, -50%)" }}>
-      <RansomText text={text} size={size} seed={o.id} shown={shown} frame={c.frame} t0={o.t0} stepF={o.count ? 0 : stepF} />
+      <RansomText text={text} size={size} seed={o.id} shown={shown} frame={c.frame} t0={o.t0} stepF={o.count ? 0 : stepF} tones={o.tones} />
       {o.sub ? (
         <div style={{ textAlign: "center", marginTop: 14, opacity: c.frame >= land ? 1 : 0 }}>
           <span style={{ background: C.card, fontFamily: TYPE, fontWeight: 700, fontSize: 26, letterSpacing: 3, padding: "4px 12px", color: C.ink, boxShadow: "0 3px 6px rgba(0,0,0,0.2)" }}>

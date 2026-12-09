@@ -64,6 +64,11 @@ compilation. La clé `palette` du storyboard passe encore par-dessus.
 Un monde qui reviendra (une série, un thème récurrent) mérite son préréglage dans `worlds.json` ; un élément qui manque au
 dessin (un lieu, un costume, un accessoire, un mur) s'ajoute au moteur (`references/decors-sur-mesure.md`).
 Contrôler sur les planches : le surligneur et le rouge restent lisibles sous l'étalonnage.
+**Un monde aux couleurs réservées** (Nobel : le carmin seulement pour l'explosion de 1864, le tampon d'erreur et le
+soulignement du Figaro ; l'or seulement à partir du testament de 1895) : régler tout ce qui met du rouge par défaut, épingles
+des murs (`pin`), bandeaux des fiches (`accent`), tampons (`stampColor`), soulignements (`markColor`), lettres découpées
+(`tones`). **Un monde qui change avec l'histoire** (l'archive sépia de 1864-1896 qui s'éclaire dans l'or de 1901) : clé
+`grade` de la scène du tournant, puis `{"reset": true}` pour que la fin retrouve le début (boucle).
 Sans `world` : l'ancien style « papier et encre » (épisodes Alger 1830), avec un avertissement `[monde]`. Une palette faite
 main reste possible (« carte marine » d'Alger 1830 : `sea #264653`, `seaLine #3A6073`, `seaInk #B9CFD6`, `ochre #9E2A2B`).
 

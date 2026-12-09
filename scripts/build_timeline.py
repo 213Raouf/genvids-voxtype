@@ -89,7 +89,7 @@ def shot_bed(shot: dict) -> str | None:
     if w == "snow":
         return "wind"
     return {"printshop": "press", "harbor": "waves"}.get(place)
-TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt", "stampAt", "signAt")
+TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt", "stampAt", "signAt", "heroAt")
 
 
 def map_offsets(text: str, chars: list[str]) -> list[int]:
@@ -298,7 +298,7 @@ def main() -> None:
             t0 = -15
         return t0, min(total, max(t1, t0 + 6))
 
-    camera, layers, overlays, out_scenes, beds = [], [], [], [], []
+    camera, layers, overlays, out_scenes, beds, grades = [], [], [], [], [], []
     map_scenes: list[int] = []
     fig_n, place_ids, region_ids = 0, set(sb.get("places", {})), set(sb.get("regions", {}))
     for si, s in enumerate(scenes):
@@ -315,8 +315,13 @@ def main() -> None:
             out.update({"kind": "shot", "id": shot.get("id", f"{s['id']}.shot"), "t0": t0, "t1": t1, "scene": s["id"]})
             out["cues"] = {k: cue(v, si, f"shot.cues.{k}") for k, v in shot.get("cues", {}).items()}
             add_sound(shot.get("sfx"), SHOT_SOUND.get(shot["type"]), max(0, t0), si)
+            if "heroAt" in shot:  # the hero object of a desk lands on a word
+                out["heroAt"] = cue(shot["heroAt"], si, "shot.heroAt")
+                add_sound(None, ("thud", 0.45), out["heroAt"], si)
             if "doc" in shot:
                 doc = dict(shot["doc"])
+                if doc.get("src"):  # a scan of the real document: copied with the episode
+                    doc["src"] = copy_asset(doc["src"])
                 for k, snd in (("markAt", ("marker", 0.35)), ("strikeAt", ("marker", 0.4)), ("signAt", ("pencil", 0.35)), ("stampAt", ("stamp", 0.6))):
                     if k in doc:
                         doc[k] = cue(doc[k], si, f"shot.doc.{k}")
@@ -330,8 +335,10 @@ def main() -> None:
                     if it.get("src"):
                         it["src"] = copy_asset(it["src"])
                     add_sound(it.pop("sfx", None), ("pin", 0.45) if shot.get("surface", "cork") in ("cork", "wood") else ("paper", 0.4), it["at"], si)
+                    if "stampAt" in it:  # the stamp falls on its own word (default: 10 frames after the piece)
+                        it["stampAt"] = cue(it["stampAt"], si, f"shot.items[{n}].stampAt")
                     if it.get("stamp"):
-                        add_sound(None, ("stamp", 0.55), it["at"] + 10, si)
+                        add_sound(None, ("stamp", 0.55), it.get("stampAt", it["at"] + 10), si)
                     items.append(it)
                 out["items"] = items
             if "figures" in shot:
@@ -341,6 +348,15 @@ def main() -> None:
             if amb:
                 name, vol = (amb["name"], amb.get("vol", 0.08)) if isinstance(amb, dict) else (amb, 0.08)
                 beds.append({"src": sfx_path(name), "from": max(0, t0), "to": t1, "vol": vol})
+        if "grade" in s:  # the look changes from this scene: {"when", "dur", "reset": back to the world's, else grade keys}
+            if not world:
+                sys.exit(f"[x] scene {s['id']}: a grade change needs a world")
+            g = dict(s["grade"])
+            when, dur, reset = g.pop("when", 0), int(g.pop("dur", 18)), g.pop("reset", False)
+            unknown = set(g) - set(world["grade"])
+            if unknown:
+                sys.exit(f"[x] scene {s['id']}: grade keys {sorted(unknown)} unknown ({', '.join(world['grade'])})")
+            grades.append({"at": max(0, cue(when, si, "grade when")), "dur": max(0, dur), "grade": dict(world["grade"]) if reset else {**world["grade"], **g}})
         cams = s.get("camera") or []
         for k in cams if isinstance(cams, list) else [cams]:
             key = {kk: vv for kk, vv in k.items() if kk not in ("when", "dur", "sfx")}
@@ -495,6 +511,7 @@ def main() -> None:
         "room": sfx_path(room) if room else None,
         "roomVolume": sb.get("room_volume", esound.get("roomVolume", 0.04)),
         "beds": beds,
+        "grades": sorted(grades, key=lambda k: k["at"]),
         "palette": sb.get("palette"),
         "map": mp,
         "places": sb.get("places", {}),

@@ -1,0 +1,239 @@
+{
+ "topic": "Alfred Nobel: the newspaper that buried the wrong brother, the will, and the fortune smuggled out of Paris",
+ "convicted": false,
+ "lang": "en",
+ "surprise": {
+  "claim": "The fortune that pays for the Nobel Prizes left Paris as railway luggage: the young executor Ragnar Sohlman collected the shares and bonds from the banks by horse and carriage, by his own account with a pistol on his lap, and shipped them to Sweden in crates as registered luggage from the Gare du Nord, before the French authorities or the family could block it.",
+  "sources": [
+   "https://www.nobelprize.org/alfred-nobel/ragnar-sohlman-executor-of-the-will/",
+   "https://blogs.loc.gov/law/2015/12/alfred-nobels-will-a-legal-document-that-might-have-changed-the-world-and-a-mans-legacy/"
+  ]
+ },
+ "bridge": {
+  "claim": "10 December 2026: the Nobel Prizes are handed out for the 125th year since the first ones (10 December 1901), on the anniversary of Nobel's death (130 years), and each prize is raised to 12 million kronor for the anniversary.",
+  "date": "2026-12-10",
+  "sources": [
+   "https://www.nobelprize.org/press-release/the-nobel-prize-is-increased-by-sek-1-million/",
+   "https://www.nobelprize.org/ceremonies/from-the-first-nobel-prize-award-ceremony-1901/"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Le Figaro of 15 April 1888 (section HORS PARIS) reported that 'M. Nobel, inventeur de la dynamite' had died 'hier à Cannes', calling him 'un homme qu'on ne pourra que très difficilement faire passer pour un bienfaiteur de l'humanité'.",
+   "value": "1888; Le Figaro, 15 April 1888; 'a man who can hardly pass for a benefactor of humanity'",
+   "sources": [
+    "https://gallica.bnf.fr/ark:/12148/bpt6k280366k",
+    "https://www.history.com/news/did-a-premature-obituary-inspire-the-nobel-prize"
+   ],
+   "note": "Primary source read on Gallica (OCR of the page, section HORS PARIS). Translation ours: 'a man who can hardly pass for a benefactor of humanity'. Gallica scans are NOT reused in the video (BnF commercial reuse is paid): the clipping is a drawn reconstruction, labelled RECONSTITUTION."
+  },
+  {
+   "claim": "The man who had died was Alfred's elder brother Ludvig Nobel, who died in Cannes on 12 April 1888: the paper confused the two brothers.",
+   "value": "Ludvig Nobel, died Cannes, 12 April 1888",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ludvig_Nobel",
+    "https://www.history.com/news/did-a-premature-obituary-inspire-the-nobel-prize"
+   ]
+  },
+  {
+   "claim": "On 3 September 1864 an explosion at the Nobel family's nitroglycerine works at Heleneborg, Stockholm, killed Alfred's younger brother Emil and several other people; Alfred continued the work.",
+   "value": "1864; Emil",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/immanuel-nobel/",
+    "https://en.wikipedia.org/wiki/Emil_Oskar_Nobel"
+   ],
+   "note": "Script: 'an explosion in the family lab killed his little brother, Emil' (it was the family's experimental works; 'lab' keeps it simple). Toll beyond Emil not said (sources vary: 'several other persons')."
+  },
+  {
+   "claim": "Alfred Nobel patented dynamite in 1867, a safer way to handle nitroglycerine.",
+   "value": "Three years later (1867); dynamite",
+   "sources": [
+    "https://www.nobelprize.org/alfred_nobel/biographical/articles/life-work/",
+    "https://blogs.loc.gov/law/2015/12/alfred-nobels-will-a-legal-document-that-might-have-changed-the-world-and-a-mans-legacy/"
+   ]
+  },
+  {
+   "claim": "Dynamite made Nobel rich: he set up factories and laboratories in about 90 places in more than 20 countries, and held 355 patents at his death.",
+   "value": "over 20 countries; 355 patents",
+   "sources": [
+    "https://www.nobelprize.org/alfred_nobel/biographical/articles/life-work/",
+    "https://www.nobelprize.org/alfred-nobel/list-of-alfred-nobels-patents/"
+   ]
+  },
+  {
+   "claim": "Dynamite was also used in war (Franco-Prussian War, by both sides) and Nobel later worked on weapons technology (ballistite, Bofors).",
+   "value": "context for 'His crime? Explosives.'",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/alfred-nobels-thoughts-about-war-and-peace/"
+   ]
+  },
+  {
+   "claim": "Bertha von Suttner (briefly Nobel's secretary in Paris in 1876) became a leader of the peace movement, wrote 'Lay Down Your Arms' (Die Waffen nieder, 1889) and corresponded with Nobel for years; in January 1893 Nobel wrote to her about a peace prize he hoped to found. She won the Peace Prize in 1905.",
+   "value": "1893; Bertha von Suttner; peace prize",
+   "sources": [
+    "https://www.nobelprize.org/prizes/peace/1905/suttner/biographical/",
+    "https://www.nobelprize.org/alfred-nobel/alfred-nobels-thoughts-about-war-and-peace/"
+   ]
+  },
+  {
+   "claim": "Nobel signed his last will in Paris on 27 November 1895 (Swedish-Norwegian Club).",
+   "value": "1895; Paris; 27 November 1895",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/",
+    "https://blogs.loc.gov/law/2015/12/alfred-nobels-will-a-legal-document-that-might-have-changed-the-world-and-a-mans-legacy/"
+   ]
+  },
+  {
+   "claim": "The will left most of the estate, more than SEK 31 million (about 94 % of his assets), to a fund whose interest pays five prizes (physics, chemistry, physiology or medicine, literature, peace) 'to those who ... shall have conferred the greatest benefit to humankind', regardless of nationality.",
+   "value": "Almost all his fortune, 31 million Swedish kronor; five prizes; 'the greatest benefit to humankind'",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/full-text-of-alfred-nobels-will-2/",
+    "https://en.wikipedia.org/wiki/Nobel_Foundation",
+    "https://www.ebsco.com/research-starters/history/nobel-bequeaths-funds-nobel-prizes"
+   ],
+   "note": "94 % given by Wikipedia (Nobel Foundation), EBSCO and Mondaq; NobelPrize.org says 'most of his estate, more than SEK 31 million'. Script says 'almost all' (not a percentage)."
+  },
+  {
+   "claim": "Alfred Nobel died in San Remo, Italy, on 10 December 1896, about a year after signing the will.",
+   "value": "A year later; Italy; 10 December 1896",
+   "sources": [
+    "https://www.nobelprize.org/ceremonies/from-the-first-nobel-prize-award-ceremony-1901/"
+   ]
+  },
+  {
+   "claim": "The will was contested by relatives; the executors feared the French authorities would claim the money and block its transfer, or that relatives would tie the assets to France with an injunction.",
+   "value": "His family wanted the money. France could block it.",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/ragnar-sohlman-executor-of-the-will/",
+    "https://blogs.loc.gov/law/2015/12/alfred-nobels-will-a-legal-document-that-might-have-changed-the-world-and-a-mans-legacy/"
+   ]
+  },
+  {
+   "claim": "Ragnar Sohlman (1870-1948), a young chemical engineer and Nobel's assistant in San Remo, was named executor with Rudolf Lilljequist; they went round the Paris banks with horse and carriage to collect the shares and bonds, packed them in crates and shipped them to Sweden from the Gare du Nord as registered luggage. By his own account Sohlman guarded the packages with a pistol on his lap.",
+   "value": "Ragnar Sohlman, 26; horse and carriage; pistol on his lap; crates; train; luggage",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/ragnar-sohlman-executor-of-the-will/",
+    "https://blogs.loc.gov/law/2015/12/alfred-nobels-will-a-legal-document-that-might-have-changed-the-world-and-a-mans-legacy/"
+   ],
+   "note": "Born 1870, so 26 in 1896-97. The script names Sohlman only (Lilljequist did the bank rounds with him): a simplification, not an invention; the pistol is attributed ('he said')."
+  },
+  {
+   "claim": "The first Nobel Prizes were awarded on 10 December 1901, five years to the day after Nobel's death: four in Stockholm (Royal Academy of Music) and the Peace Prize in Christiania (Oslo), after negotiations with the French government and the Nobel family. The Stockholm stage carried a white bust of Nobel under a laurel wreath and four obelisks inscribed PHYSICS, CHEMISTRY, MEDICINE, LITERATURE.",
+   "value": "December 10th, 1901; first Nobel Prizes",
+   "sources": [
+    "https://www.nobelprize.org/ceremonies/from-the-first-nobel-prize-award-ceremony-1901/"
+   ]
+  },
+  {
+   "claim": "For the 125th anniversary the Nobel Foundation raised the 2026 prize to SEK 12 million per category (+1 million).",
+   "value": "This year, they turn 125; 12 million kronor",
+   "sources": [
+    "https://www.nobelprize.org/press-release/the-nobel-prize-is-increased-by-sek-1-million/",
+    "https://swedenherald.com/article/nobel-prize-prize-money-to-rise-by-1-million-kronor-to-12-million-in-2026"
+   ]
+  },
+  {
+   "claim": "On-screen patents (NobelPrize.org list, translated from the Nobel Foundation's 1926 memoir): Swedish patent no. 102 of 1867, 'Dynamite or Nobel's gunpowder'; English patents: no. 2507 (1857) gas meter, no. 1345 (1867) dynamite, no. 4179 (1875) blasting gelatine, no. 1471 (1888) smokeless powder (ballistite), no. 020234 (1893) artificial rubber, no. 14000 (1896) war rockets. 355 patents worldwide at his death.",
+   "value": "Patent no. 102, 1867, Dynamite or Nobel's gunpowder; 1857 gas meter; 1875 blasting gelatine; 1888 smokeless powder; 1893 artificial rubber; 1896 war rockets; 355",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/list-of-alfred-nobels-patents/"
+   ]
+  },
+  {
+   "claim": "Bertha von Suttner and Nobel first met in Paris in 1876; she corresponded with him for years (some seventy letters from her, 1891-1896, in the Nobel archive). Nobel informed her of the peace prize in his will, and she wrote: 'Whether I am around then or not does not matter; what we have given, you and I, is going to live on.' The 1893 letter is shown as illegible handwriting: its text is not quoted on screen.",
+   "value": "January 1893 letter (not quoted); peace",
+   "sources": [
+    "https://www.nobelprize.org/alfred-nobel/alfred-nobels-thoughts-about-war-and-peace/",
+    "https://www.nobelprize.org/prizes/peace/1905/suttner/biographical/"
+   ]
+  }
+ ],
+ "contested": [
+  "Did the 1888 obituary make Nobel create the prizes? Popular story, not proven: nothing in his correspondence ties the two, and nobody can show he read it (NobelPrize.org and History.com stay cautious). The script never says the obituary caused the will: it shows the obituary, then Bertha's letters (documented), then the will; the last line ('Maybe the wrong man, too') is an opinion, said as one.",
+  "The famous headline 'Le marchand de la mort est mort' ('The merchant of death is dead') is not in Le Figaro of 15 April 1888 (page read): it seems to come from later biographies (Halasz, 1959). The video quotes the real sentence."
+ ],
+ "dropped": [
+  "'The merchant of death is dead' as a quotation from 1888 (never found in the paper).",
+  "Exact death toll of the 1864 explosion (sources: 'Emil and several other persons'; Wikipedia says five dead).",
+  "Dollar conversions of the prize (vary with the exchange rate): kronor only."
+ ],
+ "places": {
+  "cannes": {
+   "name": "Cannes",
+   "lat": 43.55135,
+   "lon": 7.01275,
+   "src": "GeoNames 3028808 (Open-Meteo geocoding)"
+  },
+  "paris": {
+   "name": "Paris (Gare du Nord)",
+   "lat": 48.85341,
+   "lon": 2.3488,
+   "src": "GeoNames 2988507 (Open-Meteo geocoding)"
+  },
+  "sanremo": {
+   "name": "Sanremo",
+   "lat": 43.81725,
+   "lon": 7.7772,
+   "src": "GeoNames 3167777 (Open-Meteo geocoding)"
+  },
+  "stockholm": {
+   "name": "Stockholm",
+   "lat": 59.32938,
+   "lon": 18.06871,
+   "src": "GeoNames 2673730 (Open-Meteo geocoding)"
+  },
+  "oslo": {
+   "name": "Christiania (Oslo)",
+   "lat": 59.91273,
+   "lon": 10.74609,
+   "src": "GeoNames 3143244 (Open-Meteo geocoding)"
+  }
+ },
+ "images": {
+  "alfred.jpg": {
+   "title": "File:Portrait of Alfred Bernhard Nobel (1833-1896), Chemist (2551039289).jpg",
+   "author": "Gösta Florman (1831-1900) / The Royal Library",
+   "license": "Public domain"
+  },
+  "ludvig.jpg": {
+   "title": "File:Ludvig Nobel.jpg",
+   "author": "unknown",
+   "license": "Public domain"
+  },
+  "bertha.jpg": {
+   "title": "File:Bertha-von-Suttner-1906 (cropped).jpg",
+   "author": "unknown (1906)",
+   "license": "Public domain"
+  },
+  "sohlman.jpg": {
+   "title": "File:Ragnar Sohlman (1870-1948).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Ragnar_Sohlman_(1870-1948).jpg",
+   "author": "unknown, before 1948 (via Svenskt Biografiskt Lexikon)",
+   "license": "Public domain (PD Sweden)",
+   "note": "photo taken years after 1896: the wall card says 'years later'; crop of the 500 px thumbnail"
+  },
+  "will.jpg": {
+   "title": "File:Alfred Nobels will-November 25th, 1895.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Alfred_Nobels_will-November_25th,_1895.jpg",
+   "author": "document: Alfred Nobel (Paris, dated 27 November 1895, despite the file name); photograph: Wikimedia Commons user Prolineserver",
+   "license": "Public domain (PD-Art, public domain mark)",
+   "note": "crop of the left page: last paragraph, 'Paris den 27 November 1895', Nobel's signature and the witnesses"
+  },
+  "alfred_wall.jpg": {
+   "title": "same source as alfred.jpg (tighter crop for the walls)",
+   "author": "Gösta Florman (1831-1900) / The Royal Library",
+   "license": "Public domain"
+  }
+ },
+ "visual_notes": [
+  "World: lead, powder and sepia grain from 1864 to 1896 (gas light, parchment, charcoal ink), then a shift to institutional gold and a clearer, brighter grade from the first prizes (1901) to 2026.",
+  "Colour rules from the brief: carmine #B91C1C only for the 1864 explosion, the stamp on Ludvig (wrong brother) and the underline of the Figaro sentence; Nobel gold #D4AF37 only from the will (1895) onward: the escape route Paris -> Sweden and the final medal.",
+  "Le Figaro, 15 April 1888, page 'HORS PARIS': drawn reconstruction of the column (masthead LE FIGARO, the real French sentence), labelled RECONSTITUTION; no Gallica scan reused.",
+  "1864, Heleneborg (Stockholm): the Nobel works were sheds by the water on Södermalm; drawn as a wooden works by the lake with a carmine blast (no real faces).",
+  "Paris, winter 1896-97: Haussmann street at night, gas lamps, a closed horse-drawn carriage (fiacre) going from bank to bank; the crates leave from the Gare du Nord (Carrier-Belleuse painting, c. 1895, public domain, as an archive piece).",
+  "10 December 1901, Royal Academy of Music, Stockholm (eyewitness Folke Henschen): stage dressed with plants and pine boughs, a white bust of Nobel on an obelisk under a giant laurel wreath with blue-and-gold ribbon, four obelisks PHYSICS, CHEMISTRY, MEDICINE, LITERATURE; drawn reconstruction (bust as a white silhouette, no face).",
+  "The medal at the end is a generic gold medal (laurel and date), NOT the Lindberg design of the real Nobel medal (Erik Lindberg died in 1966: design still protected; the name and medal are Nobel Foundation trademarks).",
+  "Real faces only from public-domain photographs (Alfred, Ludvig, Bertha, Sohlman), credited in the description; the will is the real 1895 document (public domain).",
+  "Map only where space explains: Sanremo (death) -> Paris (the banks) -> the gold route of the crates to Sweden. Natural Earth borders of today are not drawn (1897): coastlines only."
+ ]
+}

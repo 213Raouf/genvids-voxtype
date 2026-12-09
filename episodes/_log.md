@@ -30,3 +30,31 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   sans la voix) ; `pronounce.json` rend les réécritures reproductibles ; transcription Scribe gratuite.
 - Leçons (montage) : une annotation qui finit sur une coupe plein cadre part avec la coupe (plus de fondu par-dessus) ; un
   fond plein cadre est opaque dès sa première image (sinon un éclair de carte).
+
+## 005-nobel-wrong-obituary (long, anglais, 87,7 s, voix locale Qwen3-TTS « ryan »)
+- Angle : le 15 avril 1888, Le Figaro annonce la mort d'Alfred Nobel et le juge (« bienfaiteur de l'humanité » douteux) ; il
+  s'est trompé de frère. Puis Emil tué en 1864, la dynamite, Bertha von Suttner, le testament de Paris (1895), la fortune
+  sortie de France en bagages par Ragnar Sohlman, les premiers prix (1901) et leurs 125 ans (10 décembre 2026).
+- Go/No-Go : GO. Carte sur 3 scènes sur 22 (Sanremo loin de Paris, la France qui peut bloquer, la route Paris → Stockholm) ;
+  le reste en bureau, mur et diorama.
+- Monde composé : plomb et poudre (sépia, bec de gaz, papier peint) de 1864 à 1896, puis l'or institutionnel qui s'allume
+  sur la cérémonie de 1901 (clé `grade` d'une scène, nouvelle) et le retour au sépia pour la boucle. Carmin réservé à
+  l'explosion, au tampon sur Ludvig et au soulignement du Figaro ; or seulement à partir du testament.
+- Voix : Qwen3-TTS 1.7B CustomVoice « ryan » (Apache 2.0), dirigée ligne par ligne (`instruct` dans `delivery.json`),
+  deuxième prise gardée. Il lit ~140 mots/min : tempo x1,25 (maximum) et 87,0 s pour 230 mots.
+- Archives réelles (domaine public, `facts.json`) : portraits d'Alfred, Ludvig, Bertha (1906), Sohlman (plus âgé, d'où
+  « years later ») et la vraie page du testament, avec la date et la signature. Wikimedia renvoyait 429 sur les originaux :
+  les vignettes de largeur standard (500 px, 1280 px) passent.
+- Moteur ajouté : documents `column` (page de quotidien) et `certificate` (titre gravé), document réel (`src`, `crop`,
+  `box`), `markStyle: underline` + `markColor`, `stampColor` / `stampPos`, objets héros (`hero` + `heroAt` : dynamite,
+  revolver, médaille générique, titres), lieux `works` (explosion) et `hall` (cérémonie), fiacre (`carriage`), bureau propre
+  à un plan (`year`, `desk`, `wall`), murs : `pin`, `accent`, `stampAt` ; route `casing`, `travelerAccent` ; ransom `tones` ;
+  icône `moneybag_kr` ; sons hooves, applause, whistle, fuse.
+- Leçons : un objet héros posé hors cadre se voyait avant son mot (caché avant `heroAt`) ; un tampon calé sur le coin
+  débordait d'une feuille étroite (borné à la feuille, `stampPos` pour le poser sur les lignes qu'il dément) ; les
+  sous-titres couvraient les lignes d'une colonne (en-tête resserré) ; épingles rouges sur un monde au carmin réservé
+  (`pin`) ; une caisse en X se lit comme une enveloppe ; une route dorée sur carte pâle a besoin d'une mer plus sombre et
+  d'un liseré ; un mur s'ouvre déjà garni (pièces sans `at`) ; un poteau net en premier plan coupe l'image (flou, au bord) ;
+  un contour de barbe faisait lire le buste comme un casque.
+- Avertissements acceptés : 87,7 s (cible 61-85), 230 mots (155-215), 10 s de bureau d'affilée à 21 s et à 74 s.
+- Pas encore publié (vues, rétention : à remplir).

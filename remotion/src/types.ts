@@ -78,6 +78,8 @@ export type RouteLayer = Life & {
   arrow?: boolean;
   traveler?: string; // icon riding the head of the line ("ship", "letter", "plane")
   travelerSize?: number;
+  travelerAccent?: string; // colour of the traveler's accent (the train's cab...): palette name or CSS
+  casing?: string; // a darker edge under the line (palette name or CSS): a light route on a pale map
   label?: string;
 };
 
@@ -177,6 +179,7 @@ export type RansomOverlay = Life & {
   landAt?: number; // the last letter is down at this frame (numbers: at the end of the spoken number)
   sub?: string; // small caption under it ("CHESTS OF TEA")
   count?: boolean; // digits roll up to the value before landing
+  tones?: "mixed" | "ink" | "gold"; // colours of the cut-out letters (default mixed; ink: black and paper only; gold: + gold)
 };
 export type StampOverlay = Life & { kind: "stamp"; text: string; pos?: [number, number] | string; rot?: number; color?: string; size?: number; impact?: boolean };
 export type PaperOverlay = Life & {
@@ -267,13 +270,18 @@ export type SetOverlay = Life & {
 // ---- period shots (scenes/PeriodShot.tsx): the families of shots that are not the map, built in depth
 // (background with parallax, a lit middle ground, an active foreground). One per storyboard scene ("shot").
 export type ShotDoc = {
-  look?: "letter" | "telegram" | "newspaper" | "ledger" | "report" | "file";
-  paper?: string; // newspaper: the masthead (default "LATE EDITION"; a real title only if the source is that paper)
+  // column: a 19th-century newspaper page set in small type (masthead, date rule, section, body), no photo;
+  // certificate: an engraved share or bond (guilloche border, rosettes, seal)
+  look?: "letter" | "telegram" | "newspaper" | "ledger" | "report" | "file" | "column" | "certificate";
+  paper?: string; // newspaper, column: the masthead (default "LATE EDITION"; a real title only if the source is that paper)
+  section?: string; // column: the section heading under the date rule ("HORS PARIS")
   title?: string;
   head?: string; // small line above the title (place, date)
   lines?: string[];
   mark?: number | number[]; // line(s) swept by the highlighter at markAt
   markAt?: number;
+  markStyle?: "highlight" | "underline"; // the highlighter (default) or a hand-drawn ink underline
+  markColor?: string; // underline colour: palette name or CSS (default "red")
   strike?: number | number[]; // line(s) struck out in red ink at strikeAt
   strikeAt?: number;
   sign?: string;
@@ -281,12 +289,19 @@ export type ShotDoc = {
   stamp?: string;
   stampAt?: number;
   torn?: boolean; // torn edge at the bottom (default true)
-  label?: string | false; // default "RECONSTITUTION"
+  label?: string | false; // default "RECONSTITUTION" (a scan: default "ARCHIVE")
   rot?: number;
+  stampColor?: string; // palette name or CSS (default "red")
+  stampPos?: [number, number]; // where the stamp falls: x, y as fractions of the sheet (default: its lower right corner)
+  src?: string; // a photograph or scan of the real document (episode image, licence in facts.json), shown instead of a drawn one
+  crop?: [number, number, number, number]; // part of the scan shown: x, y, w, h as fractions of the image (default all of it)
+  ratio?: number; // height / width of the part shown (default 1.3)
+  box?: [number, number, number, number]; // scan: x, y, w, h (fractions of the part shown) swept at markAt
+  scribble?: number; // lines of illegible handwriting: a letter shown without quoting its words
 };
 export type PersonKind = "man" | "woman" | "worker" | "soldier" | "official" | "child" | "crowd";
 export type ShotFigure = {
-  who: PersonKind;
+  who: PersonKind | "carriage"; // carriage: a closed horse-drawn cab (fiacre) with its driver, lamps lit at night
   x?: number; // 0-1 across the frame
   depth?: number; // 0 far (small, hazy) - 1 near (big, sharp)
   walk?: number; // -1 walks left, 1 right, 0 stands
@@ -308,6 +323,9 @@ export type WallItem = {
   rot?: number;
   w?: number; // px width
   stamp?: string;
+  stampAt?: number; // the stamp falls on this frame (default: 10 frames after the piece lands)
+  stampColor?: string; // palette name or CSS (default "red")
+  accent?: string; // card: colour of the top band (palette name or CSS, default "red")
   mark?: string[]; // words highlighted in a clipping
 };
 export type ShotOverlay = Life & {
@@ -316,11 +334,20 @@ export type ShotOverlay = Life & {
   move?: "push" | "pull" | "pan-left" | "pan-right" | "rise" | "drift";
   light?: "candle" | "gas" | "lamp" | "fluorescent" | "daylight" | "neon";
   cues?: Record<string, number>;
+  year?: number; // dresses this shot for another year than the world's (a flashback, a ceremony years later)
   // desk
   doc?: ShotDoc;
   props?: string[];
+  hero?: string; // a big object laid on the document, or alone on the desk: dynamite, revolver, medal, shares
+  heroAt?: number; // the hero lands on this frame (default: there from the start)
+  desk?: string; // this shot's desk surface (CSS colour; default the world's)
+  deskTexture?: "wood" | "plain";
+  wall?: "boiserie" | "wallpaper" | "plaster" | "panel" | "cork" | "brick" | "screens" | "concrete";
   // diorama
-  place?: "street" | "interior" | "printshop" | "harbor";
+  // works: a 19th-century works by the water (wooden sheds, barrels, smoke), cue "blast" = the explosion;
+  // hall: a ceremony stage (drapes, a white bust on a pedestal under a laurel wreath, obelisks, plants, audience), cue "applause"
+  place?: "street" | "interior" | "printshop" | "harbor" | "works" | "hall";
+  labels?: string[]; // hall: the words carved on the obelisks
   time?: "day" | "dusk" | "night";
   weather?: "clear" | "rain" | "fog" | "snow";
   figures?: ShotFigure[];
@@ -329,6 +356,7 @@ export type ShotOverlay = Life & {
   surface?: "cork" | "brick" | "plaster" | "wood";
   items?: WallItem[];
   thread?: boolean; // red thread linking the items in order
+  pin?: string; // colour of the pin heads on cork or wood: palette name or CSS (default red)
 };
 export type Overlay =
   | ShotOverlay
@@ -349,6 +377,8 @@ export type Overlay =
 
 export type SceneInfo = { id: string; from: number; dur: number; say: string };
 export type SfxCue = { src: string; at: number; vol?: number };
+// The world's grade changes over the video (a scene's "grade" in the storyboard): from `at` it blends in `dur` frames.
+export type GradeKey = { at: number; dur: number; grade: World["grade"] };
 export type Bed = { src: string; from: number; to: number; vol: number }; // looped ambience under one shot (rain, press...)
 
 export type EpisodeData = {
@@ -368,6 +398,7 @@ export type EpisodeData = {
   room?: string | null; // room tone of the world, looped under the whole video (hearth, press, teletype, hum, cicadas...)
   roomVolume?: number;
   beds?: Bed[];
+  grades?: GradeKey[]; // grade changes (sepia archive -> a bright gold era...), absolute frames
   stutter?: number; // graphics on twos (default 2)
   palette?: Partial<Palette> | null;
   map: MapSpec;

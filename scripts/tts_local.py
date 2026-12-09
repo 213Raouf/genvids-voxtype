@@ -1,9 +1,10 @@
-"""Free open-source voice-over (no ElevenLabs): Kokoro or Chatterbox, run locally on CPU.
+"""Free open-source voice-over (no ElevenLabs): Qwen3-TTS, Kokoro or Chatterbox, run locally on CPU.
 
 Install once per cloud session:  bash scripts/setup_local_tts.sh
 Usage (any python, it re-runs itself inside /opt/tts/env):
   python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael [--speed 1.1] [--target 86]
   python3 scripts/tts_local.py <slug> --engine chatterbox [--ref episodes/<slug>/assets/voice_ref.wav] [--exaggeration 0.6] [--cfg 0.4]
+  python3 scripts/tts_local.py <slug> --engine qwen [--speaker ryan] [--style "..."] [--target 82]
 Writes episodes/<slug>/build/voice.mp3 + words.json + delivery.json, then runs tts.py --import
 (same alignment as the ElevenLabs path).
 
@@ -17,6 +18,13 @@ Kokoro voices (fixed, Apache 2.0): am_michael, am_fenrir, am_onyx, am_puck (US),
 Chatterbox (MIT): timbre copied from --ref (10-20 s, one clean voice the user has the rights to);
 --exaggeration 0.3 = calm, 0.5 = natural, 0.8 = intense. Word timings come from faster-whisper.
 Chatterbox ignores the per-line speed (pauses, gain, pitch and tempo still apply).
+
+Qwen3-TTS (Apache 2.0, Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, its own env /opt/tts/qwen): the expressive storyteller.
+Preset voices (ryan = "dynamic male voice with strong rhythmic drive", aiden, eric, dylan...) steered LINE BY LINE by a
+natural-language instruction: --style (the narrator, every line) + the beat's direction (QWEN_BEATS: hook = urgent
+and gripping, punch = the drop, low and close, figure = numbers announced with energy, close = slow and warm) + an
+optional "instruct" of the line in delivery.json. The per-line speed is said in words ("a touch faster"); pauses,
+gain, pitch and tempo still apply. ~4x real time on 4 CPU cores. Word timings: forced alignment of the known text.
 """
 from __future__ import annotations
 
@@ -31,6 +39,8 @@ import time
 from pathlib import Path
 
 VENV_PY = "/opt/tts/env/bin/python"
+QWEN_PY = "/opt/tts/qwen/bin/python"
+QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 HERE = Path(__file__).resolve().parent
 
 if os.path.realpath(sys.executable) != os.path.realpath(VENV_PY) and os.environ.get("TTS_LOCAL_CHILD") != "1":
@@ -121,6 +131,47 @@ def chatterbox_tts(chunks: list[str], ref: str | None, ex: float, cfg: float):
     return audios, m.sr, None
 
 
+# The narrator (every line) and the direction of each beat (common.BEATS), in words: Qwen3-TTS reads them as acting notes.
+QWEN_STYLE = ("Charismatic, high-energy documentary storyteller, like a top YouTube history narrator: fast-paced and punchy, "
+              "about 170 words per minute, confident and warm, crisp diction, natural American English, makes the listener lean in.")
+QWEN_BEATS = {
+    "hook": "Grab attention: urgent, gripping and intriguing, strong stress on the key words, rising energy.",
+    "setup": "Lively and clear, conversational, keep the story moving.",
+    "context": "Brisk and clear, setting the scene, a touch faster.",
+    "turn": "A new chapter: a fresh, intriguing start, confident, slight emphasis on the first words.",
+    "reveal": "Dramatic reveal: deeper voice, weight on the key words, then keep moving.",
+    "punch": "Short punchline: drop the energy, lower and closer to the mic, let it land.",
+    "breath": "Thoughtful, like a question to the listener.",
+    "list": "Quick, rhythmic enumeration, energetic.",
+    "bridge": "Calm and warm, explaining why it matters.",
+    "figure": "Announce the numbers with energy and clarity, impressed, every number crisp.",
+    "close": "Warm and reflective ending, intimate and lower, the last words lingering.",
+}
+
+
+def qwen_instruct(style: str, d: dict, extra: str | None) -> str:
+    # the beats' default speeds (0.88-0.97) are Kokoro rates: said in words they slowed the whole read, so only clear cases are told
+    pace = " A touch slower." if d["speed"] < 0.86 else " A touch faster." if d["speed"] > 1.03 else ""
+    return " ".join(x for x in (style, QWEN_BEATS.get(d["beat"], ""), extra or "") if x).strip() + pace
+
+
+def qwen_tts(chunks: list[str], instructs: list[str], speaker: str, seed: int):
+    """One generation per line in the Qwen env (one model load), steered by its instruction."""
+    if not Path(QWEN_PY).exists():
+        sys.exit("[x] Qwen3-TTS not installed. Run: bash scripts/setup_local_tts.sh --qwen")
+    with tempfile.TemporaryDirectory() as tmp:
+        job = Path(tmp) / "job.json"
+        job.write_text(json.dumps({"model": QWEN_MODEL, "speaker": speaker, "language": "English",
+                                   "lines": [{"text": c, "instruct": ins, "seed": seed + i} for i, (c, ins) in enumerate(zip(chunks, instructs))]}), encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if k not in ("TTS_LOCAL_CHILD", "PYTHONPATH")}
+        subprocess.run([QWEN_PY, str(HERE / "qwen_tts_worker.py"), str(job)], check=True, env=env)
+        audios, sr = [], 24000
+        for i in range(len(chunks)):
+            x, sr = sf.read(Path(tmp) / f"line_{i:03d}.wav", dtype="float32")
+            audios.append(x if x.ndim == 1 else x.mean(axis=1))
+    return audios, sr, None
+
+
 def whisper_words(path: Path) -> list[dict]:
     from faster_whisper import WhisperModel
 
@@ -172,7 +223,10 @@ def process_chunk(x: np.ndarray, sr: int, gain_db: float, pitch: float, tempo: f
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
-    ap.add_argument("--engine", choices=["kokoro", "chatterbox"], default="kokoro")
+    ap.add_argument("--engine", choices=["kokoro", "chatterbox", "qwen"], default="kokoro")
+    ap.add_argument("--speaker", default="ryan", help="Qwen3-TTS preset voice (ryan, aiden, eric, dylan...)")
+    ap.add_argument("--style", default=QWEN_STYLE, help="Qwen3-TTS: the narrator, said in words (prepended to every line's direction)")
+    ap.add_argument("--seed", type=int, default=7, help="Qwen3-TTS: sampling seed of line 1 (line n uses seed + n - 1): same seed, same take")
     ap.add_argument("--voice", default="am_fenrir", help="Kokoro voice id")
     ap.add_argument("--speed", type=float, default=1.0, help="Kokoro base speed (each line multiplies it by its beat's speed; clamped to 0.8-1.2)")
     ap.add_argument("--ref", help="Chatterbox reference clip (timbre)")
@@ -182,7 +236,7 @@ def main() -> None:
     ap.add_argument("--chunks", choices=["scene", "sentence"], default="scene", help="one chunk per narration line (default, enables per-line delivery via delivery.json) or per sentence (legacy)")
     ap.add_argument("--tempo", type=float, default=1.0, help="pitch-preserving tempo on the speech only (e.g. 1.15); ignored with --target")
     ap.add_argument("--target", type=float, help="total duration in seconds: picks the tempo (1.0-1.25) that gets there, silences untouched")
-    ap.add_argument("--spell", choices=["auto", "yes", "no"], default="auto", help="spell numbers out for the engine (auto: chatterbox only)")
+    ap.add_argument("--spell", choices=["auto", "yes", "no"], default="auto", help="spell numbers out for the engine (auto: chatterbox and qwen)")
     a = ap.parse_args()
 
     ed = ep_dir(a.slug)
@@ -192,10 +246,12 @@ def main() -> None:
         dj = ed / "delivery.json"  # optional: {"lines": {"1": {"beat": "hook", "drop": {"silence": 0.6}}, "6": {"beat": "reveal"}}}
         spec = read_json(dj).get("lines", {}) if dj.exists() else {}
         dl = [delivery_for({"id": f"L{i + 1}", **(spec.get(str(i + 1)) if isinstance(spec.get(str(i + 1)), dict) else {"beat": spec.get(str(i + 1), "setup")})}) for i in range(len(chunks))]
+        notes = [(spec.get(str(i + 1)) or {}).get("instruct") if isinstance(spec.get(str(i + 1)), dict) else None for i in range(len(chunks))]
         ids = [f"L{i + 1}" for i in range(len(chunks))]
     else:
         chunks = sentences(text)
         dl = [{"speed": 1.0, "gain_db": 0.0, "pause_before": 0.0, "pause_after": a.pause, "pitch": 0.0, "beat": "setup"} for _ in chunks]
+        notes = [None for _ in chunks]
         ids = [f"c{i + 1}" for i in range(len(chunks))]
     speeds = [min(SPEED_MAX, max(SPEED_MIN, a.speed * d["speed"])) for d in dl]
     print(f"[>] {a.engine}: {len(text.split())} words in {len(chunks)} chunks")
@@ -205,7 +261,13 @@ def main() -> None:
     else:
         spoken = [spell_numbers(c) for c in chunks] if a.spell in ("auto", "yes") else chunks
         spoken = [pronounce(c, ed) for c in spoken]
-        audios, sr, words_by_chunk = chatterbox_tts(spoken, a.ref, a.exaggeration, a.cfg)
+        if a.engine == "qwen":
+            instructs = [qwen_instruct(a.style, d, n) for d, n in zip(dl, notes)]
+            for k, ins in enumerate(instructs):
+                print(f"     L{k + 1} [{dl[k]['beat']}] {ins[len(a.style):].strip() if ins.startswith(a.style) else ins}")
+            audios, sr, words_by_chunk = qwen_tts(spoken, instructs, a.speaker, a.seed)
+        else:
+            audios, sr, words_by_chunk = chatterbox_tts(spoken, a.ref, a.exaggeration, a.cfg)
 
     # 1) trim the ~0.3 s of padding the engine adds around each line; 2) the gap between two lines is the LONGER of
     # the previous pause_after (default --pause) and the next pause_before; 3) tempo applies to the speech only.
@@ -254,7 +316,7 @@ def main() -> None:
     wav = build / "voice_local.wav"
     sf.write(wav, resample(y, sr, SR_OUT), SR_OUT)
     dur = len(y) / sr
-    if words is None:  # chatterbox: place the KNOWN text on the audio (exact), whisper only as a fallback
+    if words is None:  # chatterbox / qwen: place the KNOWN text on the audio (exact), whisper only as a fallback
         try:
             from align_words import align
 

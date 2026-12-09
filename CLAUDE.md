@@ -46,7 +46,8 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
 - **Rien de nouveau dans les 15 dernières secondes**, la fin boucle sur le début.
 
 ## Outils
-- **Voix : demander A (ElevenLabs via le connecteur, payant) ou B (Kokoro `am_michael`, gratuit, anglais seulement).**
+- **Voix : demander A (ElevenLabs via le connecteur, payant) ou B (locale, gratuite, anglais seulement : Qwen3-TTS `ryan`,
+  conteur expressif dirigé ligne par ligne, ou Kokoro `am_michael`, rapide).**
   A : vérifier d'abord le compte du connecteur et la voix (`account_get_usage`, `creative_list_voices`) ; voix par langue dans
   `.env` (`ELEVENLABS_VOICE_ID_FR` = « rarabe », la voix clonée de l'utilisateur) ; noms difficiles dans
   `episodes/<slug>/pronounce.json` ; `tts.py --print` donne le texte à envoyer et la voix ; silences ajoutés par

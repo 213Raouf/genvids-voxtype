@@ -48,8 +48,8 @@ python scripts\produce.py 000-demo-boston-tea --stills
 Puis `claude` dans le dossier. Le premier rendu télécharge le navigateur de Remotion (une fois) ; le rendu passe par le
 GPU (`REMOTION_GL=angle`, par défaut sur PC). Voix ElevenLabs : le connecteur ElevenLabs de ton compte claude.ai
 (Claude Code le reprend quand tu es connecté avec ce compte ; `/mcp` pour le vérifier), voix par langue dans `.env`. La voix gratuite
-anglaise (Kokoro) s'installe en session cloud Linux (`scripts/setup_local_tts.sh`), pas sur Windows : sur PC, voix
-ElevenLabs ou aperçu muet (`--dry`).
+anglaise (Kokoro, ou Qwen3-TTS avec `--qwen`) s'installe en session cloud Linux (`scripts/setup_local_tts.sh`), pas sur
+Windows : sur PC, voix ElevenLabs ou aperçu muet (`--dry`).
 Prévisualisation interactive : `cd remotion`, `npx remotion studio`, composition « Episode », props `{"slug": "<slug>"}`.
 
 ## 3. claude.ai ou app mobile, sans code

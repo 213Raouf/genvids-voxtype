@@ -31,12 +31,22 @@ fichiers woff2 sous licence OFL dans `public/fonts` + `LICENSES.md`), `sound` (`
 `year` habille les silhouettes, le bois du bureau, les façades, les navires, les vitres et les lampadaires. Après un réglage :
 planches d'un plan `desk` (le surligneur doit rester vif sous l'étalonnage), d'un `diorama` et d'une carte.
 Un nouveau mur (`wall`) : une branche de `WallBack` (fond flou derrière le bureau et l'intérieur), plus l'union `WallKind` de
-`worlds.ts`. Un nouveau son d'ambiance : une boucle dans `build_period` de `scripts/sfx_library.py`.
+`worlds.ts`. Un nouveau son d'ambiance : une boucle dans `build_period` de `scripts/sfx_library.py` (sons de la Belle Époque :
+`build_belle_epoque`, sabots, applaudissements, sifflet de locomotive, mèche).
+Un monde qui change en cours de vidéo (l'archive sépia qui devient l'or d'une cérémonie) ne demande pas de préréglage : la clé
+`grade` d'une scène du storyboard fond l'étalonnage vers un autre (`gradeAt` de `worlds.ts`).
 
-## Ajouter un lieu de diorama, un costume, un accessoire
-- **Lieu** (`place`) : une branche dans `DioramaShot` (`scenes/PeriodShot.tsx`) avec les trois plans (fond dans un `Plane` de
-  faible profondeur et flou, plan intermédiaire, premier plan flou en `d` > 1), ses figurants par défaut (`defaultFigures`),
-  sa nappe par défaut (`shot_bed` de `build_timeline.py`), puis l'union `place` de `ShotOverlay` (`types.ts`).
+## Ajouter un lieu de diorama, un costume, un accessoire, un objet
+- **Lieu** (`place`) : une fonction dans `scenes/places.tsx` (modèles : `works`, l'usine au bord de l'eau avec son explosion ;
+  `hall`, la scène de cérémonie) qui rend ses plans `back`, `mid`, `ground`, `fore` (premier plan flou) et sa lumière, à
+  brancher dans `DioramaShot` (`scenes/PeriodShot.tsx`) ; ses figurants par défaut (`defaultFigures`), sa nappe par défaut
+  (`shot_bed` de `build_timeline.py`), puis l'union `place` de `ShotOverlay` (`types.ts`). Ses gestes se déclenchent sur
+  des mots (`cues` : `blast`, `applause`) ; commentaire de sources en tête du fichier (ce qui est sourcé, ce qui est
+  reconstitué). Les lieux plus anciens (street, interior, printshop, harbor) sont encore dans `PeriodShot.tsx`.
+- **Objet héros d'un bureau** (`hero`) : un composant dans `scenes/heroes.tsx` (dynamite, revolver, medal, shares ; ~600
+  unités de large, centré sur 0,0), branché dans `Hero`, puis sa pose sur le document (`HERO_POSE` de `PeriodShot.tsx` :
+  rotation, échelle, décalage). Un objet réel connu (une médaille, une pièce) se dessine générique, sans copier un modèle protégé.
+- **Véhicule** : `Carriage` (`heroes.tsx`, le fiacre de `who: "carriage"`) sert de modèle à un nouveau figurant roulant.
 - **Costume** (`who`) : `Person` dans `scenes/people.tsx` choisit chapeau, silhouette et objet selon `look.year` ; un nouveau
   rôle s'ajoute à `PersonKind` (`types.ts`). Documenter la tenue d'après une source visuelle (`visual_notes`).
 - **Accessoire de bureau** : une branche de `Prop` (`PeriodShot.tsx`), puis la liste `props` du pack ou du storyboard.

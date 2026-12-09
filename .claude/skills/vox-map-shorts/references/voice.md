@@ -1,6 +1,8 @@
 # Voix
 
-**Toujours demander à l'utilisateur : A (ElevenLabs, payant) ou B (voix locale gratuite).** Choix habituel : B, Kokoro `am_michael`, pour une vidéo en anglais ; A pour une vidéo en français.
+**Toujours demander à l'utilisateur : A (ElevenLabs, payant) ou B (voix locale gratuite).** Choix habituel en anglais : B,
+Qwen3-TTS « ryan » quand le récit doit vivre (conteur énergique, drops, annonces ; épisode Nobel), Kokoro `am_michael` pour un
+aperçu rapide ou un court ; A pour une vidéo en français.
 La voix se fait juste après la validation du script, avant le storyboard (audio d'abord).
 Aperçu sans voix (gratuit, instantané) : `python3 scripts/tts.py <slug> --dry` (voix muette à 175 mots/min, minutage estimé) :
 sert à monter et contrôler le storyboard avant d'avoir la vraie voix ; tout se recale ensuite sur la vraie.
@@ -15,6 +17,23 @@ python3 scripts/tts_local.py <slug> --engine kokoro --voice am_michael --speed 1
   `cdn-lfs-us-1.hf.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `transfer.xethub.hf.co`,
   `us.aws.cdn.hf.co` (l'environnement cloud « genvids » les a ; l'environnement « Default » non).
 - Chatterbox (timbre copié d'un extrait dont l'utilisateur a les droits) : `--engine chatterbox --exaggeration 0.5 --cfg 0.4`.
+
+### B+ : le conteur expressif, Qwen3-TTS (Apache 2.0)
+```bash
+bash scripts/setup_local_tts.sh --qwen      # + son propre env /opt/tts/qwen (~6 Go) et ~4 Go de poids, une fois par session
+python3 scripts/tts_local.py <slug> --engine qwen --speaker ryan --target 82
+```
+- Modèle `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice`, voix toute faite `ryan` (homme, énergique, rythme marqué ; autres : aiden,
+  eric, dylan). Il se dirige **en mots, ligne par ligne** : `--style` (le narrateur, sur toutes les lignes ; défaut : conteur
+  d'histoire charismatique et rapide), plus la direction du rôle de la ligne (`hook` urgent, `punch` = le drop, plus bas et
+  plus près, `figure` = chiffres annoncés avec énergie, `close` lent et chaud), plus une note de jeu propre à la ligne dans
+  `delivery.json` : `"2": {"beat": "punch", "instruct": "Deadpan and amused, a small pause after 'One problem'."}`.
+- Silences, gain et tempo de `delivery.json` s'appliquent comme pour Kokoro ; les mots sont placés par alignement forcé du
+  texte connu (230/230 sur Nobel). `--seed` : même graine, même prise ; une autre graine = une autre prise.
+- Lent sur CPU (~4x le temps réel sur 4 cœurs : ~7 min pour 90 s) et lent à parler : il lit ~140 mots/min, `--target` le
+  pousse jusqu'au tempo maximal x1,25 (hauteur conservée). **Au-delà de ~215 mots, la vidéo dépasse 85 s** (Nobel : 230 mots,
+  87 s au tempo x1,25) : couper des mots dans le script plutôt qu'accélérer.
+- Écouter les lignes de drop et les chiffres avant de monter : c'est là qu'une prise se joue.
 
 ## A : ElevenLabs (connecteur MCP, pas de clé API)
 0. **Vérifier le compte du connecteur avant toute génération** : `account_get_usage` (quota restant) et

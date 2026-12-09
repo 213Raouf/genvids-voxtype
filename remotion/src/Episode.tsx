@@ -3,7 +3,7 @@ import { AbsoluteFill, CalculateMetadataFunction, Sequence, interpolate, staticF
 import { Audio } from "@remotion/media";
 import type { FeatureCollection } from "geojson";
 import { C, EASE, clamp, layoutFor, stepped } from "./theme";
-import { applyWorld, world } from "./worlds";
+import { applyWorld, gradeAt, world } from "./worlds";
 import { WorldGrade } from "./components/WorldGrade";
 import type { EpisodeData, EpisodeProps, Overlay, RegionLayer } from "./types";
 import { buildTrack, makeGeo, screenFor, shiftScreen, viewAt } from "./map/camera";
@@ -109,10 +109,12 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
 };
 
 const Picture: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCollection> }> = ({ data, extra }) => {
+  const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const L = useMemo(() => layoutFor(width, height), [width, height]);
   const hasMap = (data.camera ?? []).length > 0;
-  const grade = data.world ? world().grade : null;
+  // the world's grade, changed over the video by the storyboard's scene "grade" keys (sepia archive -> bright gold era)
+  const grade = data.world ? gradeAt(world().grade, data.grades, frame) : null;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={grade && grade.filter !== "none" ? { filter: grade.filter } : undefined}>

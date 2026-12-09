@@ -1,0 +1,1384 @@
+{
+ "words": [
+  {
+   "text": "In",
+   "type": "word",
+   "start": 0.1,
+   "end": 0.16
+  },
+  {
+   "text": "1888,",
+   "type": "word",
+   "start": 0.24,
+   "end": 1.0
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "text": "French",
+   "type": "word",
+   "start": 1.28,
+   "end": 1.5
+  },
+  {
+   "text": "newspaper",
+   "type": "word",
+   "start": 1.56,
+   "end": 1.94
+  },
+  {
+   "text": "announced",
+   "type": "word",
+   "start": 1.98,
+   "end": 2.3
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 2.32,
+   "end": 2.42
+  },
+  {
+   "text": "death",
+   "type": "word",
+   "start": 2.44,
+   "end": 2.64
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 2.68,
+   "end": 2.74
+  },
+  {
+   "text": "Alfred",
+   "type": "word",
+   "start": 2.88,
+   "end": 3.14
+  },
+  {
+   "text": "Nobel.",
+   "type": "word",
+   "start": 3.18,
+   "end": 3.54
+  },
+  {
+   "text": "One",
+   "type": "word",
+   "start": 4.34,
+   "end": 4.46
+  },
+  {
+   "text": "problem:",
+   "type": "word",
+   "start": 4.5,
+   "end": 4.86
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 5.16,
+   "end": 5.26
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 5.3,
+   "end": 5.42
+  },
+  {
+   "text": "still",
+   "type": "word",
+   "start": 5.48,
+   "end": 5.72
+  },
+  {
+   "text": "alive.",
+   "type": "word",
+   "start": 5.78,
+   "end": 6.12
+  },
+  {
+   "text": "His",
+   "type": "word",
+   "start": 6.64,
+   "end": 6.78
+  },
+  {
+   "text": "brother",
+   "type": "word",
+   "start": 6.82,
+   "end": 7.08
+  },
+  {
+   "text": "Ludvig",
+   "type": "word",
+   "start": 7.14,
+   "end": 7.46
+  },
+  {
+   "text": "had",
+   "type": "word",
+   "start": 7.52,
+   "end": 7.62
+  },
+  {
+   "text": "died.",
+   "type": "word",
+   "start": 7.66,
+   "end": 7.94
+  },
+  {
+   "text": "The",
+   "type": "word",
+   "start": 8.8,
+   "end": 8.9
+  },
+  {
+   "text": "paper",
+   "type": "word",
+   "start": 8.92,
+   "end": 9.18
+  },
+  {
+   "text": "mixed",
+   "type": "word",
+   "start": 9.2,
+   "end": 9.38
+  },
+  {
+   "text": "them",
+   "type": "word",
+   "start": 9.38,
+   "end": 9.48
+  },
+  {
+   "text": "up.",
+   "type": "word",
+   "start": 9.58,
+   "end": 9.66
+  },
+  {
+   "text": "And",
+   "type": "word",
+   "start": 10.12,
+   "end": 10.22
+  },
+  {
+   "text": "it",
+   "type": "word",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "called",
+   "type": "word",
+   "start": 10.34,
+   "end": 10.6
+  },
+  {
+   "text": "Alfred",
+   "type": "word",
+   "start": 10.76,
+   "end": 11.08
+  },
+  {
+   "text": "\"a",
+   "type": "word",
+   "start": 11.3,
+   "end": 11.34
+  },
+  {
+   "text": "man",
+   "type": "word",
+   "start": 11.38,
+   "end": 11.62
+  },
+  {
+   "text": "who",
+   "type": "word",
+   "start": 11.66,
+   "end": 11.76
+  },
+  {
+   "text": "can",
+   "type": "word",
+   "start": 11.78,
+   "end": 11.9
+  },
+  {
+   "text": "hardly",
+   "type": "word",
+   "start": 11.96,
+   "end": 12.3
+  },
+  {
+   "text": "pass",
+   "type": "word",
+   "start": 12.38,
+   "end": 12.68
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 12.72,
+   "end": 12.82
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 12.88,
+   "end": 12.92
+  },
+  {
+   "text": "benefactor",
+   "type": "word",
+   "start": 12.94,
+   "end": 13.5
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 13.54,
+   "end": 13.6
+  },
+  {
+   "text": "humanity.\"",
+   "type": "word",
+   "start": 13.64,
+   "end": 14.16
+  },
+  {
+   "text": "His",
+   "type": "word",
+   "start": 14.54,
+   "end": 14.7
+  },
+  {
+   "text": "crime?",
+   "type": "word",
+   "start": 14.78,
+   "end": 15.14
+  },
+  {
+   "text": "Explosives.",
+   "type": "word",
+   "start": 15.78,
+   "end": 16.66
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 17.22,
+   "end": 17.28
+  },
+  {
+   "text": "1864,",
+   "type": "word",
+   "start": 17.3,
+   "end": 18.02
+  },
+  {
+   "text": "an",
+   "type": "word",
+   "start": 18.08,
+   "end": 18.14
+  },
+  {
+   "text": "explosion",
+   "type": "word",
+   "start": 18.18,
+   "end": 18.76
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 18.78,
+   "end": 18.84
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 18.86,
+   "end": 18.94
+  },
+  {
+   "text": "family",
+   "type": "word",
+   "start": 18.96,
+   "end": 19.2
+  },
+  {
+   "text": "lab",
+   "type": "word",
+   "start": 19.22,
+   "end": 19.42
+  },
+  {
+   "text": "killed",
+   "type": "word",
+   "start": 19.5,
+   "end": 19.76
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 19.76,
+   "end": 19.86
+  },
+  {
+   "text": "little",
+   "type": "word",
+   "start": 19.88,
+   "end": 20.08
+  },
+  {
+   "text": "brother,",
+   "type": "word",
+   "start": 20.08,
+   "end": 20.3
+  },
+  {
+   "text": "Emil.",
+   "type": "word",
+   "start": 20.38,
+   "end": 20.64
+  },
+  {
+   "text": "Three",
+   "type": "word",
+   "start": 21.0,
+   "end": 21.24
+  },
+  {
+   "text": "years",
+   "type": "word",
+   "start": 21.24,
+   "end": 21.4
+  },
+  {
+   "text": "later,",
+   "type": "word",
+   "start": 21.44,
+   "end": 21.72
+  },
+  {
+   "text": "Alfred",
+   "type": "word",
+   "start": 22.14,
+   "end": 22.42
+  },
+  {
+   "text": "patented",
+   "type": "word",
+   "start": 22.46,
+   "end": 22.84
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 22.88,
+   "end": 22.92
+  },
+  {
+   "text": "safer",
+   "type": "word",
+   "start": 22.98,
+   "end": 23.26
+  },
+  {
+   "text": "explosive:",
+   "type": "word",
+   "start": 23.28,
+   "end": 23.8
+  },
+  {
+   "text": "dynamite.",
+   "type": "word",
+   "start": 24.16,
+   "end": 24.64
+  },
+  {
+   "text": "It",
+   "type": "word",
+   "start": 25.0,
+   "end": 25.08
+  },
+  {
+   "text": "made",
+   "type": "word",
+   "start": 25.18,
+   "end": 25.4
+  },
+  {
+   "text": "him",
+   "type": "word",
+   "start": 25.42,
+   "end": 25.56
+  },
+  {
+   "text": "rich:",
+   "type": "word",
+   "start": 25.72,
+   "end": 26.0
+  },
+  {
+   "text": "companies",
+   "type": "word",
+   "start": 26.32,
+   "end": 26.7
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 26.76,
+   "end": 26.82
+  },
+  {
+   "text": "over",
+   "type": "word",
+   "start": 26.92,
+   "end": 27.12
+  },
+  {
+   "text": "20",
+   "type": "word",
+   "start": 27.2,
+   "end": 27.46
+  },
+  {
+   "text": "countries,",
+   "type": "word",
+   "start": 27.5,
+   "end": 27.9
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 28.14,
+   "end": 28.24
+  },
+  {
+   "text": "355",
+   "type": "word",
+   "start": 28.34,
+   "end": 29.84
+  },
+  {
+   "text": "patents.",
+   "type": "word",
+   "start": 29.9,
+   "end": 30.28
+  },
+  {
+   "text": "But",
+   "type": "word",
+   "start": 30.76,
+   "end": 30.98
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 31.2,
+   "end": 31.34
+  },
+  {
+   "text": "friend",
+   "type": "word",
+   "start": 31.4,
+   "end": 31.6
+  },
+  {
+   "text": "Bertha",
+   "type": "word",
+   "start": 31.66,
+   "end": 31.92
+  },
+  {
+   "text": "von",
+   "type": "word",
+   "start": 31.94,
+   "end": 32.1
+  },
+  {
+   "text": "Suttner",
+   "type": "word",
+   "start": 32.14,
+   "end": 32.42
+  },
+  {
+   "text": "fought",
+   "type": "word",
+   "start": 32.56,
+   "end": 32.78
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 32.78,
+   "end": 32.9
+  },
+  {
+   "text": "one",
+   "type": "word",
+   "start": 32.98,
+   "end": 33.1
+  },
+  {
+   "text": "thing:",
+   "type": "word",
+   "start": 33.12,
+   "end": 33.32
+  },
+  {
+   "text": "peace.",
+   "type": "word",
+   "start": 33.6,
+   "end": 33.92
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 34.4,
+   "end": 34.46
+  },
+  {
+   "text": "1893,",
+   "type": "word",
+   "start": 34.52,
+   "end": 35.24
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 35.46,
+   "end": 35.56
+  },
+  {
+   "text": "told",
+   "type": "word",
+   "start": 35.62,
+   "end": 35.78
+  },
+  {
+   "text": "her",
+   "type": "word",
+   "start": 35.8,
+   "end": 35.9
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 35.96,
+   "end": 36.06
+  },
+  {
+   "text": "wanted",
+   "type": "word",
+   "start": 36.1,
+   "end": 36.3
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 36.32,
+   "end": 36.38
+  },
+  {
+   "text": "fund",
+   "type": "word",
+   "start": 36.42,
+   "end": 36.6
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 36.62,
+   "end": 36.66
+  },
+  {
+   "text": "peace",
+   "type": "word",
+   "start": 36.68,
+   "end": 36.88
+  },
+  {
+   "text": "prize.",
+   "type": "word",
+   "start": 36.9,
+   "end": 37.22
+  },
+  {
+   "text": "In",
+   "type": "word",
+   "start": 37.9,
+   "end": 37.98
+  },
+  {
+   "text": "1895,",
+   "type": "word",
+   "start": 38.14,
+   "end": 39.4
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 39.78,
+   "end": 39.86
+  },
+  {
+   "text": "Paris,",
+   "type": "word",
+   "start": 40.02,
+   "end": 40.5
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 40.74,
+   "end": 40.86
+  },
+  {
+   "text": "signed",
+   "type": "word",
+   "start": 41.04,
+   "end": 41.42
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 41.48,
+   "end": 41.7
+  },
+  {
+   "text": "will.",
+   "type": "word",
+   "start": 41.8,
+   "end": 42.12
+  },
+  {
+   "text": "Almost",
+   "type": "word",
+   "start": 42.58,
+   "end": 42.9
+  },
+  {
+   "text": "all",
+   "type": "word",
+   "start": 43.02,
+   "end": 43.16
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 43.2,
+   "end": 43.32
+  },
+  {
+   "text": "fortune,",
+   "type": "word",
+   "start": 43.38,
+   "end": 43.76
+  },
+  {
+   "text": "31",
+   "type": "word",
+   "start": 43.98,
+   "end": 44.44
+  },
+  {
+   "text": "million",
+   "type": "word",
+   "start": 44.5,
+   "end": 44.84
+  },
+  {
+   "text": "Swedish",
+   "type": "word",
+   "start": 44.92,
+   "end": 45.22
+  },
+  {
+   "text": "kronor,",
+   "type": "word",
+   "start": 45.24,
+   "end": 45.58
+  },
+  {
+   "text": "would",
+   "type": "word",
+   "start": 45.8,
+   "end": 45.98
+  },
+  {
+   "text": "pay",
+   "type": "word",
+   "start": 46.0,
+   "end": 46.22
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 46.28,
+   "end": 46.4
+  },
+  {
+   "text": "five",
+   "type": "word",
+   "start": 46.48,
+   "end": 46.74
+  },
+  {
+   "text": "prizes,",
+   "type": "word",
+   "start": 46.8,
+   "end": 47.24
+  },
+  {
+   "text": "for",
+   "type": "word",
+   "start": 47.74,
+   "end": 47.88
+  },
+  {
+   "text": "\"the",
+   "type": "word",
+   "start": 47.9,
+   "end": 48.0
+  },
+  {
+   "text": "greatest",
+   "type": "word",
+   "start": 48.06,
+   "end": 48.46
+  },
+  {
+   "text": "benefit",
+   "type": "word",
+   "start": 48.54,
+   "end": 48.96
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 49.02,
+   "end": 49.1
+  },
+  {
+   "text": "humankind.\"",
+   "type": "word",
+   "start": 49.16,
+   "end": 49.8
+  },
+  {
+   "text": "A",
+   "type": "word",
+   "start": 50.44,
+   "end": 50.48
+  },
+  {
+   "text": "year",
+   "type": "word",
+   "start": 50.52,
+   "end": 50.68
+  },
+  {
+   "text": "later,",
+   "type": "word",
+   "start": 50.72,
+   "end": 50.98
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 51.2,
+   "end": 51.3
+  },
+  {
+   "text": "died",
+   "type": "word",
+   "start": 51.38,
+   "end": 51.7
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 51.8,
+   "end": 51.86
+  },
+  {
+   "text": "Italy.",
+   "type": "word",
+   "start": 52.0,
+   "end": 52.3
+  },
+  {
+   "text": "And",
+   "type": "word",
+   "start": 52.7,
+   "end": 52.82
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 52.84,
+   "end": 52.94
+  },
+  {
+   "text": "fight",
+   "type": "word",
+   "start": 52.96,
+   "end": 53.16
+  },
+  {
+   "text": "began.",
+   "type": "word",
+   "start": 53.2,
+   "end": 53.54
+  },
+  {
+   "text": "His",
+   "type": "word",
+   "start": 54.2,
+   "end": 54.36
+  },
+  {
+   "text": "family",
+   "type": "word",
+   "start": 54.46,
+   "end": 54.88
+  },
+  {
+   "text": "wanted",
+   "type": "word",
+   "start": 54.9,
+   "end": 55.16
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 55.18,
+   "end": 55.28
+  },
+  {
+   "text": "money.",
+   "type": "word",
+   "start": 55.36,
+   "end": 55.64
+  },
+  {
+   "text": "France",
+   "type": "word",
+   "start": 55.98,
+   "end": 56.3
+  },
+  {
+   "text": "could",
+   "type": "word",
+   "start": 56.36,
+   "end": 56.58
+  },
+  {
+   "text": "block",
+   "type": "word",
+   "start": 56.64,
+   "end": 56.94
+  },
+  {
+   "text": "it.",
+   "type": "word",
+   "start": 57.04,
+   "end": 57.1
+  },
+  {
+   "text": "So",
+   "type": "word",
+   "start": 57.64,
+   "end": 57.76
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 57.8,
+   "end": 57.9
+  },
+  {
+   "text": "assistant,",
+   "type": "word",
+   "start": 57.94,
+   "end": 58.3
+  },
+  {
+   "text": "Ragnar",
+   "type": "word",
+   "start": 58.36,
+   "end": 58.74
+  },
+  {
+   "text": "Sohlman,",
+   "type": "word",
+   "start": 58.8,
+   "end": 59.16
+  },
+  {
+   "text": "26,",
+   "type": "word",
+   "start": 59.26,
+   "end": 59.72
+  },
+  {
+   "text": "went",
+   "type": "word",
+   "start": 60.02,
+   "end": 60.18
+  },
+  {
+   "text": "round",
+   "type": "word",
+   "start": 60.2,
+   "end": 60.36
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 60.38,
+   "end": 60.46
+  },
+  {
+   "text": "Paris",
+   "type": "word",
+   "start": 60.48,
+   "end": 60.76
+  },
+  {
+   "text": "banks",
+   "type": "word",
+   "start": 60.8,
+   "end": 61.04
+  },
+  {
+   "text": "by",
+   "type": "word",
+   "start": 61.06,
+   "end": 61.16
+  },
+  {
+   "text": "horse",
+   "type": "word",
+   "start": 61.22,
+   "end": 61.42
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 61.44,
+   "end": 61.52
+  },
+  {
+   "text": "carriage.",
+   "type": "word",
+   "start": 61.54,
+   "end": 61.88
+  },
+  {
+   "text": "He",
+   "type": "word",
+   "start": 62.3,
+   "end": 62.38
+  },
+  {
+   "text": "guarded",
+   "type": "word",
+   "start": 62.42,
+   "end": 62.68
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 62.7,
+   "end": 62.78
+  },
+  {
+   "text": "shares",
+   "type": "word",
+   "start": 62.8,
+   "end": 63.04
+  },
+  {
+   "text": "with",
+   "type": "word",
+   "start": 63.04,
+   "end": 63.14
+  },
+  {
+   "text": "a",
+   "type": "word",
+   "start": 63.18,
+   "end": 63.22
+  },
+  {
+   "text": "pistol",
+   "type": "word",
+   "start": 63.24,
+   "end": 63.5
+  },
+  {
+   "text": "on",
+   "type": "word",
+   "start": 63.56,
+   "end": 63.62
+  },
+  {
+   "text": "his",
+   "type": "word",
+   "start": 63.66,
+   "end": 63.76
+  },
+  {
+   "text": "lap,",
+   "type": "word",
+   "start": 63.78,
+   "end": 63.98
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 64.24,
+   "end": 64.34
+  },
+  {
+   "text": "said,",
+   "type": "word",
+   "start": 64.44,
+   "end": 64.66
+  },
+  {
+   "text": "packed",
+   "type": "word",
+   "start": 65.04,
+   "end": 65.32
+  },
+  {
+   "text": "them",
+   "type": "word",
+   "start": 65.34,
+   "end": 65.44
+  },
+  {
+   "text": "in",
+   "type": "word",
+   "start": 65.46,
+   "end": 65.52
+  },
+  {
+   "text": "crates,",
+   "type": "word",
+   "start": 65.6,
+   "end": 65.98
+  },
+  {
+   "text": "and",
+   "type": "word",
+   "start": 66.24,
+   "end": 66.34
+  },
+  {
+   "text": "sent",
+   "type": "word",
+   "start": 66.38,
+   "end": 66.56
+  },
+  {
+   "text": "them",
+   "type": "word",
+   "start": 66.58,
+   "end": 66.68
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 66.7,
+   "end": 66.78
+  },
+  {
+   "text": "Sweden",
+   "type": "word",
+   "start": 66.8,
+   "end": 67.12
+  },
+  {
+   "text": "by",
+   "type": "word",
+   "start": 67.16,
+   "end": 67.28
+  },
+  {
+   "text": "train,",
+   "type": "word",
+   "start": 67.34,
+   "end": 67.62
+  },
+  {
+   "text": "as",
+   "type": "word",
+   "start": 67.78,
+   "end": 67.86
+  },
+  {
+   "text": "luggage.",
+   "type": "word",
+   "start": 67.94,
+   "end": 68.3
+  },
+  {
+   "text": "On",
+   "type": "word",
+   "start": 69.16,
+   "end": 69.24
+  },
+  {
+   "text": "December",
+   "type": "word",
+   "start": 69.3,
+   "end": 69.78
+  },
+  {
+   "text": "10th,",
+   "type": "word",
+   "start": 69.88,
+   "end": 70.2
+  },
+  {
+   "text": "1901,",
+   "type": "word",
+   "start": 70.36,
+   "end": 71.08
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 71.6,
+   "end": 71.7
+  },
+  {
+   "text": "first",
+   "type": "word",
+   "start": 71.8,
+   "end": 72.04
+  },
+  {
+   "text": "Nobel",
+   "type": "word",
+   "start": 72.1,
+   "end": 72.4
+  },
+  {
+   "text": "Prizes",
+   "type": "word",
+   "start": 72.42,
+   "end": 72.76
+  },
+  {
+   "text": "were",
+   "type": "word",
+   "start": 72.78,
+   "end": 72.94
+  },
+  {
+   "text": "handed",
+   "type": "word",
+   "start": 72.98,
+   "end": 73.26
+  },
+  {
+   "text": "out.",
+   "type": "word",
+   "start": 73.34,
+   "end": 73.44
+  },
+  {
+   "text": "This",
+   "type": "word",
+   "start": 73.88,
+   "end": 74.12
+  },
+  {
+   "text": "year,",
+   "type": "word",
+   "start": 74.2,
+   "end": 74.4
+  },
+  {
+   "text": "they",
+   "type": "word",
+   "start": 74.7,
+   "end": 74.86
+  },
+  {
+   "text": "turn",
+   "type": "word",
+   "start": 74.94,
+   "end": 75.2
+  },
+  {
+   "text": "125.",
+   "type": "word",
+   "start": 75.66,
+   "end": 77.38
+  },
+  {
+   "text": "Each",
+   "type": "word",
+   "start": 78.1,
+   "end": 78.3
+  },
+  {
+   "text": "prize:",
+   "type": "word",
+   "start": 78.42,
+   "end": 78.94
+  },
+  {
+   "text": "12",
+   "type": "word",
+   "start": 79.44,
+   "end": 79.92
+  },
+  {
+   "text": "million",
+   "type": "word",
+   "start": 80.02,
+   "end": 80.42
+  },
+  {
+   "text": "kronor.",
+   "type": "word",
+   "start": 80.52,
+   "end": 80.96
+  },
+  {
+   "text": "A",
+   "type": "word",
+   "start": 81.6,
+   "end": 81.64
+  },
+  {
+   "text": "newspaper",
+   "type": "word",
+   "start": 81.7,
+   "end": 82.16
+  },
+  {
+   "text": "once",
+   "type": "word",
+   "start": 82.26,
+   "end": 82.4
+  },
+  {
+   "text": "said",
+   "type": "word",
+   "start": 82.44,
+   "end": 82.62
+  },
+  {
+   "text": "he",
+   "type": "word",
+   "start": 82.66,
+   "end": 82.74
+  },
+  {
+   "text": "was",
+   "type": "word",
+   "start": 82.78,
+   "end": 82.9
+  },
+  {
+   "text": "no",
+   "type": "word",
+   "start": 82.94,
+   "end": 83.06
+  },
+  {
+   "text": "benefactor",
+   "type": "word",
+   "start": 83.14,
+   "end": 83.66
+  },
+  {
+   "text": "of",
+   "type": "word",
+   "start": 83.68,
+   "end": 83.74
+  },
+  {
+   "text": "humanity.",
+   "type": "word",
+   "start": 83.76,
+   "end": 84.22
+  },
+  {
+   "text": "It",
+   "type": "word",
+   "start": 84.86,
+   "end": 84.92
+  },
+  {
+   "text": "had",
+   "type": "word",
+   "start": 84.98,
+   "end": 85.12
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 85.14,
+   "end": 85.24
+  },
+  {
+   "text": "wrong",
+   "type": "word",
+   "start": 85.24,
+   "end": 85.44
+  },
+  {
+   "text": "brother.",
+   "type": "word",
+   "start": 85.48,
+   "end": 85.78
+  },
+  {
+   "text": "Maybe",
+   "type": "word",
+   "start": 85.96,
+   "end": 86.18
+  },
+  {
+   "text": "the",
+   "type": "word",
+   "start": 86.2,
+   "end": 86.3
+  },
+  {
+   "text": "wrong",
+   "type": "word",
+   "start": 86.32,
+   "end": 86.5
+  },
+  {
+   "text": "man,",
+   "type": "word",
+   "start": 86.54,
+   "end": 86.72
+  },
+  {
+   "text": "too.",
+   "type": "word",
+   "start": 86.76,
+   "end": 87.04
+  }
+ ]
+}

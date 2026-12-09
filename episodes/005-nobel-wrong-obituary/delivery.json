@@ -1,0 +1,28 @@
+{
+  "lang": "en",
+  "_note": "beat = role of the line (common.BEATS: pauses, gain, pace); instruct = extra acting note for Qwen3-TTS (tts_local.py --engine qwen)",
+  "lines": {
+    "1": {"beat": "hook", "drop": {"silence": 0.6}, "instruct": "Like breaking news from 1888: punchy, intriguing, build up to the name Alfred Nobel."},
+    "2": {"beat": "punch", "pause_after": 0.45, "instruct": "Deadpan and amused, a half-smile, a small pause after 'One problem'."},
+    "3": {"beat": "setup", "instruct": "Matter-of-fact, quick, a hint of irony on 'mixed them up'."},
+    "4": {"beat": "reveal", "instruct": "Read the quote cold and cutting, like reading an insult out loud."},
+    "5": {"beat": "punch", "instruct": "Ask the question, then answer in one hard word."},
+    "6": {"beat": "turn", "delivery": {"pause_before": 0.35}, "instruct": "Grave and somber: a tragedy, lower and heavier on 'killed his little brother, Emil'."},
+    "7": {"beat": "setup", "instruct": "Determined, picking up the pace, land on 'dynamite' with pride."},
+    "8": {"beat": "figure", "instruct": "Impressed and energetic: success, money, numbers stated crisply."},
+    "9": {"beat": "turn", "delivery": {"pause_before": 0.45}, "instruct": "Start of a new chapter: softer and warmer, a gentle twist, land on 'peace'."},
+    "10": {"beat": "setup", "instruct": "Intimate, like revealing a secret letter."},
+    "11": {"beat": "turn", "delivery": {"pause_before": 0.45}, "instruct": "Solemn and important: a turning point, every word matters."},
+    "12": {"beat": "figure", "instruct": "Big announcement with energy and awe: the number is huge."},
+    "13": {"beat": "punch", "pause_after": 0.5, "instruct": "Warm and proud, reading the noble words of the will."},
+    "14": {"beat": "turn", "drop": {"silence": 0.5}, "instruct": "Quiet on 'he died in Italy', then ominous and tense on 'And the fight began'."},
+    "15": {"beat": "setup", "instruct": "Tense and urgent, like a thriller: stakes rising."},
+    "16": {"beat": "reveal", "delivery": {"speed": 1.04}, "instruct": "Heist-movie energy: fast, exciting, a young man racing against time."},
+    "17": {"beat": "setup", "instruct": "Hushed and suspenseful, close to the mic, a hint of a smile on 'he said'."},
+    "18": {"beat": "punch", "pause_after": 0.6, "instruct": "Playful disbelief on 'as luggage': the punchline of the heist."},
+    "19": {"beat": "reveal", "delivery": {"pause_before": 0.4}, "instruct": "Triumphant and bright, like a grand ceremony opening."},
+    "20": {"beat": "figure", "instruct": "Energetic modern announcement, upbeat, numbers crisp and proud."},
+    "21": {"beat": "close", "instruct": "Reflective, bringing back the beginning."},
+    "22": {"beat": "close", "instruct": "Quiet and knowing, a pause after 'brother', the last words almost whispered."}
+  }
+}
