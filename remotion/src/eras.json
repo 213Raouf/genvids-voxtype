@@ -1,0 +1,58 @@
+{
+  "_doc": "Era packs: one per episode (storyboard \"era\"). Read by remotion/src/eras.ts (look) and scripts/build_timeline.py (sound, stutter). Fonts are roles: head = FIG headlines and shot titles, tag = FIG tag and dates, doc = documents, display = letterpress / headlines, hand = handwriting. stutter 2.5 = graphics at 12 images/s over a 30 fps camera.",
+  "1860s-parchment": {
+    "label": "XIXe : parchemin, encre sépia, bougie",
+    "palette": {"paper": "#EADBBE", "card": "#F2E6CB", "land": "#F1E6CF", "sea": "#DCCDAE", "ink": "#2A1D12", "inkSoft": "#6A5440", "ochre": "#B8862E", "red": "#8E2A1E", "blue": "#2F4766", "green": "#56683A", "marker": "#EAC54F", "gold": "#B8924A"},
+    "grade": {"filter": "sepia(0.32) saturate(0.78) contrast(1.04)", "tint": "#C08A4A", "tintBlend": "soft-light", "tintOpacity": 0.28, "grain": 0.5, "flicker": 0.025, "scratches": 0, "dust": 0.35, "vignette": 0.5, "warm": 0.18},
+    "light": "candle",
+    "wall": "boiserie",
+    "props": ["inkwell", "quill", "watch", "spectacles"],
+    "fonts": {"head": "'IM Fell English', 'Libre Caslon Text', serif", "tag": "'Old Standard TT', 'Libre Caslon Text', serif", "doc": "'IM Fell English', serif", "display": "'Abril Fatface', Georgia, serif", "hand": "'IM Fell English', serif"},
+    "sound": {"ambient": "pizz", "room": "hearth", "roomVolume": 0.05, "foley": {}},
+    "stutter": 2.5
+  },
+  "1900s-newsprint": {
+    "label": "1900 : papier journal, gravure tramée, bec de gaz",
+    "palette": {"paper": "#E6E0CE", "card": "#EEE9D9", "land": "#EFEADB", "sea": "#D9D3C0", "ink": "#161514", "inkSoft": "#55514A", "ochre": "#B9923A", "red": "#A82E25", "blue": "#33475E", "green": "#4D6643", "marker": "#F0D04A", "gold": "#B99A55"},
+    "grade": {"filter": "sepia(0.18) saturate(0.7) contrast(1.08)", "tint": "#B89A6A", "tintBlend": "soft-light", "tintOpacity": 0.22, "grain": 0.55, "flicker": 0.03, "scratches": 0.2, "dust": 0.3, "vignette": 0.45, "warm": 0.12},
+    "light": "gas",
+    "wall": "wallpaper",
+    "props": ["inkwell", "pen", "watch", "telegram"],
+    "fonts": {"head": "'Old Standard TT', 'Libre Caslon Text', serif", "tag": "'Courier Prime', monospace", "doc": "'Old Standard TT', serif", "display": "'Abril Fatface', Georgia, serif", "hand": "'IM Fell English', serif"},
+    "sound": {"ambient": "pizz", "room": "press", "roomVolume": 0.04, "foley": {}},
+    "stutter": 2.5
+  },
+  "1940s-wartime": {
+    "label": "1940 : grain 16 mm, bleu acier, pochoir, téléscripteur",
+    "palette": {"paper": "#DAD5C7", "card": "#E6E1D3", "land": "#E3DED0", "sea": "#A7B2B6", "ink": "#1A1D21", "inkSoft": "#4C5258", "ochre": "#8C7B3C", "red": "#A3271F", "blue": "#3E5466", "green": "#566246", "marker": "#F2C62E", "gold": "#A88F55", "seaLine": "#3E4A52", "seaInk": "#2A3036"},
+    "grade": {"filter": "saturate(0.64) contrast(1.12) brightness(0.98)", "tint": "#4A6378", "tintBlend": "soft-light", "tintOpacity": 0.26, "grain": 0.75, "flicker": 0.05, "scratches": 0.6, "dust": 0.5, "vignette": 0.6, "warm": 0},
+    "light": "lamp",
+    "wall": "plaster",
+    "props": ["typewriter", "telegram", "cigarette", "watch"],
+    "fonts": {"head": "'Saira Stencil One', 'Anton', sans-serif", "tag": "'Special Elite', 'Courier Prime', monospace", "doc": "'Special Elite', 'Courier Prime', monospace", "display": "'Saira Stencil One', 'Anton', sans-serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "drone", "room": "teletype", "roomVolume": 0.035, "foley": {"fig": "typewriter", "paper": "typewriter"}},
+    "stutter": 2.5
+  },
+  "1960s-space-age": {
+    "label": "1960 : Kodachrome chaud, moutarde et sarcelle, Futura",
+    "palette": {"paper": "#F0E8D6", "card": "#F6F0E2", "land": "#F3ECDC", "sea": "#CFDCD6", "ink": "#22252B", "inkSoft": "#5A5E66", "ochre": "#E0A32E", "red": "#D4472B", "blue": "#2A6F97", "green": "#6A8F3A", "marker": "#F2D14B", "gold": "#C99A3E"},
+    "grade": {"filter": "saturate(0.88) contrast(1.06) sepia(0.12)", "tint": "#F2B36B", "tintBlend": "soft-light", "tintOpacity": 0.2, "grain": 0.42, "flicker": 0.015, "scratches": 0.1, "dust": 0.2, "vignette": 0.4, "warm": 0.1},
+    "light": "fluorescent",
+    "wall": "panel",
+    "props": ["phone", "reel", "pen", "coffee"],
+    "fonts": {"head": "Jost, 'Inter', sans-serif", "tag": "'Courier Prime', monospace", "doc": "'Courier Prime', monospace", "display": "'Bebas Neue', Impact, sans-serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "pizz", "room": "radio", "roomVolume": 0.03, "foley": {}},
+    "stutter": 2
+  },
+  "modern-dossier": {
+    "label": "Aujourd'hui : dossier d'enquête, papier blanc, surligneur",
+    "palette": {"paper": "#EFEDE7", "card": "#F7F6F2", "land": "#F4F2EC", "sea": "#DCDDD8", "ink": "#121212", "inkSoft": "#55565A", "ochre": "#E3A21A", "red": "#E0352B", "blue": "#2457A6", "green": "#3F8A4E", "marker": "#FFE14D", "gold": "#C9A04A"},
+    "grade": {"filter": "contrast(1.04)", "tint": "#FFFFFF", "tintBlend": "soft-light", "tintOpacity": 0, "grain": 0.28, "flicker": 0, "scratches": 0, "dust": 0, "vignette": 0.3, "warm": 0},
+    "light": "daylight",
+    "wall": "cork",
+    "props": ["folder", "phone_modern", "pen", "coffee"],
+    "fonts": {"head": "Inter, Helvetica, sans-serif", "tag": "'Courier Prime', monospace", "doc": "'Courier Prime', monospace", "display": "Anton, Impact, sans-serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "pizz", "room": null, "roomVolume": 0, "foley": {}},
+    "stutter": 2
+  }
+}

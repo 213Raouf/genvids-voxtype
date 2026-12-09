@@ -148,7 +148,14 @@ def check_script(sb: dict, ed: Path, text: str) -> None:
             E(f"[faits] '{w}' alors que facts.json ne dit pas « condamné » : écrire 'prosecutors alleged' / 'according to court filings'")
     rv = ed / "review.md"
     if rv.exists() and "go/no-go" not in rv.read_text(encoding="utf-8").lower():
-        W("[angle] review.md sans section Go/No-Go : le test du mouvement géographique n'est pas écrit (references/format-and-angle.md)")
+        W("[angle] review.md sans section Go/No-Go (references/format-and-angle.md)")
+    # the "I didn't know that" fact and the bridge to today: found BEFORE the script (research-protocol.md)
+    strict = bool(sb.get("era"))  # the period grammar (era packs) came with these rules; older episodes only warn
+    for key, what in (("surprise", "fait contre-intuitif (le détail humain, l'erreur bête, la coïncidence ironique)"),
+                      ("bridge", "pont avec aujourd'hui (date anniversaire, actualité de la semaine)")):
+        v = facts.get(key)
+        if not v or not (v.get("claim") if isinstance(v, dict) else v) or (isinstance(v, dict) and not v.get("sources")):
+            (E if strict else W)(f"[angle] facts.json sans « {key} » sourcé : {what}")
 
 
 def check_timing(sb: dict, ep: dict) -> None:
@@ -168,12 +175,20 @@ def check_timing(sb: dict, ep: dict) -> None:
         W(f"[durée] {len(words)} mots (cible {target} : {tg['words'][0]}-{tg['words'][1]})")
     if words and words[0]["s"] > 0.15:
         W(f"[accroche] la voix commence à {words[0]['s']:.2f} s (viser 0,0 s)")
+    hook = next((sc for sc in ep["scenes"] if sc.get("say")), None)
+    if hook:
+        hw = [w for w in words if hook["from"] / FPS - 0.05 <= w["s"] < (hook["from"] + hook["dur"]) / FPS]
+        if hw and hw[-1]["e"] - hw[0]["s"] > 4.2:
+            W(f"[accroche] la première ligne dure {hw[-1]['e'] - hw[0]['s']:.1f} s : le paradoxe doit tenir dans les 3 premières secondes")
 
     # motion: a beat = one camera move or one new element; never a still frame longer than ~4 s
     moving = [(k["at"], k["at"] + (k["dur"] if k["dur"] >= 0 else 40)) for k in ep["camera"] if k["move"] != "cut"]
     events = sorted({k["at"] for k in ep["camera"]} | {l["t0"] for l in ep["layers"]} | {o["t0"] for o in ep["overlays"]}
                     | {o["landAt"] for o in ep["overlays"] if "landAt" in o}
-                    | {v for o in ep["overlays"] if o["kind"] in ("set", "tableau") for v in o.get("cues", {}).values()})
+                    | {v for o in ep["overlays"] if o["kind"] in ("set", "tableau", "shot") for v in o.get("cues", {}).values()}
+                    | {it["at"] for o in ep["overlays"] if o["kind"] == "shot" for it in o.get("items", []) if "at" in it}
+                    | {p["at"] for o in ep["overlays"] if o["kind"] == "shot" for p in o.get("figures", []) if "at" in p}
+                    | {v for o in ep["overlays"] if o["kind"] == "shot" for k, v in (o.get("doc") or {}).items() if k.endswith("At")})
     still_from, worst = 0, (0.0, 0)
     for f in range(total):
         busy = any(a <= f <= b for a, b in moving) or f in events
@@ -185,17 +200,35 @@ def check_timing(sb: dict, ep: dict) -> None:
         E(f"[mouvement] {worst[0]:.1f} s sans mouvement de caméra ni nouvel élément à partir de {worst[1] / FPS:.1f} s (max {STATIC_ERR:.0f} s)")
     elif worst[0] > STATIC_WARN:
         W(f"[mouvement] {worst[0]:.1f} s statiques à partir de {worst[1] / FPS:.1f} s")
-    moves = sum(1 for k in ep["camera"] if k["move"] != "cut")
-    if moves < dur / 9:
-        W(f"[mouvement] {moves} mouvements de caméra en {dur:.0f} s : la carte doit voyager (≈ 1 tous les 5-8 s)")
-    places = {v for k in ep["camera"] for v in k.get("fit", []) + ([k["center"]] if "center" in k else []) if isinstance(v, str)}
-    if len(places) < 3:
-        W(f"[go/no-go] la caméra ne visite que {len(places)} lieu(x) : l'histoire a-t-elle vraiment besoin d'une carte ?")
-    if not any(l["kind"] in ("route", "region", "arrow", "line", "zone") for l in ep["layers"]):
-        E("[go/no-go] aucune route, région, flèche, ligne ni zone : sans mouvement géographique, ce n'est pas un vox-map")
+    # the map is one family of shots (the geography), not the permanent background
+    covering = [(o["t0"], o["t1"]) for o in ep["overlays"] if o["kind"] in ("shot", "set")]
+    map_frames = [f for f in range(0, total, 5) if not any(a <= f < b for a, b in covering)] if ep["camera"] else []
+    map_s = len(map_frames) * 5 / FPS
+    if not ep["camera"]:
+        bare = [f for f in range(0, total, 5) if not any(a <= f < b for a, b in covering)
+                and not any(o["kind"] in ("tableau", "macro") and o["t0"] <= f < o["t1"] for o in ep["overlays"])]
+        if bare:
+            E(f"[fond vide] pas de carte et rien de plein cadre à {bare[0] / FPS:.1f} s : chaque plan est un bureau, un diorama, un mur, un décor ou une scène")
+    elif map_s > 0:
+        moves = sum(1 for k in ep["camera"] if k["move"] != "cut")
+        if moves < map_s / 9:
+            W(f"[mouvement] {moves} mouvements de caméra pour {map_s:.0f} s de carte : sur la carte, la caméra voyage (≈ 1 tous les 5-8 s)")
+        places = {v for k in ep["camera"] for v in k.get("fit", []) + ([k["center"]] if "center" in k else []) if isinstance(v, str)}
+        if len(places) < 2:
+            W(f"[carte] la caméra ne visite que {len(places)} lieu(x) : la carte explique-t-elle vraiment quelque chose ici ?")
+        if not any(l["kind"] in ("route", "region", "arrow", "line", "zone") for l in ep["layers"]):
+            E("[carte] des plans de carte sans route, région, flèche, ligne ni zone : une carte décorative. Y tracer le mouvement, ou la remplacer par un plan d'époque")
+        if sb.get("era") and map_s / dur > 0.6:
+            W(f"[carte] {100 * map_s / dur:.0f} % de la vidéo sur la carte : le piège du tout-carte. La carte pour les mouvements, routes, frontières ; bureau, diorama ou mur pour l'humain et le politique")
     first = min((x["t0"] for x in ep["layers"] + ep["overlays"]), default=total)
     if first > 3 and not (ep["map"].get("cartouche") or {}).get("t0", 99) <= 3:
-        W(f"[accroche] rien n'apparaît sur la carte avant {first / FPS:.1f} s : la frame 0 doit déjà dire quelque chose")
+        W(f"[accroche] rien n'apparaît à l'image avant {first / FPS:.1f} s : la frame 0 doit déjà dire quelque chose")
+    if not sb.get("era"):
+        W("[époque] pas d'« era » dans le storyboard : choisir un pack d'époque (1860s-parchment, 1900s-newsprint, 1940s-wartime, 1960s-space-age, modern-dossier)")
+    elif dur > 50:
+        fams = {o.get("type") for o in ep["overlays"] if o["kind"] == "shot"}
+        if len(fams) < 2:
+            W(f"[montage] une seule famille de plan d'époque ({', '.join(sorted(f for f in fams if f)) or 'aucune'}) : alterner bureau d'archives, diorama, mur de coupures (et la carte quand l'espace explique)")
     # nothing new in the last 15 s: a place counts as new only if it is far (300 km+) from every place already shown
     last15 = total - 15 * FPS
     pl = ep.get("places", {})
@@ -249,6 +282,9 @@ def check_timing(sb: dict, ep: dict) -> None:
     # editing grammar: never the same family of shot for long (map / archive card / close-up or drawn scene)
     def family(f: int) -> str:
         live = [o for o in ep["overlays"] if o["t0"] <= f < o["t1"]]
+        shot = next((o for o in live if o["kind"] == "shot"), None)
+        if shot:
+            return {"desk": "bureau d'archives", "diorama": "diorama", "wall": "mur de coupures"}[shot["type"]]
         if any(o["kind"] in ("tableau", "macro", "set") or (o["kind"] == "calendar" and o.get("full")) for o in live):
             return "scène"
         if any(o["kind"] in ("document", "portrait", "coins", "calendar", "paper") for o in live):
@@ -260,7 +296,7 @@ def check_timing(sb: dict, ep: dict) -> None:
         if fam != run_f:
             run_f, run_s = fam, f
         elif (f - run_s) / FPS > 9 and fam != "scène":
-            W(f"[montage] {(f - run_s) / FPS:.0f} s de suite en plan « {fam} » à {run_s / FPS:.1f} s : alterner (archive, portrait, objet, scène)")
+            W(f"[montage] {(f - run_s) / FPS:.0f} s de suite en plan « {fam} » à {run_s / FPS:.1f} s : alterner (bureau, diorama, mur, scène)")
             run_s = f
 
     # layout: one FIG at a time, safe area, clutter

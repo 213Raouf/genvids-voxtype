@@ -11,6 +11,9 @@
 | courier-prime-* | Courier Prime (Quote-Unquote Apps) | SIL Open Font License 1.1 |
 | permanent-marker-* | Permanent Marker (Font Diner) | Apache License 2.0 |
 | special-elite-* | Special Elite (Astigmatic) | Apache License 2.0 |
+| saira-stencil-one-* | Saira Stencil One (Omnibus-Type) | SIL Open Font License 1.1 |
+| old-standard-tt-* | Old Standard TT (Alexey Kryukov) | SIL Open Font License 1.1 |
+| jost-* | Jost (Indestructible Type) | SIL Open Font License 1.1 |
 
 Licenses checked on Google Fonts / the @fontsource package metadata. OFL fonts may be embedded in videos and sold works;
 they must not be sold on their own.

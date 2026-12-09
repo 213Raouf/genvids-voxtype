@@ -1,7 +1,10 @@
 # storyboard.json (vox-map)
 
 Écrit par Claude **sur la voix existante** (`beats.py --words`). Compilé par `scripts/build_timeline.py` en
-`remotion/public/episodes/<slug>/episode.json` (frames absolues). Modèle complet : `episodes/000-demo-boston-tea/storyboard.json`.
+`remotion/public/episodes/<slug>/episode.json` (frames absolues). Modèles : `episodes/000-demo-plans-epoque/storyboard.json`
+(les quatre familles de plans, pack d'époque) et `episodes/000-demo-boston-tea/storyboard.json` (la carte en détail).
+**La carte est une famille de plans parmi quatre, pas le fond permanent** : chaque scène déclare son plan (`shot`) ; `map`,
+`places`, `regions` et `camera` ne servent qu'aux scènes de carte. Un épisode peut n'avoir aucune scène de carte.
 
 ## Racine
 ```json
@@ -10,16 +13,21 @@
   "target": "short",                     // short | long | reel (~1 min 30, épisodes d'une série) | youtube : bornes de durée contrôlées
   "format": "9:16",                      // facultatif : 9:16 (défaut, 1080x1920) | 16:9 (1920x1080, version YouTube, combine.py)
   "lang": "fr",                          // facultatif, défaut "en" : nombres en toutes lettres, formules interdites (check_episode)
-  "ambient": "pizz",                     // nappe en boucle : pizz (curieux, défaut) | drone (grave) | null
+  "era": "1940s-wartime",                // pack d'époque (remotion/src/eras.json) : 1860s-parchment | 1900s-newsprint | 1940s-wartime
+                                         // | 1960s-space-age | modern-dossier. Fixe palette, étalonnage, grain, polices, lumière,
+                                         // costumes, accessoires, nappe, ambiance de pièce, bruitages et stutter (references/visual-grammar.md)
+  "room": "teletype",                    // facultatif : ambiance de pièce en boucle sous tout l'épisode (défaut : celle du pack ; null = aucune)
+  "room_volume": 0.035,
+  "ambient": "pizz",                     // nappe en boucle : pizz (curieux) | drone (grave) | null ; défaut : celle du pack
   "ambient_volume": 0.09,
   "captions": {"style": "paper"},        // paper (bande déchirée, défaut) | bold | false
   "emphasis": ["342", "cheaper."],       // mots des sous-titres en rouge (avec la ponctuation telle que dite)
-  "stutter": 2,                          // graphismes « on twos » (2) ; caméra toujours fluide
-  "palette": {"ochre": "#D7A332"},       // facultatif : paper sea land ink inkSoft ochre marker red blue green card seaLine seaInk gold
+  "stutter": 2.5,                        // graphismes par à-coups : 2.5 = 12 i/s (défaut des packs), 2 = 15 i/s ; caméra toujours fluide
+  "palette": {"ochre": "#D7A332"},       // facultatif, par-dessus celle du pack : paper sea land ink inkSoft ochre marker red blue green card seaLine seaInk gold
                                          // mer sombre (carte marine) : sea #264653 + seaLine #3A6073 (lignes gravées) + seaInk clair
-  "map": { ... },                        // le fond
-  "places": { ... },                     // les lieux nommés
-  "regions": { ... },                    // les zones à peindre
+  "map": { ... },                        // la carte (seulement s'il y a des scènes de carte)
+  "places": { ... },                     // les lieux nommés (carte)
+  "regions": { ... },                    // les zones à peindre (carte)
   "scenes": [ ... ]                      // une par ligne de narration.txt
 }
 ```
@@ -67,6 +75,8 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 - **`at` désigne toujours un LIEU**, jamais un temps.
 
 ## scenes
+Chaque scène est un plan d'une des quatre familles : `"shot": {"type": "desk" | "diorama" | "wall"}` (plan d'époque plein
+cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `shot`, ou `{"type": "map"}`, avec `camera`).
 ```json
 {
   "id": "s4",
@@ -79,7 +89,61 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 }
 ```
 
-### camera (objet ou liste)
+### shot : les plans d'époque (`scenes/PeriodShot.tsx`)
+Trois plans en profondeur (fond flou en parallaxe, plan éclairé, premier plan actif + objet flou devant), caméra organique
+(`move`), graphismes à 12 i/s. Tous les temps (`markAt`, `items[].at`, `figures[].at`, `cues`) sont des mots de la voix.
+Clés communes : `type`, `move` (push, pull, pan-left, pan-right, rise, drift ; défaut push, pan-right pour un diorama),
+`light` (candle, gas, lamp, fluorescent, daylight, neon ; défaut celle du pack), `when` / `until` (défaut : toute la scène),
+`sfx`, `ambience` (nappe en boucle sous ce plan : un nom de `sfx_library` ou `{"name", "vol"}`, `null` pour aucune ;
+défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `waves`).
+
+**`desk` : bureau d'archives.** Le bureau de l'époque (bois, lampe ou bougie, accessoires du pack, ou `props`) et un document.
+```json
+"shot": {"type": "desk", "doc": {"look": "telegram", "head": "LONDON 14 JUNE 1940", "title": "MOST URGENT",
+  "lines": ["PARIS DECLARED OPEN CITY", "GERMAN TROOPS ENTER THIS MORNING"],
+  "mark": 1, "markAt": "@key line", "strike": 0, "strikeAt": "@struck", "stamp": "DECODED", "stampAt": "@stamp|end"}}
+```
+| clé de `doc` | sens |
+|---|---|
+| `look` | letter (lettre à la plume), telegram (bandes collées ; TELEGRAPH avant 1920), newspaper (une de journal : manchette, titre, colonnes, photo tramée), ledger (registre à colonnes), report (rapport tapé), file (dossier cartonné) |
+| `paper` | journal : le titre de la manchette (défaut « LATE EDITION » ; un vrai titre de journal seulement si la source est ce journal) |
+| `title`, `head` (lieu · date), `lines[]` | le texte ; une ligne = une phrase courte et lisible |
+| `mark` + `markAt` | n° de ligne (ou liste) balayée au surligneur jaune sur le mot dit |
+| `strike` + `strikeAt` | ligne(s) rayée(s) à l'encre rouge (l'erreur, la promesse trahie) |
+| `stamp` + `stampAt` | tampon qui tombe (secousse) ; `sign` + `signAt` : signature tracée à l'encre |
+| `torn`, `rot`, `label` | bord déchiré (défaut oui), inclinaison, mention (défaut RECONSTITUTION) |
+`props` : accessoires du bureau (inkwell, quill, pen, watch, spectacles, telegram, typewriter, cigarette, phone, reel, coffee,
+folder, phone_modern) ; défaut : ceux du pack.
+
+**`diorama` : décor d'époque.** Un lieu vécu en 2.5D, costumes et objets de l'année du pack.
+```json
+"shot": {"type": "diorama", "place": "street", "time": "night", "weather": "rain", "sign": "TOBACCONIST",
+  "figures": [{"who": "man", "x": 0.12, "depth": 0.9, "walk": 1},
+              {"who": "woman", "x": 0.8, "depth": 0.55, "walk": -1, "at": "@people"}]}
+```
+| clé | sens |
+|---|---|
+| `place` | street (façades, lampadaires, pavés), interior (fenêtre sur le temps qu'il fait, lampe, table), printshop (presse, feuilles qui sèchent), harbor (quai, grues, navire de l'époque) |
+| `time` | day, dusk, night ; `weather` : clear, rain, fog, snow |
+| `sign` | texte peint dans le décor : enseigne, affiche sur le fil de l'imprimerie, nom du navire |
+| `figures[]` | `who` (man, woman, worker, soldier, official, child, crowd), `x` (0-1), `depth` (0 loin et brumeux, 1 près et net), `walk` (-1, 0, 1), `at` (entre sur ce mot), `act` (stand, read, point, wait, work), `flip`, `label` (nom sous la silhouette) |
+Les silhouettes sont habillées par l'année (haut-de-forme, melon, fedora, casque, crinoline, tailleur...) : jamais un visage réel.
+
+**`wall` : mur de coupures.** Une pièce s'épingle par mot ; la caméra suit la dernière ; fil rouge en option.
+```json
+"shot": {"type": "wall", "surface": "cork", "thread": true, "items": [
+  {"kind": "headline", "sub": "Late Edition", "text": "Paris falls", "at": "@montage"},
+  {"kind": "photo", "who": "soldier", "text": "June 1940", "at": "@photos"},
+  {"kind": "card", "text": "P. Reynaud", "sub": "Prime Minister", "at": "@thread", "stamp": "RESIGNS"}]}
+```
+| clé | sens |
+|---|---|
+| `surface` | cork (défaut), brick, plaster, wood ; épingles sur liège et bois, ruban adhésif ailleurs |
+| `items[]` | `kind` : clipping (coupure de presse), photo (`src` = image de l'épisode avec licence dans facts.json, sinon silhouettes tramées `who` ou objet `icon`), note (fiche manuscrite), headline (gros titre sur sa propre rangée), telegram, card (fiche d'une personne : nom, rôle) ; `text`, `sub`, `at` (mot), `stamp`, `mark` (surligné), `x` / `y` (0-1, sinon placées automatiquement), `rot`, `w` |
+| `thread` | fil rouge d'épingle en épingle, dans l'ordre d'arrivée |
+4 à 6 pièces par mur au plus ; une pièce par impact de la voix.
+
+### camera (objet ou liste) : scènes de carte seulement
 | clé | sens |
 |---|---|
 | `move` | `fly` (vol avec dézoom intermédiaire, van Wijk), `glide` (panoramique doux), `cut` (coupe sèche) |
@@ -88,7 +152,8 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 | `when` | début du mouvement (défaut : début de scène) ; `dur` : frames ou `"auto"` (0,7-2,4 s selon la distance) |
 | `rotate` | rotation écran en degrés (léger, -3 à 3, pour la vie) ; `drift` : poussée lente après le mouvement (défaut 0,012/s) |
 | `tilt` | 2,5D : la carte se couche comme une feuille sur un bureau (degrés, 25-45 ; 0 = à plat). Interpolé pendant le mouvement. Pour un blocus, une campagne, un trajet ; jamais deux plans inclinés de suite |
-La première scène commence par une clé à frame 0 (souvent `cut`). Un `fly` a un whoosh doux par défaut (`"sfx": false` pour l'enlever).
+Chaque scène de carte commence par une clé de caméra (souvent `cut` quand on revient d'un plan d'époque). Sans aucune scène de
+carte, pas de caméra du tout. Un `fly` a un whoosh doux par défaut (`"sfx": false` pour l'enlever).
 
 ### map (couches dessinées SUR la carte, suivent le zoom)
 | kind | champs | son par défaut |
@@ -128,7 +193,7 @@ Toutes : `when`, `until`/`hold`, `id` (facultatif), `sfx` (`false`, un nom, ou `
 Un `stamp` secoue l'écran en tombant (`"impact": false` pour l'éviter). **Un tampon se pose dans un coin libre ou un bandeau
 supérieur, jamais sur un visage ni sur un titre.**
 
-### Décors pleins cadres (`overlays/Sets.tsx`) : la carte n'est pas un fond d'écran par défaut
+### Décors sur mesure (`overlays/Sets.tsx`) : un lieu propre à un sujet
 `{"kind": "set", "art": "<décor>", "cues": {...}}` : un lieu dessiné (matières d'époque : acajou, parchemin, laiton, cire,
 encre typographique, zellige) où la caméra coupe depuis la carte. Il ne fige jamais (poussée lente, lumière qui vit).
 | art | champs et cues | usage |
@@ -138,8 +203,8 @@ encre typographique, zellige) où la caméra coupe depuis la carte. Il ne fige j
 | `split` | `labels` [haut, bas], cue `alger` (le bas entre en diagonale) | deux mondes face à face (le manque / l'abondance) |
 | `accounts` | `steps[]` `{at, landAt, v: [rangée, plateau gauche, plateau droit]}` (une pile = une unité), `lines[]` `{text, amount, at, strikeAt}` (registre, rayé à la plume rouge), `labels` [rangée, gauche, droite], `unit`, cue `zero` | argent qui change de mains : balance en laiton, compteur qui atterrit avec le nombre dit |
 | `blockade` | `text`, cues `fleet`, `close`, `port`, `blocus` | la baie d'Alger vue de la mer à 45° : flotte en croissant, ligne de blocus, caisses bloquées, sceau de cire qui se brise |
-Règle : pas plus de ~6 s de carte sans élément nouveau ; dès qu'une idée se vit dans un lieu (comptes, port, palais), couper
-vers un décor. Les plans de carte restent pour ce qui est géographique (distances, routes, qui fait face à qui).
+Règle : pas plus de ~4 s sans élément nouveau ; dès qu'une idée se vit dans un lieu, couper vers un plan d'époque (`shot`) ou
+un décor. Les plans de carte restent pour ce qui est géographique (distances, routes, frontières, qui fait face à qui).
 `pos` : `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right` (dans la zone de
 lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la carte (l'élément suit la caméra au moment de son entrée).
 

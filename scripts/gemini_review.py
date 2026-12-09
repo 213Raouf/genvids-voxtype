@@ -26,11 +26,16 @@ from common import FPS, ep_dir, load_env, pub_dir, read_json
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL_CHAIN = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview"]
 
-CONTEXT = """You are the editorial challenger of a YouTube Shorts / TikTok channel of animated MAP explainers in the style of Vox
-("vox-map"): one continuous engraved paper map (cream paper, ink coastlines with water lines, ochre and red hatched regions),
-a camera that flies between places, routes drawn with ships riding them, FIG. 01 paper cards, ransom-note numbers, marker notes,
-rubber stamps, captions on torn paper. English narration, vertical 1080x1920. Two formats: short (25-45 s, 65-110 words) and
-long (61-85 s, 160-210 words). The map must be the ENGINE of the story (a movement, a border, a route, a distance), never decoration.
+CONTEXT = """You are the editorial challenger of a YouTube Shorts / TikTok channel of short history documentaries in the style of Vox /
+Johnny Harris ("vox-map"): a "living archive" look in an era pack (1860s parchment, 1900s newsprint, 1940s wartime 16 mm, 1960s
+Kodachrome, modern dossier) with four families of shots built in depth: the ARCHIVE DESK (a lit period desk, the document laid on it,
+highlighter, red-ink strike and stamp on the words), the PERIOD DIORAMA (a street, interior, print shop or harbour of the era, people
+dressed for the period, weather, 2.5D camera), the MONTAGE WALL (clippings and photos pinned on the voice's impacts) and the
+GEO / TACTICAL MAP (engraved paper map, camera flying between places, routes, regions), plus FIG. 01 cards, ransom-note numbers,
+captions on torn paper. Vertical 1080x1920. Formats: short (25-45 s), long (61-85 s), reel (75-100 s). The map is used ONLY when space
+explains the story (a movement, a route, a border, a distance); people and politics go to the desk, the diorama or the wall.
+Structure: a paradox before the chronology (0-3 s), the era anchored with its ambience (3-15 s), a chain of "but / therefore" where each
+line answers a micro-question, then the resonance with today (an anniversary, the week's news) that loops back to the hook.
 Hard rules: every fact and number comes from facts.json (with sources); a number on screen is the number said, and lands no later
 than the end of the spoken number; one idea per line; each transition is a cause, an obstacle or an answer; nothing new in the last
 15 s; no static frame longer than ~4 s; legal words (thief, fraud...) only if convicted.
@@ -38,14 +43,17 @@ Answer in English, short. List items as `- [BLOCKER|SHOULD|IDEA] (COST: text|jso
 End with `VERDICT: SHIP` or `VERDICT: FIX`."""
 
 TASKS = {
-    "angle": "TASK: challenge the ANGLE and the Go/No-Go. Is the surprising claim true per facts.json? Does the story NEED a map "
-             "(which movement does the camera follow)? Is there a sharper, truer angle? Is the format (short/long) right for it?",
+    "angle": "TASK: challenge the ANGLE and the Go/No-Go. Is the paradox of the hook true per facts.json? Is the 'I didn't know that' "
+             "fact (facts.json surprise) really counter-intuitive and sourced? Is the bridge to today (facts.json bridge) real and dated? "
+             "Which lines truly need the map, and which belong on the desk, in a diorama or on the wall? Is there a sharper, truer angle? "
+             "Is the format (short/long/reel) right for it?",
     "script": "TASK: review the SCRIPT before the voice exists (wording is free). Hook in line 1? Can a stranger follow each line on "
               "first hearing? Is the map movement said aloud (from where to where, and why it matters)? Numbers backed by facts? "
               "Delivery roles (delivery.json) fitting? Propose replacement wording.",
     "plan": "TASK: review the PLAN on the real voice timing (nothing rendered). For each scene: does the camera show the place being "
             "said at that instant? Is every on-screen number spoken? Any run without camera move or new element over ~3.5 s? Too many "
-            "layers at once? Is the key pivot drawn (route, arrow, region) rather than just said? Prefer json fixes.",
+            "layers at once? Is the key pivot drawn (route, arrow, region, highlighted line, stamp) rather than just said? Is the map used "
+            "only where space explains, with the period shots (desk, diorama, wall) alternating? Prefer json fixes.",
     "stills": "TASK: look at the CONTACT SHEETS (labels fNNNN = frame, with the time). Report only defects a viewer would notice and "
               "that are cheap to fix: text cut or overlapping, labels covered by icons, unreadable on a phone, a number different "
               "from the words being said, an empty or confusing frame, two neighbouring frames that look the same. No taste critique.",

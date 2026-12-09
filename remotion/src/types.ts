@@ -263,7 +263,74 @@ export type SetOverlay = Life & {
   steps?: SetStep[];
   unit?: string;
 };
+// ---- period shots (scenes/PeriodShot.tsx): the families of shots that are not the map, built in depth
+// (background with parallax, a lit middle ground, an active foreground). One per storyboard scene ("shot").
+export type ShotDoc = {
+  look?: "letter" | "telegram" | "newspaper" | "ledger" | "report" | "file";
+  paper?: string; // newspaper: the masthead (default "LATE EDITION"; a real title only if the source is that paper)
+  title?: string;
+  head?: string; // small line above the title (place, date)
+  lines?: string[];
+  mark?: number | number[]; // line(s) swept by the highlighter at markAt
+  markAt?: number;
+  strike?: number | number[]; // line(s) struck out in red ink at strikeAt
+  strikeAt?: number;
+  sign?: string;
+  signAt?: number;
+  stamp?: string;
+  stampAt?: number;
+  torn?: boolean; // torn edge at the bottom (default true)
+  label?: string | false; // default "RECONSTITUTION"
+  rot?: number;
+};
+export type PersonKind = "man" | "woman" | "worker" | "soldier" | "official" | "child" | "crowd";
+export type ShotFigure = {
+  who: PersonKind;
+  x?: number; // 0-1 across the frame
+  depth?: number; // 0 far (small, hazy) - 1 near (big, sharp)
+  walk?: number; // -1 walks left, 1 right, 0 stands
+  at?: number; // enters (walks in or appears) on this frame
+  act?: "stand" | "read" | "point" | "wait" | "work";
+  flip?: boolean;
+  label?: string; // name tag under the figure
+};
+export type WallItem = {
+  kind: "clipping" | "photo" | "note" | "headline" | "telegram" | "card";
+  text?: string;
+  sub?: string;
+  src?: string; // photo: an image of the episode (licence in facts.json), else a drawn reconstruction
+  who?: PersonKind; // photo without src: period silhouette(s) of the era, in halftone
+  icon?: string; // ... or a drawn object (components/icons.tsx)
+  at?: number; // lands on this frame (a word of the voice)
+  x?: number; // 0-1 of the wall (default: laid out automatically)
+  y?: number;
+  rot?: number;
+  w?: number; // px width
+  stamp?: string;
+  mark?: string[]; // words highlighted in a clipping
+};
+export type ShotOverlay = Life & {
+  kind: "shot";
+  type: "desk" | "diorama" | "wall";
+  move?: "push" | "pull" | "pan-left" | "pan-right" | "rise" | "drift";
+  light?: "candle" | "gas" | "lamp" | "fluorescent" | "daylight" | "neon";
+  cues?: Record<string, number>;
+  // desk
+  doc?: ShotDoc;
+  props?: string[];
+  // diorama
+  place?: "street" | "interior" | "printshop" | "harbor";
+  time?: "day" | "dusk" | "night";
+  weather?: "clear" | "rain" | "fog" | "snow";
+  figures?: ShotFigure[];
+  sign?: string; // shop sign / poster text painted in the set
+  // wall
+  surface?: "cork" | "brick" | "plaster" | "wood";
+  items?: WallItem[];
+  thread?: boolean; // red thread linking the items in order
+};
 export type Overlay =
+  | ShotOverlay
   | SetOverlay
   | FigOverlay
   | NoteOverlay
@@ -281,6 +348,7 @@ export type Overlay =
 
 export type SceneInfo = { id: string; from: number; dur: number; say: string };
 export type SfxCue = { src: string; at: number; vol?: number };
+export type Bed = { src: string; from: number; to: number; vol: number }; // looped ambience under one shot (rain, press...)
 
 export type EpisodeData = {
   slug: string;
@@ -295,12 +363,16 @@ export type EpisodeData = {
   words: Word[];
   emphasis: string[];
   captions: { style: "paper" | "bold" } | null;
+  era?: string | null; // era pack (eras.json)
+  room?: string | null; // room tone of the era, looped under the whole video (hearth, press, teletype...)
+  roomVolume?: number;
+  beds?: Bed[];
   stutter?: number; // graphics on twos (default 2)
   palette?: Partial<Palette> | null;
   map: MapSpec;
   places: Record<string, Place>;
   regions: Record<string, RegionDef>;
-  camera: CameraKey[];
+  camera: CameraKey[]; // empty: no map in this episode (every scene is a full-frame shot)
   layers: MapLayer[];
   overlays: Overlay[];
   scenes: SceneInfo[];

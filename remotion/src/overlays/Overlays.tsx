@@ -3,8 +3,9 @@
 // paper sheets (letters, treaties) and big cut-out figures. Graphics move on twos, like paper animated by hand.
 import React from "react";
 import { SetScene } from "./Sets";
+import { PeriodShot } from "../scenes/PeriodShot";
 import { interpolate } from "remotion";
-import { C, ELITE, EASE, ENGRAVED, MARKER, RANSOM_FONTS, SERIF, TYPE, clamp, rand, stepped, tone, type Layout } from "../theme";
+import { C, ELITE, EASE, ENGRAVED, F, MARKER, RANSOM_FONTS, TYPE, clamp, rand, stepped, tone, type Layout } from "../theme";
 import type { FigOverlay, FigureOverlay, GeoRef, NoteOverlay, Overlay, PaperOverlay, RansomOverlay, StampOverlay } from "../types";
 import { IconArt } from "../components/icons";
 import { lifeAlpha } from "../map/Annotations";
@@ -66,10 +67,10 @@ const Fig: React.FC<{ o: FigOverlay; c: Ctx }> = ({ o, c }) => {
         borderTop: `1px solid rgba(0,0,0,0.06)`,
       }}
     >
-      <div style={{ display: "inline-block", background: C.marker, fontFamily: TYPE, fontWeight: 700, fontSize: 22, letterSpacing: 2, padding: "2px 10px 0", color: C.ink, marginBottom: 10 }}>
+      <div style={{ display: "inline-block", background: C.marker, fontFamily: F.tag, fontWeight: 700, fontSize: 22, letterSpacing: 2, padding: "2px 10px 0", color: C.ink, marginBottom: 10 }}>
         {o.tag ?? `FIG. ${String(o.n).padStart(2, "0")}`}
       </div>
-      <div style={{ fontFamily: SERIF, fontSize: 54, lineHeight: 1.08, color: C.ink, letterSpacing: -0.5 }}>
+      <div style={{ fontFamily: F.head, fontSize: 54, lineHeight: 1.08, color: C.ink, letterSpacing: -0.5 }}>
         {words.map((w, i) => {
           const key = w.toLowerCase().replace(/[^a-z0-9.,$%'-]/g, "");
           const on = marks.has(w.toLowerCase()) || marks.has(key) || marks.has(key.replace(/[.,:;]$/, ""));
@@ -95,7 +96,7 @@ const Fig: React.FC<{ o: FigOverlay; c: Ctx }> = ({ o, c }) => {
           );
         })}
       </div>
-      {o.sub ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 30, color: C.inkSoft, marginTop: 8 }}>{o.sub}</div> : null}
+      {o.sub ? <div style={{ fontFamily: F.head, fontStyle: "italic", fontSize: 30, color: C.inkSoft, marginTop: 8 }}>{o.sub}</div> : null}
     </div>
   );
 };
@@ -317,10 +318,12 @@ const Figure: React.FC<{ o: FigureOverlay; c: Ctx }> = ({ o, c }) => {
 
 // full-frame backdrops first (sets, tableaux, close-ups), then what is laid on them, torn-paper wipes last
 const rank = (o: Overlay) =>
+  o.kind === "shot" ||
   o.kind === "set" || o.kind === "tableau" || o.kind === "macro" || (o.kind === "calendar" && o.full === true) ? 0 : o.kind === "wipe" ? 2 : 1;
 const ordered = (os: Overlay[]) => os.map((o, i) => [o, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((p) => p[0]);
 
 const isCut = (o: Overlay): boolean =>
+  o.kind === "shot" ||
   o.kind === "fig" || o.kind === "tableau" || o.kind === "macro" || o.kind === "set" || (o.kind === "calendar" && o.full === true) || (o.kind === "document" && o.desk === true);
 
 export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: number; L: Layout; near: (ref: GeoRef) => [number, number] }> = ({
@@ -363,6 +366,7 @@ export const Overlays: React.FC<{ overlays: Overlay[]; frame: number; step: numb
         else if (o.kind === "calendar") el = <Calendar o={o} c={c} slot={slot} />;
         else if (o.kind === "wipe") el = <Wipe o={o} c={c} />;
         else if (o.kind === "set") el = <SetScene o={o} frame={frame} L={L} />;
+        else if (o.kind === "shot") el = <PeriodShot o={o} frame={frame} step={step} L={L} />;
         return (
           <div key={o.id} style={{ position: "absolute", inset: 0, opacity: a }}>
             {el}

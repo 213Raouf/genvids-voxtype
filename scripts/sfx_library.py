@@ -9,6 +9,9 @@ Paper & ink foley, one per kind of map action (build_timeline.py picks the defau
   whoosh  soft air move (camera flights)                        thud    dull desk knock
   inhale / hit / boom   the drop after the hook (delivery.json "drop")
 Ambient beds (seamless loops): pizz (curious pizzicato pulse, Vox-like explainer bed), drone (dark, for grave stories).
+Period foley (era packs, remotion/src/eras.json): typewriter (a few keys), pin (thumbtack on cork).
+Room tones and shot ambiences (seamless loops, played low under the voice): hearth (fire crackle, 1860s room), press
+(printing press, 1900s), teletype (1940s), radio (static, 1960s), rain, wind (snow), waves (harbour).
 """
 from __future__ import annotations
 
@@ -196,6 +199,96 @@ def build():
     save("drone", dr[:-fade], 0.5)
 
 
+def loop(x, fade_s=1.0):
+    """Seamless loop: the last `fade_s` crossfaded into the start."""
+    fade = sec(fade_s)
+    x = np.asarray(x, dtype=np.float64)
+    x[:fade] = x[:fade] * np.linspace(0, 1, fade) + x[-fade:] * np.linspace(1, 0, fade)
+    return x[:-fade]
+
+
+def build_period():
+    # pin: thumbtack pushed into cork (click + muffled thump)
+    pn = np.zeros(sec(0.2))
+    pn[: sec(0.012)] += band(r.standard_normal(sec(0.012)), 5, 1) * env(sec(0.012), 0.0003, 0.003)
+    pn += np.sin(2 * np.pi * np.cumsum(220 * np.exp(-t(0.2) * 30) + 90) / SR) * env(sec(0.2), 0.002, 0.03) * 0.5
+    save("pin", pn, 0.5)
+
+    # typewriter: five uneven key strikes (metal clack + platen thump)
+    tw = np.zeros(sec(0.75))
+    at = 0.0
+    for k in range(5):
+        i = sec(at)
+        n = sec(0.05)
+        clack = band(r.standard_normal(n), 4, 1) * env(n, 0.0004, 0.006)
+        thump = np.sin(2 * np.pi * (180 + 40 * r.random()) * t(0.05)) * env(n, 0.001, 0.012) * 0.6
+        tw[i: i + n] += (clack + thump) * (0.7 + 0.3 * r.random())
+        at += 0.09 + r.random() * 0.07
+    save("typewriter", tw, 0.55)
+
+    # teletype: 8 s of steady clatter at ~11 characters a second over a motor hum
+    T = 9
+    tt_ = t(T)
+    tl = np.sin(2 * np.pi * 50 * tt_) * 0.08 + lowpass(r.standard_normal(len(tt_)), 30) * 0.15
+    k = 0.0
+    while k < T - 0.1:
+        i = sec(k)
+        n = sec(0.03)
+        tl[i: i + n] += band(r.standard_normal(n), 4, 1) * env(n, 0.0004, 0.005) * (0.5 + 0.5 * r.random())
+        k += 1 / 11 + (r.random() - 0.5) * 0.02
+    save("teletype", loop(tl), 0.45)
+
+    # press: a flatbed press cycle every 1.25 s (heavy thump, iron clank, the hiss of the sheet)
+    T = 11
+    pr = lowpass(r.standard_normal(sec(T)), 25) * 0.12
+    for c in np.arange(0, T - 1, 1.25):
+        i = sec(c)
+        n = sec(0.3)
+        pr[i: i + n] += np.sin(2 * np.pi * np.cumsum(90 * np.exp(-t(0.3) * 12) + 45) / SR) * env(n, 0.002, 0.07)
+        j = sec(c + 0.45)
+        pr[j: j + sec(0.12)] += band(r.standard_normal(sec(0.12)), 3, 1) * env(sec(0.12), 0.001, 0.02) * 0.5
+        h = sec(c + 0.7)
+        pr[h: h + sec(0.3)] += band(r.standard_normal(sec(0.3)), 10, 2) * np.sin(np.linspace(0, np.pi, sec(0.3))) * 0.25
+    save("press", loop(pr), 0.5)
+
+    # rain: steady hiss + random drops on stone and glass
+    T = 13
+    rn = band(r.standard_normal(sec(T)), 12, 1) * 0.5 + lowpass(r.standard_normal(sec(T)), 60) * 0.6
+    for _ in range(int(T * 40)):
+        i = int(r.random() * (sec(T) - sec(0.02)))
+        rn[i: i + sec(0.02)] += band(r.standard_normal(sec(0.02)), 3, 1) * env(sec(0.02), 0.0003, 0.003) * (0.2 + r.random() * 0.4)
+    save("rain", loop(rn), 0.4)
+
+    # wind: low noise that swells and dies away
+    T = 13
+    tw_ = t(T)
+    wd = lowpass(r.standard_normal(len(tw_)), 90) * (0.5 + 0.5 * np.sin(2 * np.pi * tw_ / 6.5) ** 2)
+    save("wind", loop(wd), 0.4)
+
+    # waves: slow surf on a quay (swells every ~4.3 s)
+    T = 13
+    tv = t(T)
+    wv = lowpass(r.standard_normal(len(tv)), 18) * (0.2 + 0.8 * np.clip(np.sin(2 * np.pi * tv / 4.33), 0, 1) ** 3)
+    wv += lowpass(r.standard_normal(len(tv)), 120) * 0.4
+    save("waves", loop(wv), 0.4)
+
+    # hearth: a fire in the room (soft roar + crackles)
+    T = 13
+    hb = lowpass(r.standard_normal(sec(T)), 120) * 0.5
+    for _ in range(int(T * 9)):
+        i = int(r.random() * (sec(T) - sec(0.03)))
+        n = sec(0.005 + r.random() * 0.02)
+        hb[i: i + n] += band(r.standard_normal(n), 3, 1) * env(n, 0.0002, 0.004) * (0.4 + r.random())
+    save("hearth", loop(hb), 0.35)
+
+    # radio: valve-radio static, a faint mains hum, slow fading
+    T = 10
+    tr = t(T)
+    rd = band(r.standard_normal(len(tr)), 6, 1) * (0.6 + 0.4 * np.sin(2 * np.pi * tr / 5)) + np.sin(2 * np.pi * 60 * tr) * 0.05
+    save("radio", loop(rd), 0.25)
+
+
 if __name__ == "__main__":
     build()
+    build_period()
     print(f"[ok] sounds written to {SFX_DIR}")

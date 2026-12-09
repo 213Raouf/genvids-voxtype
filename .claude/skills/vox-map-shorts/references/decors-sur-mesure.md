@@ -1,4 +1,8 @@
-# Décors, tableaux et têtes sur mesure (nouveau sujet)
+# Décors, époques, tableaux et têtes sur mesure (nouveau sujet)
+
+D'abord les plans d'époque génériques (`shot` : `desk`, `diorama`, `wall`, `scenes/PeriodShot.tsx`) : ils servent tous les
+sujets d'une époque sans rien dessiner. On n'ajoute du dessin que si le sujet a besoin d'un lieu, d'un costume ou d'un objet
+qu'ils n'ont pas.
 
 Les décors (`set`), les scènes dessinées (`tableau`) et les têtes de portrait (`who`) existants viennent de la série
 Alger 1830. Un nouveau sujet réutilise ce qui convient (le décor `accounts` marche pour toute histoire d'argent qui change
@@ -14,6 +18,28 @@ des exceptions prévues à « ne pas toucher `remotion/src/` » : on ajoute, on 
 - **Jamais un visage réel inventé** : une tête dessinée s'inspire d'un portrait d'époque sourcé (domaine public) ; sans
   portrait connu, une silhouette ou une icône.
 
+## Ajouter ou régler un pack d'époque (`remotion/src/eras.json`)
+Une seule source de vérité, lue par le moteur (`eras.ts`) et par `build_timeline.py`. Un pack =
+`label`, `palette` (mêmes clés que `C` de `theme.ts`), `grade` (`filter` CSS, `tint` + `tintBlend` + `tintOpacity`, `grain`,
+`flicker`, `scratches`, `dust`, `vignette`, `warm`), `light` (candle, gas, lamp, fluorescent, daylight), `wall` (boiserie,
+wallpaper, plaster, panel, cork : le mur flou derrière le bureau), `props` (accessoires du bureau, composant `Prop` de
+`PeriodShot.tsx`), `fonts` (`head`, `tag`, `doc`, `display`, `hand` : polices locales de `theme.ts`, fichiers woff2 sous
+licence OFL dans `public/fonts` + `LICENSES.md`), `sound` (`ambient`, `room`, `roomVolume`, `foley` : remplacements de sons),
+`stutter` (2,5 = 12 i/s). L'année du pack (les 4 premiers chiffres de l'id) habille les silhouettes, le bois du bureau, les
+navires, les vitres et les lampadaires. Après un réglage : planches d'un plan `desk` (le surligneur jaune doit rester vif sous
+l'étalonnage), d'un `diorama` et d'une carte.
+
+## Ajouter un lieu de diorama, un costume, un accessoire
+- **Lieu** (`place`) : une branche dans `DioramaShot` (`scenes/PeriodShot.tsx`) avec les trois plans (fond dans un `Plane` de
+  faible profondeur et flou, plan intermédiaire, premier plan flou en `d` > 1), ses figurants par défaut (`defaultFigures`),
+  sa nappe par défaut (`shot_bed` de `build_timeline.py`), puis l'union `place` de `ShotOverlay` (`types.ts`).
+- **Costume** (`who`) : `Person` dans `scenes/people.tsx` choisit chapeau, silhouette et objet selon `look.year` ; un nouveau
+  rôle s'ajoute à `PersonKind` (`types.ts`). Documenter la tenue d'après une source visuelle (`visual_notes`).
+- **Accessoire de bureau** : une branche de `Prop` (`PeriodShot.tsx`), puis la liste `props` du pack ou du storyboard.
+- Outils communs (`scenes/kit.tsx`) : `Plane` (parallaxe), `camAt` (caméra organique), `LightPool`, `Candle`, `BankerLamp`,
+  `Sheet` (papier déchiré à ombre portée), `FitText`, `Highlight`, `Strike`, `StampMark`, `Signature`, `Fixing`, `KitDefs`
+  (bois, fibres, trame, flous de profondeur, ombres).
+
 ## Ajouter un décor (`set`)
 1. `remotion/src/overlays/Sets.tsx` : un composant `const MonDecor: React.FC<ArtProps> = ({ f, q, o, len }) => ...` qui
    dessine en SVG dans un cadre de 1080x1920 unités. `f` = frame locale ; `q("cue")` = frame locale d'un mot de la voix
@@ -26,7 +52,7 @@ des exceptions prévues à « ne pas toucher `remotion/src/` » : on ajoute, on 
    sur un mot** (au moins deux changements par décor) ; texte important entre y 190 et y 1190, à gauche de x 940 ; un tampon
    en coin ou en bandeau haut, jamais sur un visage ni un titre ; chiffres posés au plus tard à la fin du nombre dit.
 4. Le 16:9 (version YouTube) affiche le décor en entier au centre (`meet`) : vérifier qu'il tient aussi en horizontal.
-5. Documenter la ligne du décor dans `references/storyboard-schema.md` (tableau « Décors pleins cadres »).
+5. Documenter la ligne du décor dans `references/storyboard-schema.md` (tableau « Décors sur mesure »).
 
 ## Ajouter une scène dessinée (`tableau`)
 Pour LE moment-clé (une rencontre, un geste) : des personnages qui bougent, une caméra qui cadre.

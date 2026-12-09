@@ -53,6 +53,11 @@ const FONTS: [string, string, string, string?][] = [
   ["Inter", "inter-latin-900-normal.woff2", "900"],
   ["Courier Prime", "courier-prime-latin-400-normal.woff2", "400"],
   ["Courier Prime", "courier-prime-latin-700-normal.woff2", "700"],
+  ["Saira Stencil One", "saira-stencil-one-latin-400-normal.woff2", "400"], // 1940s military stencil
+  ["Old Standard TT", "old-standard-tt-latin-400-normal.woff2", "400"], // 1900s newsprint
+  ["Old Standard TT", "old-standard-tt-latin-700-normal.woff2", "700"],
+  ["Jost", "jost-latin-400-normal.woff2", "400"], // 1960s geometric (Futura-like)
+  ["Jost", "jost-latin-700-normal.woff2", "700"],
 ];
 FONTS.forEach(([family, file, weight, style]) => {
   loadFont({ family, url: staticFile(`fonts/${file}`), weight, style: style ?? "normal" }).catch(() => undefined);
@@ -64,6 +69,15 @@ export const MARKER = "'Permanent Marker', 'Comic Sans MS', cursive"; // handwri
 export const TYPE = "'Courier Prime', 'Courier New', monospace"; // FIG tags, dates on tape
 export const ELITE = "'Special Elite', 'Courier Prime', monospace"; // typewritten documents
 export const SANS = "Inter, Helvetica, Arial, sans-serif";
+
+// Typographic roles, set by the era pack of the episode (eras.ts, applyEra): FIG headlines, tags and dates,
+// documents, letterpress / headlines, handwriting. Without an era: the default "engraved paper & ink" faces.
+const DEFAULT_F = { head: SERIF, tag: TYPE, doc: ELITE, display: "Anton, Impact, sans-serif", hand: MARKER };
+export const F = { ...DEFAULT_F };
+export type FontRoles = typeof F;
+export const applyFonts = (override?: Partial<FontRoles> | null) => {
+  Object.assign(F, DEFAULT_F, override ?? {});
+};
 export const RANSOM_FONTS = [
   "Anton, Impact, sans-serif",
   "'Abril Fatface', Georgia, serif",

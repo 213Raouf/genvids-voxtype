@@ -2,8 +2,10 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, CalculateMetadataFunction, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import type { FeatureCollection } from "geojson";
-import { C, EASE, applyPalette, clamp, layoutFor, stepped } from "./theme";
-import type { EpisodeData, EpisodeProps, RegionLayer } from "./types";
+import { C, EASE, clamp, layoutFor, stepped } from "./theme";
+import { applyEra, era } from "./eras";
+import { EraGrade } from "./components/EraGrade";
+import type { EpisodeData, EpisodeProps, Overlay, RegionLayer } from "./types";
 import { buildTrack, makeGeo, screenFor, shiftScreen, viewAt } from "./map/camera";
 import { BaseMap, type RegionDraw } from "./map/BaseMap";
 import { Annotations, lifeAlpha } from "./map/Annotations";
@@ -26,8 +28,7 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<Props> = async 
 };
 
 // Ambient bed level: base volume x the gain keyframes of build_timeline.py (ducks in silences, cut on the drop).
-const ambientVolume = (data: EpisodeData): number | ((f: number) => number) => {
-  const base = data.ambientVolume ?? 0.1;
+const ambientVolume = (data: EpisodeData, base = data.ambientVolume ?? 0.1): number | ((f: number) => number) => {
   const kf = data.ambientGain;
   if (!kf || kf.length < 2) return base;
   const xs = kf.map((k) => k[0]);
@@ -46,6 +47,25 @@ const regionDraw = (l: RegionLayer, frame: number, step: number): RegionDraw => 
   return { layer: l, progress: f >= 0 ? 1 : 0, alpha };
 };
 
+// Full-frame opaque shots (period shots, drawn sets): while one is on screen the map is hidden, so it is not drawn
+// (the map is one family of shots among others, not a permanent background; skipping it also speeds the render).
+const COVERING = new Set<Overlay["kind"]>(["shot", "set"]);
+const coveredAt = (overlays: Overlay[], frame: number) => overlays.some((o) => COVERING.has(o.kind) && o.t0 <= frame && frame < o.t1);
+
+const NoMap: React.FC<{ data: EpisodeData }> = ({ data }) => {
+  // an episode (or a stretch) without the map: the frame is always covered by a shot; this is only the safety ground
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const L = useMemo(() => layoutFor(width, height), [width, height]);
+  const step = data.stutter ?? 2;
+  const centre = (): [number, number] => [(L.focus.x0 + L.focus.x1) / 2, (L.focus.y0 + L.focus.y1) / 2];
+  return (
+    <AbsoluteFill style={{ background: "#1E120A", overflow: "hidden" }}>
+      <Overlays overlays={data.overlays ?? []} frame={frame} step={step} L={L} near={centre} />
+    </AbsoluteFill>
+  );
+};
+
 const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCollection> }> = ({ data, extra }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
@@ -53,6 +73,7 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
   const geo = useMemo(() => makeGeo(data.map ?? {}, data.places ?? {}, data.regions ?? {}, extra), [data, extra]);
   const track = useMemo(() => buildTrack(data.camera ?? [], geo, L, fps), [data.camera, geo, L, fps]);
   const step = data.stutter ?? 2;
+  const hidden = coveredAt(data.overlays ?? [], frame);
   const view = viewAt(track, frame, fps);
   const S = screenFor(view, L);
   const regions = (data.layers ?? []).filter((l): l is RegionLayer => l.kind === "region").map((l) => regionDraw(l, frame, step));
@@ -66,6 +87,7 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
   const haze = Math.min(1, Math.max(0, (view.tilt ?? 0) / 35));
   return (
     <AbsoluteFill style={{ background: C.sea, overflow: "hidden" }}>
+      {hidden ? null : (
       <AbsoluteFill style={{ transform: `translate(${jx}px, ${jy}px)` }}>
         <AbsoluteFill style={{ transform: tiltCss(T), transformOrigin: `${T.ox}px ${T.oy}px`, background: C.sea }}>
           {/* tilted: the sheet is drawn larger than the frame (above and on the sides), so its far edge is off screen */}
@@ -79,8 +101,24 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
           <AbsoluteFill style={{ background: `linear-gradient(180deg, ${C.sea} 0%, ${C.sea} ${6 * haze}%, transparent ${22 * haze}%, transparent 100%)`, opacity: haze }} />
         ) : null}
       </AbsoluteFill>
-      <PaperTexture />
+      )}
+      {hidden ? null : <PaperTexture />}
       <Overlays overlays={data.overlays ?? []} frame={frame} step={step} L={L} near={near} />
+    </AbsoluteFill>
+  );
+};
+
+const Picture: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCollection> }> = ({ data, extra }) => {
+  const { width, height } = useVideoConfig();
+  const L = useMemo(() => layoutFor(width, height), [width, height]);
+  const hasMap = (data.camera ?? []).length > 0;
+  const grade = data.era ? era().grade : null;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={grade && grade.filter !== "none" ? { filter: grade.filter } : undefined}>
+        {hasMap ? <MapEpisode data={data} extra={extra} /> : <NoMap data={data} />}
+      </AbsoluteFill>
+      {grade ? <EraGrade grade={grade} /> : null}
       {data.captions ? <Captions words={data.words} emphasis={data.emphasis ?? []} style={data.captions.style} L={L} /> : null}
     </AbsoluteFill>
   );
@@ -88,10 +126,10 @@ const MapEpisode: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCol
 
 export const Episode: React.FC<Props> = ({ data, extra }) => {
   if (!data) return <AbsoluteFill style={{ background: C.sea }} />;
-  applyPalette(data.palette);
+  applyEra(data.era, data.palette);
   return (
     <AbsoluteFill>
-      <MapEpisode data={data} extra={extra ?? {}} />
+      <Picture data={data} extra={extra ?? {}} />
       {(data.sfx ?? []).map((fx, i) => (
         <Sequence key={`fx${i}`} from={fx.at} layout="none">
           <Audio src={staticFile(fx.src)} volume={fx.vol ?? 0.4} />
@@ -99,6 +137,13 @@ export const Episode: React.FC<Props> = ({ data, extra }) => {
       ))}
       <Audio src={staticFile(data.voice)} volume={1} />
       {data.ambient ? <Audio src={staticFile(data.ambient)} volume={ambientVolume(data)} loop loopVolumeCurveBehavior="extend" /> : null}
+      {data.room ? <Audio src={staticFile(data.room)} volume={ambientVolume(data, data.roomVolume ?? 0.04)} loop loopVolumeCurveBehavior="extend" /> : null}
+      {(data.beds ?? []).map((b, i) => (
+        // the ambience of one shot (rain on the street, the press in the print shop), under the voice
+        <Sequence key={`bed${i}`} from={b.from} durationInFrames={Math.max(1, b.to - b.from)} layout="none">
+          <Audio src={staticFile(b.src)} volume={(f) => b.vol * interpolate(f, [0, 8, b.to - b.from - 8, b.to - b.from], [0, 1, 1, 0], clamp)} loop />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };

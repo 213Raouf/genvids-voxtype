@@ -14,6 +14,11 @@ Time values (when, until, landAt, markAt; camera "when", sfx "when"; `at` is alw
 Lifetimes: `when` (default scene start) -> `until` (or `hold` frames). Defaults: the geography stays
 (region, route, pin, label, zone, line: until the end), the annotations leave with their scene
 (icon, arrow, circle, every overlay). Each item gets its default sound (see SOUND) unless "sfx": false.
+
+Shots: a scene's "shot" ({"type": "desk" | "diorama" | "wall" | "map"}) says which family of shot it is. A period
+shot becomes a full-frame overlay covering the scene (the map is not drawn under it); its own times (doc.markAt,
+items[].at, figures[].at, cues) are words of the voice like everything else. "map" (or no shot) = the map scene.
+Era: the storyboard's "era" (remotion/src/eras.json) gives the default ambient bed, room tone, stutter and foley.
 """
 from __future__ import annotations
 
@@ -29,7 +34,9 @@ from common import FPS, ROOT, SFX_DIR, frame_size, ep_dir, master_text, narratio
 TAIL_S = 0.6  # silence kept after the last word (loop-friendly)
 PERSIST = {"region", "route", "pin", "label", "zone", "line"}
 LAYER_KINDS = PERSIST | {"icon", "arrow", "circle"}
-OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau", "document", "portrait", "macro", "coins", "calendar", "wipe", "set"}
+OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau", "document", "portrait", "macro", "coins", "calendar", "wipe", "set", "shot"}
+SHOT_TYPES = {"desk", "diorama", "wall", "map"}
+ERAS = {k: v for k, v in read_json(ROOT / "remotion" / "src" / "eras.json").items() if not k.startswith("_")}
 # default sound of each item (name, volume); "splash" icons use the splash sound
 SOUND = {
     "region": ("marker", 0.35), "route": ("pencil", 0.4), "pin": ("pop", 0.35), "label": None, "zone": ("brush", 0.35),
@@ -37,8 +44,22 @@ SOUND = {
     "fig": ("paper", 0.45), "note": ("marker", 0.3), "ransom": ("snip", 0.45), "stamp": ("stamp", 0.6),
     "paper": ("paper", 0.5), "figure": ("pop", 0.4), "tableau": ("paper", 0.5),
     "document": ("paper", 0.5), "portrait": ("paper", 0.45), "macro": ("thud", 0.4), "coins": ("tick", 0.35), "set": ("whoosh", 0.3),
-    "calendar": ("page", 0.45), "wipe": ("page", 0.5),
+    "calendar": ("page", 0.45), "wipe": ("page", 0.5), "shot": None,
 }
+# default sound of a period shot as it cuts in, and of what happens in it
+SHOT_SOUND = {"desk": ("paper", 0.45), "wall": None, "diorama": None}
+
+
+def shot_bed(shot: dict) -> str | None:
+    """Looped ambience under a period shot: rain on the street, the press in the print shop, waves at the harbour."""
+    if shot.get("type") != "diorama":
+        return None
+    w, place = shot.get("weather", "clear"), shot.get("place", "street")
+    if w == "rain":
+        return "rain"
+    if w == "snow":
+        return "wind"
+    return {"printshop": "press", "harbor": "waves"}.get(place)
 TIME_KEYS = ("when", "until", "hold", "sfx", "vol", "landAt", "markAt", "stampAt", "signAt")
 
 
@@ -127,6 +148,14 @@ def main() -> None:
     slug = sys.argv[1]
     ed, pd = ep_dir(slug), pub_dir(slug)
     sb = read_json(ed / "storyboard.json")
+    era_id = sb.get("era")
+    if era_id and era_id not in ERAS:
+        sys.exit(f"[x] era {era_id!r} unknown ({', '.join(ERAS)})")
+    era = ERAS.get(era_id, {})
+    esound = era.get("sound", {})
+    for kind, name in esound.get("foley", {}).items():  # the era's own foley (typewriter for a 1940s FIG card...)
+        if SOUND.get(kind):
+            SOUND[kind] = (name, SOUND[kind][1])
     al = read_json(ed / "build" / "alignment.json")
     text = norm_text(narration(sb))
     if (ed / "narration.txt").exists():
@@ -242,10 +271,49 @@ def main() -> None:
             t0 = -15
         return t0, min(total, max(t1, t0 + 6))
 
-    camera, layers, overlays, out_scenes = [], [], [], []
+    camera, layers, overlays, out_scenes, beds = [], [], [], [], []
+    map_scenes: list[int] = []
     fig_n, place_ids, region_ids = 0, set(sb.get("places", {})), set(sb.get("regions", {}))
     for si, s in enumerate(scenes):
-        out_scenes.append({"id": s["id"], "from": froms[si], "dur": max(1, tos[si] - froms[si]), "say": s.get("say", "")})
+        shot = s.get("shot") or {"type": "map"}
+        if shot.get("type") not in SHOT_TYPES:
+            sys.exit(f"[x] scene {s['id']}: shot type {shot.get('type')!r} unknown ({', '.join(sorted(SHOT_TYPES))})")
+        out_scenes.append({"id": s["id"], "from": froms[si], "dur": max(1, tos[si] - froms[si]), "say": s.get("say", ""), "shot": shot["type"]})
+        if shot["type"] == "map":
+            map_scenes.append(si)
+        else:
+            # a period shot: one full-frame overlay over the scene (by default), its inner beats on words
+            t0, t1 = lifetime({**shot, "until": shot.get("until", "scene")}, si, False)
+            out = {kk: vv for kk, vv in shot.items() if kk not in TIME_KEYS + ("ambience",)}
+            out.update({"kind": "shot", "id": shot.get("id", f"{s['id']}.shot"), "t0": t0, "t1": t1, "scene": s["id"]})
+            out["cues"] = {k: cue(v, si, f"shot.cues.{k}") for k, v in shot.get("cues", {}).items()}
+            add_sound(shot.get("sfx"), SHOT_SOUND.get(shot["type"]), max(0, t0), si)
+            if "doc" in shot:
+                doc = dict(shot["doc"])
+                for k, snd in (("markAt", ("marker", 0.35)), ("strikeAt", ("marker", 0.4)), ("signAt", ("pencil", 0.35)), ("stampAt", ("stamp", 0.6))):
+                    if k in doc:
+                        doc[k] = cue(doc[k], si, f"shot.doc.{k}")
+                        add_sound(None, snd, doc[k], si)
+                out["doc"] = doc
+            if "items" in shot:
+                items = []
+                for n, it in enumerate(shot["items"]):
+                    it = dict(it)
+                    it["at"] = cue(it["at"], si, f"shot.items[{n}].at") if "at" in it else max(0, t0) + 6 + n * 20
+                    if it.get("src"):
+                        it["src"] = copy_asset(it["src"])
+                    add_sound(it.pop("sfx", None), ("pin", 0.45) if shot.get("surface", "cork") in ("cork", "wood") else ("paper", 0.4), it["at"], si)
+                    if it.get("stamp"):
+                        add_sound(None, ("stamp", 0.55), it["at"] + 10, si)
+                    items.append(it)
+                out["items"] = items
+            if "figures" in shot:
+                out["figures"] = [{**p, **({"at": cue(p["at"], si, f"shot.figures[{n}].at")} if "at" in p else {})} for n, p in enumerate(shot["figures"])]
+            overlays.append(out)
+            amb = shot.get("ambience", shot_bed(shot))
+            if amb:
+                name, vol = (amb["name"], amb.get("vol", 0.08)) if isinstance(amb, dict) else (amb, 0.08)
+                beds.append({"src": sfx_path(name), "from": max(0, t0), "to": t1, "vol": vol})
         cams = s.get("camera") or []
         for k in cams if isinstance(cams, list) else [cams]:
             key = {kk: vv for kk, vv in k.items() if kk not in ("when", "dur", "sfx")}
@@ -331,8 +399,19 @@ def main() -> None:
             check_ref(v, f"{l['id']}")
         if l["kind"] == "region" and l["region"] not in region_ids:
             sys.exit(f"[x] {l['id']}: unknown region {l['region']!r}")
-    if not camera or camera[0]["at"] > 0:
-        sys.exit("[x] the first scene needs a camera key at its start (the opening shot)")
+    # the map is a family of shots, not a permanent background: an episode may have no map at all
+    if map_scenes:
+        first = froms[map_scenes[0]]
+        if not camera or min(k["at"] for k in camera) > first:
+            sys.exit(f"[x] scene {ids[map_scenes[0]]} is a map shot: it needs a camera key at its start (no camera, no map)")
+        if froms[0] == 0 and map_scenes[0] == 0 and camera[0]["at"] > 0:
+            sys.exit("[x] the first scene needs a camera key at its start (the opening shot)")
+        if camera and not any(k["at"] <= 0 for k in camera):  # the track starts where the map is first seen
+            camera.sort(key=lambda k: k["at"])
+            camera.insert(0, {**camera[0], "at": 0, "move": "cut", "dur": 0})
+    elif camera:
+        print("[!] camera keys but no map scene: they are ignored")
+        camera = []
 
     regions = {}
     for rid, r in sb.get("regions", {}).items():
@@ -372,7 +451,8 @@ def main() -> None:
                         sfx.append({"src": sfx_path(name), "at": max(0, at), "vol": vol})
                 drops.append((d_f, float(d.get("silence", 0.6)), float(d.get("swell", 1.4)), float(d.get("swell_gain", 2.2))))
 
-    amb = sb.get("ambient", "pizz")
+    amb = sb.get("ambient", esound.get("ambient", "pizz"))
+    room = sb.get("room", esound.get("room"))
     cap = sb.get("captions", {"style": "paper"})
     data = {
         "slug": slug, "fps": FPS, "width": frame_size(sb)[0], "height": frame_size(sb)[1], "durationInFrames": total,
@@ -383,7 +463,11 @@ def main() -> None:
         "words": wlist,
         "emphasis": sb.get("emphasis", []),
         "captions": ({"style": "paper"} if cap is True else cap) or None,
-        "stutter": sb.get("stutter", 2),
+        "stutter": sb.get("stutter", era.get("stutter", 2)),
+        "era": era_id,
+        "room": sfx_path(room) if room else None,
+        "roomVolume": sb.get("room_volume", esound.get("roomVolume", 0.04)),
+        "beds": beds,
         "palette": sb.get("palette"),
         "map": mp,
         "places": sb.get("places", {}),
@@ -396,7 +480,7 @@ def main() -> None:
     }
     write_json(pd / "episode.json", data)
     write_json(ed / "build" / "props.json", {"slug": slug})
-    print(f"[ok] episode.json: {len(out_scenes)} scenes, {len(camera)} camera keys, {len(layers)} map layers, "
+    print(f"[ok] episode.json: {len(out_scenes)} scenes ({len(map_scenes)} on the map), era {era_id or '-'}, {len(camera)} camera keys, {len(layers)} map layers, "
           f"{len(overlays)} overlays, {len(sfx)} sounds, {total / FPS:.1f}s")
 
 
