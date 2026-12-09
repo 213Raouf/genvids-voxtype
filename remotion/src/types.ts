@@ -1,3 +1,4 @@
+import type { World } from "./worlds";
 // episode.json, written by scripts/build_timeline.py from the storyboard (references/storyboard-schema.md).
 // Every frame here is ABSOLUTE (frame of the whole video): the map is one continuous world, not a list of shots.
 import type { Palette } from "./theme";
@@ -363,8 +364,8 @@ export type EpisodeData = {
   words: Word[];
   emphasis: string[];
   captions: { style: "paper" | "bold" } | null;
-  era?: string | null; // era pack (eras.json)
-  room?: string | null; // room tone of the era, looped under the whole video (hearth, press, teletype...)
+  world?: World | null; // the episode's visual world, resolved by build_timeline (worlds.json preset + storyboard overrides)
+  room?: string | null; // room tone of the world, looped under the whole video (hearth, press, teletype, hum, cicadas...)
   roomVolume?: number;
   beds?: Bed[];
   stutter?: number; // graphics on twos (default 2)

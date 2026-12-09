@@ -9,9 +9,10 @@ Paper & ink foley, one per kind of map action (build_timeline.py picks the defau
   whoosh  soft air move (camera flights)                        thud    dull desk knock
   inhale / hit / boom   the drop after the hook (delivery.json "drop")
 Ambient beds (seamless loops): pizz (curious pizzicato pulse, Vox-like explainer bed), drone (dark, for grave stories).
-Period foley (era packs, remotion/src/eras.json): typewriter (a few keys), pin (thumbtack on cork).
-Room tones and shot ambiences (seamless loops, played low under the voice): hearth (fire crackle, 1860s room), press
-(printing press, 1900s), teletype (1940s), radio (static, 1960s), rain, wind (snow), waves (harbour).
+World foley (remotion/src/worlds.json): typewriter (a few keys), pin (thumbtack on cork).
+Room tones and shot ambiences (seamless loops, played low under the voice): hearth (fire crackle), press (printing press),
+teletype, radio (valve static), hum (air conditioning and servers of a modern room, a faint beep), cicadas (heat),
+rain, wind (snow), waves (harbour).
 """
 from __future__ import annotations
 
@@ -286,6 +287,26 @@ def build_period():
     tr = t(T)
     rd = band(r.standard_normal(len(tr)), 6, 1) * (0.6 + 0.4 * np.sin(2 * np.pi * tr / 5)) + np.sin(2 * np.pi * 60 * tr) * 0.05
     save("radio", loop(rd), 0.25)
+
+    # hum: a modern room (air conditioning hiss, server fans, mains hum), a soft beep now and then
+    T = 12
+    th = t(T)
+    hm = lowpass(r.standard_normal(len(th)), 40) * 0.5 + band(r.standard_normal(len(th)), 8, 2) * 0.08
+    hm += (np.sin(2 * np.pi * 100 * th) * 0.06 + np.sin(2 * np.pi * 200 * th) * 0.025) * (0.85 + 0.15 * np.sin(2 * np.pi * th / 6))
+    for at in (3.1, 9.4):
+        i, n = sec(at), sec(0.09)
+        hm[i: i + n] += np.sin(2 * np.pi * 1760 * t(0.09)) * env(n, 0.004, 0.02) * 0.05
+    save("hum", loop(hm), 0.3)
+
+    # cicadas: a hot afternoon (pulsing high buzz in two or three trees, swelling and fading)
+    T = 12
+    tc = t(T)
+    cc = np.zeros(len(tc))
+    for k, (f0, rate, ph) in enumerate(((4300, 38, 0.0), (5100, 44, 1.7), (3800, 31, 3.1))):
+        buzz = band(r.standard_normal(len(tc)), 2, 1) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * rate * tc)))
+        carrier = np.sin(2 * np.pi * f0 * tc + ph) * 0.3 + buzz * 0.7
+        cc += carrier * (0.25 + 0.75 * np.clip(np.sin(2 * np.pi * tc / (6 + 2 * k) + ph), 0, 1) ** 2) * (0.5 if k else 0.7)
+    save("cicadas", loop(cc), 0.22)
 
 
 if __name__ == "__main__":

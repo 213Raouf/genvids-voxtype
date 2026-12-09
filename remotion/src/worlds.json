@@ -1,7 +1,8 @@
 {
-  "_doc": "Era packs: one per episode (storyboard \"era\"). Read by remotion/src/eras.ts (look) and scripts/build_timeline.py (sound, stutter). Fonts are roles: head = FIG headlines and shot titles, tag = FIG tag and dates, doc = documents, display = letterpress / headlines, hand = handwriting. stutter 2.5 = graphics at 12 images/s over a 30 fps camera.",
+  "_doc": "Visual worlds: what a subject looks, feels and sounds like (a period, but also a mood, a milieu, a climate). The storyboard picks one (\"world\": \"1940s-wartime\") or composes its own on a base (\"world\": {\"base\": \"ops-room\", \"year\": 2019, ...any key below}): scripts/build_timeline.py deep-merges it and writes the full world into episode.json (remotion/src/worlds.ts applies it). year dresses people, desk, buildings, ships and lamps. Fonts are roles: head = FIG headlines and shot titles, tag = FIG tag and dates, doc = documents, display = letterpress / headlines, hand = handwriting. Optional: wallColor, desk (surface colour), deskTexture (wood | plain), sky {day|dusk|night: [top, horizon]}, ground (diorama street). stutter 2.5 = graphics at 12 images/s over a 30 fps camera.",
   "1860s-parchment": {
     "label": "XIXe : parchemin, encre sépia, bougie",
+    "year": 1865,
     "palette": {"paper": "#EADBBE", "card": "#F2E6CB", "land": "#F1E6CF", "sea": "#DCCDAE", "ink": "#2A1D12", "inkSoft": "#6A5440", "ochre": "#B8862E", "red": "#8E2A1E", "blue": "#2F4766", "green": "#56683A", "marker": "#EAC54F", "gold": "#B8924A"},
     "grade": {"filter": "sepia(0.32) saturate(0.78) contrast(1.04)", "tint": "#C08A4A", "tintBlend": "soft-light", "tintOpacity": 0.28, "grain": 0.5, "flicker": 0.025, "scratches": 0, "dust": 0.35, "vignette": 0.5, "warm": 0.18},
     "light": "candle",
@@ -13,6 +14,7 @@
   },
   "1900s-newsprint": {
     "label": "1900 : papier journal, gravure tramée, bec de gaz",
+    "year": 1905,
     "palette": {"paper": "#E6E0CE", "card": "#EEE9D9", "land": "#EFEADB", "sea": "#D9D3C0", "ink": "#161514", "inkSoft": "#55514A", "ochre": "#B9923A", "red": "#A82E25", "blue": "#33475E", "green": "#4D6643", "marker": "#F0D04A", "gold": "#B99A55"},
     "grade": {"filter": "sepia(0.18) saturate(0.7) contrast(1.08)", "tint": "#B89A6A", "tintBlend": "soft-light", "tintOpacity": 0.22, "grain": 0.55, "flicker": 0.03, "scratches": 0.2, "dust": 0.3, "vignette": 0.45, "warm": 0.12},
     "light": "gas",
@@ -24,6 +26,7 @@
   },
   "1940s-wartime": {
     "label": "1940 : grain 16 mm, bleu acier, pochoir, téléscripteur",
+    "year": 1940,
     "palette": {"paper": "#DAD5C7", "card": "#E6E1D3", "land": "#E3DED0", "sea": "#A7B2B6", "ink": "#1A1D21", "inkSoft": "#4C5258", "ochre": "#8C7B3C", "red": "#A3271F", "blue": "#3E5466", "green": "#566246", "marker": "#F2C62E", "gold": "#A88F55", "seaLine": "#3E4A52", "seaInk": "#2A3036"},
     "grade": {"filter": "saturate(0.64) contrast(1.12) brightness(0.98)", "tint": "#4A6378", "tintBlend": "soft-light", "tintOpacity": 0.26, "grain": 0.75, "flicker": 0.05, "scratches": 0.6, "dust": 0.5, "vignette": 0.6, "warm": 0},
     "light": "lamp",
@@ -35,6 +38,7 @@
   },
   "1960s-space-age": {
     "label": "1960 : Kodachrome chaud, moutarde et sarcelle, Futura",
+    "year": 1965,
     "palette": {"paper": "#F0E8D6", "card": "#F6F0E2", "land": "#F3ECDC", "sea": "#CFDCD6", "ink": "#22252B", "inkSoft": "#5A5E66", "ochre": "#E0A32E", "red": "#D4472B", "blue": "#2A6F97", "green": "#6A8F3A", "marker": "#F2D14B", "gold": "#C99A3E"},
     "grade": {"filter": "saturate(0.88) contrast(1.06) sepia(0.12)", "tint": "#F2B36B", "tintBlend": "soft-light", "tintOpacity": 0.2, "grain": 0.42, "flicker": 0.015, "scratches": 0.1, "dust": 0.2, "vignette": 0.4, "warm": 0.1},
     "light": "fluorescent",
@@ -46,6 +50,7 @@
   },
   "modern-dossier": {
     "label": "Aujourd'hui : dossier d'enquête, papier blanc, surligneur",
+    "year": 2024,
     "palette": {"paper": "#EFEDE7", "card": "#F7F6F2", "land": "#F4F2EC", "sea": "#DCDDD8", "ink": "#121212", "inkSoft": "#55565A", "ochre": "#E3A21A", "red": "#E0352B", "blue": "#2457A6", "green": "#3F8A4E", "marker": "#FFE14D", "gold": "#C9A04A"},
     "grade": {"filter": "contrast(1.04)", "tint": "#FFFFFF", "tintBlend": "soft-light", "tintOpacity": 0, "grain": 0.28, "flicker": 0, "scratches": 0, "dust": 0, "vignette": 0.3, "warm": 0},
     "light": "daylight",
@@ -54,5 +59,52 @@
     "fonts": {"head": "Inter, Helvetica, sans-serif", "tag": "'Courier Prime', monospace", "doc": "'Courier Prime', monospace", "display": "Anton, Impact, sans-serif", "hand": "'Permanent Marker', cursive"},
     "sound": {"ambient": "pizz", "room": null, "roomVolume": 0, "foley": {}},
     "stutter": 2
+  },
+  "cold-war-files": {
+    "label": "Guerre froide : dossier classifié, vert-de-gris, néon de bureau, tension",
+    "year": 1962,
+    "palette": {"paper": "#E2E0D2", "card": "#ECEADF", "land": "#E6E4D7", "sea": "#B9C2B8", "ink": "#1B1F1C", "inkSoft": "#4E5650", "ochre": "#A08A3E", "red": "#B3261E", "blue": "#2E4B5C", "green": "#4E6B4A", "marker": "#F4D23A", "gold": "#A8915A", "seaLine": "#56645A", "seaInk": "#2C3430"},
+    "grade": {"filter": "saturate(0.62) contrast(1.1) brightness(0.97)", "tint": "#5E7A66", "tintBlend": "soft-light", "tintOpacity": 0.3, "grain": 0.55, "flicker": 0.02, "scratches": 0.15, "dust": 0.25, "vignette": 0.62, "warm": 0},
+    "light": "fluorescent",
+    "wall": "concrete",
+    "wallColor": "#7C847A",
+    "desk": "#5B5F58",
+    "deskTexture": "plain",
+    "props": ["typewriter", "folder", "phone", "cigarette"],
+    "fonts": {"head": "Anton, 'Bebas Neue', sans-serif", "tag": "'Courier Prime', monospace", "doc": "'Courier Prime', monospace", "display": "'Saira Stencil One', Anton, sans-serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "drone", "room": "radio", "roomVolume": 0.03, "foley": {"fig": "typewriter"}},
+    "stutter": 2.5
+  },
+  "ops-room": {
+    "label": "Salle de crise, aujourd'hui : écrans dans la pénombre, bleu nuit et ambre, ronronnement des serveurs",
+    "year": 2024,
+    "palette": {"paper": "#E9ECEE", "card": "#F4F6F7", "land": "#E7EAEC", "sea": "#C9D3DA", "ink": "#0F1419", "inkSoft": "#4A5560", "ochre": "#F0A020", "red": "#E5383B", "blue": "#1F6FB2", "green": "#2E9E6B", "marker": "#FFD23F", "gold": "#D4A24C"},
+    "grade": {"filter": "contrast(1.08) saturate(0.95) brightness(0.96)", "tint": "#1E3A5F", "tintBlend": "soft-light", "tintOpacity": 0.32, "grain": 0.22, "flicker": 0, "scratches": 0, "dust": 0, "vignette": 0.55, "warm": 0},
+    "light": "neon",
+    "wall": "screens",
+    "wallColor": "#1A2430",
+    "desk": "#2B3138",
+    "deskTexture": "plain",
+    "sky": {"day": ["#9FB4C4", "#E2E4DE"], "dusk": ["#1E2A44", "#C9784A"], "night": ["#070B14", "#1B2638"]},
+    "props": ["phone_modern", "folder", "coffee", "pen"],
+    "fonts": {"head": "Inter, Helvetica, sans-serif", "tag": "'Courier Prime', monospace", "doc": "Inter, Helvetica, sans-serif", "display": "Anton, Impact, sans-serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "drone", "room": "hum", "roomVolume": 0.04, "foley": {}},
+    "stutter": 2
+  },
+  "sun-bleached": {
+    "label": "Chaleur écrasante : lumière blanche, couleurs délavées, poussière (désert, tropiques, été) ; régler l'année",
+    "year": 1950,
+    "palette": {"paper": "#F1E4C8", "card": "#F7ECD6", "land": "#F2E2C2", "sea": "#BFD8D2", "ink": "#2B2118", "inkSoft": "#6E5C48", "ochre": "#D9902A", "red": "#C2412D", "blue": "#2C7A8C", "green": "#6E8A3A", "marker": "#FFC814", "gold": "#CFA24E"},
+    "grade": {"filter": "saturate(0.9) contrast(1.0) brightness(1.04) sepia(0.06)", "tint": "#F4C27A", "tintBlend": "soft-light", "tintOpacity": 0.3, "grain": 0.4, "flicker": 0.01, "scratches": 0.05, "dust": 0.45, "vignette": 0.35, "warm": 0.25},
+    "light": "daylight",
+    "wall": "plaster",
+    "wallColor": "#D9C7A4",
+    "desk": "#8A6A44",
+    "sky": {"day": ["#9CC6D6", "#F6E7C4"], "dusk": ["#5A4A6A", "#F0A050"], "night": ["#101828", "#3A3448"]},
+    "ground": "#C9AE80",
+    "props": ["watch", "pen", "folder", "spectacles"],
+    "fonts": {"head": "Anton, 'Bebas Neue', sans-serif", "tag": "'Courier Prime', monospace", "doc": "'Courier Prime', monospace", "display": "'Abril Fatface', Georgia, serif", "hand": "'Permanent Marker', cursive"},
+    "sound": {"ambient": "pizz", "room": "cicadas", "roomVolume": 0.035, "foley": {}},
+    "stutter": 2.5
   }
 }

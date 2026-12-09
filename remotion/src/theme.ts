@@ -70,8 +70,8 @@ export const TYPE = "'Courier Prime', 'Courier New', monospace"; // FIG tags, da
 export const ELITE = "'Special Elite', 'Courier Prime', monospace"; // typewritten documents
 export const SANS = "Inter, Helvetica, Arial, sans-serif";
 
-// Typographic roles, set by the era pack of the episode (eras.ts, applyEra): FIG headlines, tags and dates,
-// documents, letterpress / headlines, handwriting. Without an era: the default "engraved paper & ink" faces.
+// Typographic roles, set by the episode's world (worlds.ts, applyWorld): FIG headlines, tags and dates,
+// documents, letterpress / headlines, handwriting. Without a world: the default "engraved paper & ink" faces.
 const DEFAULT_F = { head: SERIF, tag: TYPE, doc: ELITE, display: "Anton, Impact, sans-serif", hand: MARKER };
 export const F = { ...DEFAULT_F };
 export type FontRoles = typeof F;

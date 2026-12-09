@@ -150,15 +150,17 @@ def check_script(sb: dict, ed: Path, text: str) -> None:
     if rv.exists() and "go/no-go" not in rv.read_text(encoding="utf-8").lower():
         W("[angle] review.md sans section Go/No-Go (references/format-and-angle.md)")
     # the "I didn't know that" fact and the bridge to today: found BEFORE the script (research-protocol.md)
-    strict = bool(sb.get("era"))  # the period grammar (era packs) came with these rules; older episodes only warn
+    has_world = bool(sb.get("world") or sb.get("era"))
+    strict = has_world  # the "living archive" grammar (worlds) came with these rules; older episodes only warn
     for key, what in (("surprise", "fait contre-intuitif (le détail humain, l'erreur bête, la coïncidence ironique)"),
-                      ("bridge", "pont avec aujourd'hui (date anniversaire, actualité de la semaine)")):
+                      ("bridge", "pont avec le spectateur d'aujourd'hui (anniversaire, actualité, ce que ça change pour lui)")):
         v = facts.get(key)
         if not v or not (v.get("claim") if isinstance(v, dict) else v) or (isinstance(v, dict) and not v.get("sources")):
             (E if strict else W)(f"[angle] facts.json sans « {key} » sourcé : {what}")
 
 
 def check_timing(sb: dict, ep: dict) -> None:
+    has_world = bool(sb.get("world") or sb.get("era"))
     total = ep["durationInFrames"]
     dur = total / FPS
     words = ep["words"]
@@ -217,18 +219,19 @@ def check_timing(sb: dict, ep: dict) -> None:
         if len(places) < 2:
             W(f"[carte] la caméra ne visite que {len(places)} lieu(x) : la carte explique-t-elle vraiment quelque chose ici ?")
         if not any(l["kind"] in ("route", "region", "arrow", "line", "zone") for l in ep["layers"]):
-            E("[carte] des plans de carte sans route, région, flèche, ligne ni zone : une carte décorative. Y tracer le mouvement, ou la remplacer par un plan d'époque")
-        if sb.get("era") and map_s / dur > 0.6:
+            E("[carte] des plans de carte sans route, région, flèche, ligne ni zone : une carte décorative. Y tracer le mouvement, ou la remplacer par un plan bureau, diorama ou mur")
+        if has_world and map_s / dur > 0.6:
             W(f"[carte] {100 * map_s / dur:.0f} % de la vidéo sur la carte : le piège du tout-carte. La carte pour les mouvements, routes, frontières ; bureau, diorama ou mur pour l'humain et le politique")
     first = min((x["t0"] for x in ep["layers"] + ep["overlays"]), default=total)
     if first > 3 and not (ep["map"].get("cartouche") or {}).get("t0", 99) <= 3:
         W(f"[accroche] rien n'apparaît à l'image avant {first / FPS:.1f} s : la frame 0 doit déjà dire quelque chose")
-    if not sb.get("era"):
-        W("[époque] pas d'« era » dans le storyboard : choisir un pack d'époque (1860s-parchment, 1900s-newsprint, 1940s-wartime, 1960s-space-age, modern-dossier)")
+    if not has_world:
+        W("[monde] pas de « world » dans le storyboard : composer le monde visuel du sujet (ambiance, lieu, époque, lumière, sons), "
+          "d'après un préréglage de remotion/src/worlds.json (references/visual-grammar.md)")
     elif dur > 50:
         fams = {o.get("type") for o in ep["overlays"] if o["kind"] == "shot"}
         if len(fams) < 2:
-            W(f"[montage] une seule famille de plan d'époque ({', '.join(sorted(f for f in fams if f)) or 'aucune'}) : alterner bureau d'archives, diorama, mur de coupures (et la carte quand l'espace explique)")
+            W(f"[montage] une seule famille de plan hors carte ({', '.join(sorted(f for f in fams if f)) or 'aucune'}) : alterner bureau d'archives, diorama, mur de coupures (et la carte quand l'espace explique)")
     # nothing new in the last 15 s: a place counts as new only if it is far (300 km+) from every place already shown
     last15 = total - 15 * FPS
     pl = ep.get("places", {})

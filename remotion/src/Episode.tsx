@@ -3,8 +3,8 @@ import { AbsoluteFill, CalculateMetadataFunction, Sequence, interpolate, staticF
 import { Audio } from "@remotion/media";
 import type { FeatureCollection } from "geojson";
 import { C, EASE, clamp, layoutFor, stepped } from "./theme";
-import { applyEra, era } from "./eras";
-import { EraGrade } from "./components/EraGrade";
+import { applyWorld, world } from "./worlds";
+import { WorldGrade } from "./components/WorldGrade";
 import type { EpisodeData, EpisodeProps, Overlay, RegionLayer } from "./types";
 import { buildTrack, makeGeo, screenFor, shiftScreen, viewAt } from "./map/camera";
 import { BaseMap, type RegionDraw } from "./map/BaseMap";
@@ -112,13 +112,13 @@ const Picture: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCollec
   const { width, height } = useVideoConfig();
   const L = useMemo(() => layoutFor(width, height), [width, height]);
   const hasMap = (data.camera ?? []).length > 0;
-  const grade = data.era ? era().grade : null;
+  const grade = data.world ? world().grade : null;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={grade && grade.filter !== "none" ? { filter: grade.filter } : undefined}>
         {hasMap ? <MapEpisode data={data} extra={extra} /> : <NoMap data={data} />}
       </AbsoluteFill>
-      {grade ? <EraGrade grade={grade} /> : null}
+      {grade ? <WorldGrade grade={grade} /> : null}
       {data.captions ? <Captions words={data.words} emphasis={data.emphasis ?? []} style={data.captions.style} L={L} /> : null}
     </AbsoluteFill>
   );
@@ -126,7 +126,7 @@ const Picture: React.FC<{ data: EpisodeData; extra: Record<string, FeatureCollec
 
 export const Episode: React.FC<Props> = ({ data, extra }) => {
   if (!data) return <AbsoluteFill style={{ background: C.sea }} />;
-  applyEra(data.era, data.palette);
+  applyWorld(data.world, data.palette);
   return (
     <AbsoluteFill>
       <Picture data={data} extra={extra ?? {}} />

@@ -4,7 +4,7 @@
 import React from "react";
 import { interpolate } from "remotion";
 import { C, EASE, EASE_IN_OUT, F, clamp, rand } from "../theme";
-import type { LightKind } from "../eras";
+import type { LightKind } from "../worlds";
 
 export const H = 1920;
 
@@ -144,7 +144,7 @@ export const LightPool: React.FC<{ kind: LightKind; x: number; y: number; W: num
     : kind === "gas" ? 1 + Math.sin(f / 6.1) * 0.025
     : kind === "fluorescent" ? 1 + (rand(`fl${Math.floor(f / 2)}`) > 0.97 ? -0.15 : 0)
     : 1;
-  const col = kind === "candle" ? "#FFC46B" : kind === "gas" ? "#FFD48A" : kind === "lamp" ? "#FFE2A6" : kind === "fluorescent" ? "#E6F4EE" : kind === "neon" ? "#FF7A8A" : "#FFF4DC";
+  const col = kind === "candle" ? "#FFC46B" : kind === "gas" ? "#FFD48A" : kind === "lamp" ? "#FFE2A6" : kind === "fluorescent" ? "#E6F4EE" : kind === "neon" ? "#8FD3FF" : "#FFF4DC";
   const dark = kind === "daylight" || kind === "fluorescent" ? 0.32 : kind === "candle" ? 0.72 : 0.6;
   const r = kind === "candle" ? 900 : kind === "daylight" ? 1700 : 1200;
   return (

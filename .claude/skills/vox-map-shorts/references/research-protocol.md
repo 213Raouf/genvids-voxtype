@@ -36,12 +36,20 @@ Sans paradoxe, sans fait surprenant ou sans chaîne causale : Go/No-Go = NO (`re
 Pour chaque pivot : ce qui le provoque, ce qu'il change, et la source qui fait ce lien. Un lien de cause que la source n'écrit
 pas est une interprétation : on l'attribue ou on ne l'affirme pas.
 
-## L'époque (choisir le pack)
-Noter dans `visual_notes` ce que montrent les sources visuelles : vêtements (chapeaux, manteaux, uniformes), architecture
-(façades, toits, éclairage au gaz ou électrique), objets (plume, machine à écrire, téléscripteur, téléphone), documents (forme d'un
-télégramme, une de journal). Puis choisir le pack d'époque du storyboard (`references/visual-grammar.md`) : `1860s-parchment`,
-`1900s-newsprint`, `1940s-wartime`, `1960s-space-age`, `modern-dossier`. Un écart (une histoire de 1830 dans le pack 1860) se
-note et ne se cache pas.
+## Le monde visuel (ce qu'on voit, entend et ressent)
+La recherche sert aussi l'ambiance : chaque sujet a son monde, à composer, pas à tirer d'un catalogue « vieux papier ». Noter
+dans `visual_notes` ce que montrent les sources (photos, films, gravures, reportages) :
+- **lieu et climat** : architecture, rues, sol, végétation, ciel, saison, météo, lumière du jour (chaleur blanche, grisaille,
+  nuit polaire) ;
+- **milieu** : où se prennent les décisions et quels objets on y manipule (bureau de ministre, salle de marché, rédaction,
+  laboratoire, passerelle de navire, salle de crise) ; quels documents existent (lettre, télégramme, une, rapport, dossier,
+  télex, e-mail) ;
+- **gens** : vêtements, uniformes, coiffes ;
+- **sons** : ce qu'on entendait dans ces lieux (presse, téléscripteur, radio, serveurs, cigales, mer, pluie) ;
+- **écriture** : typographie des journaux, des affiches, des documents de l'époque ou du milieu ;
+- **émotion** : ce que les témoins disent avoir ressenti (peur, euphorie, ennui, chaleur, urgence).
+Puis composer le `world` du storyboard (`references/visual-grammar.md` : les six questions, un préréglage de départ, les
+réglages propres au sujet). Un écart (une histoire de 1830 sur la base du monde 1860) se note et ne se cache pas.
 
 ## facts.json
 ```json
@@ -58,7 +66,7 @@ note et ne se cache pas.
 ```
 - `value` contient les nombres **tels qu'écrits dans le script et à l'écran** (le contrôle compare).
 - `convicted` : `true` seulement si une condamnation est documentée.
-- `surprise` et `bridge` sont **obligatoires** (contrôlé par `check_episode.py`, bloquant dès que le storyboard a une `era`).
+- `surprise` et `bridge` sont **obligatoires** (contrôlé par `check_episode.py`, bloquant dès que le storyboard a un `world`). Pour un sujet d'actualité, le pont dit ce que ça change pour le spectateur ou ce qui se joue cette semaine.
 
 ## Langage juridique
 | Situation | Écrire |

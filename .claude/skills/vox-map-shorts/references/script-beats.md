@@ -5,7 +5,7 @@
   ligne surlignée, un tampon, une coupure épinglée, un passant qui entre, une coupe vers un autre plan).
   Si une ligne ne fait rien bouger, la fusionner ou la couper.
 - **Le paradoxe d'abord** (ligne 1, ≤ 3 s) : une conséquence absurde ou un contraste choc. Jamais une date seule ni un contexte
-  lent (« In 1888... » n'est permis que si la même phrase porte le contraste). Lignes 2-3 : l'ancrage d'époque (qui, où, quand)
+  lent (« In 1888... » n'est permis que si la même phrase porte le contraste). Lignes 2-3 : l'ancrage dans le monde du sujet (qui, où, quand)
   et le retournement, suivi d'un **drop** (silence franc).
 - **La chaîne mais / donc** : chaque ligne répond à la micro-question que la précédente a laissée (« Pourquoi ? », « Et alors ? »,
   « Comment ? ») et en ouvre une autre. Chaque transition est une cause, un obstacle ou une réponse (« So... », « But... »,
@@ -27,6 +27,6 @@ Le `drop` ajoute inspiration + impact + coupure de la nappe à la fin de la lign
 
 ## review.md (la seule validation humaine)
 Sections : Angle (le paradoxe en une phrase), **Go/No-Go** (histoire + lignes qui ont besoin de la carte), Fait surprenant,
-Pont avec aujourd'hui, Époque (pack choisi et pourquoi), Script numéroté (rôles), Chaîne causale (donc / mais), Plan de plans
+Pont avec aujourd'hui, Monde visuel (ambiance, lieu, lumière, sons, et le `world` composé), Script numéroté (rôles), Chaîne causale (donc / mais), Plan de plans
 (une famille par ligne : bureau, diorama, mur, carte, scène), Chiffres dits = chiffres à l'écran, Sources principales.
 Écrit en français, script dans la langue de la vidéo (anglais par défaut).

@@ -18,7 +18,9 @@ Lifetimes: `when` (default scene start) -> `until` (or `hold` frames). Defaults:
 Shots: a scene's "shot" ({"type": "desk" | "diorama" | "wall" | "map"}) says which family of shot it is. A period
 shot becomes a full-frame overlay covering the scene (the map is not drawn under it); its own times (doc.markAt,
 items[].at, figures[].at, cues) are words of the voice like everything else. "map" (or no shot) = the map scene.
-Era: the storyboard's "era" (remotion/src/eras.json) gives the default ambient bed, room tone, stutter and foley.
+World: the storyboard's "world" (alias "era") is a preset of remotion/src/worlds.json, or an object composed on one
+({"base": "ops-room", "year": 2019, "grade": {...}, "sound": {"room": "rain"}}): resolved here (deep merge) and written
+whole into episode.json. It gives the look, and the default ambient bed, room tone, stutter and foley.
 """
 from __future__ import annotations
 
@@ -36,7 +38,34 @@ PERSIST = {"region", "route", "pin", "label", "zone", "line"}
 LAYER_KINDS = PERSIST | {"icon", "arrow", "circle"}
 OVERLAY_KINDS = {"fig", "note", "ransom", "stamp", "paper", "figure", "tableau", "document", "portrait", "macro", "coins", "calendar", "wipe", "set", "shot"}
 SHOT_TYPES = {"desk", "diorama", "wall", "map"}
-ERAS = {k: v for k, v in read_json(ROOT / "remotion" / "src" / "eras.json").items() if not k.startswith("_")}
+WORLDS = {k: v for k, v in read_json(ROOT / "remotion" / "src" / "worlds.json").items() if not k.startswith("_")}
+WORLD_KEYS = {"label", "year", "palette", "grade", "light", "wall", "wallColor", "desk", "deskTexture", "sky", "ground",
+              "props", "fonts", "sound", "stutter"}
+
+
+def deep_merge(a: dict, b: dict) -> dict:
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = deep_merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def resolve_world(spec) -> dict | None:
+    """storyboard "world" -> the full world: a preset id, or {"base": <preset>, ...overrides} (any key of a preset)."""
+    if not spec:
+        return None
+    if isinstance(spec, str):
+        spec = {"base": spec}
+    base = spec.get("base", "modern-dossier")
+    if base not in WORLDS:
+        sys.exit(f"[x] world {base!r} unknown ({', '.join(WORLDS)})")
+    unknown = set(spec) - WORLD_KEYS - {"base", "id"}
+    if unknown:
+        sys.exit(f"[x] world: unknown keys {sorted(unknown)} (allowed: base, {', '.join(sorted(WORLD_KEYS))})")
+    w = deep_merge(WORLDS[base], {k: v for k, v in spec.items() if k not in ("base", "id")})
+    w["id"] = spec.get("id", base if len(spec) == 1 else f"{base}+custom")
+    w["base"] = base
+    return w
 # default sound of each item (name, volume); "splash" icons use the splash sound
 SOUND = {
     "region": ("marker", 0.35), "route": ("pencil", 0.4), "pin": ("pop", 0.35), "label": None, "zone": ("brush", 0.35),
@@ -148,12 +177,10 @@ def main() -> None:
     slug = sys.argv[1]
     ed, pd = ep_dir(slug), pub_dir(slug)
     sb = read_json(ed / "storyboard.json")
-    era_id = sb.get("era")
-    if era_id and era_id not in ERAS:
-        sys.exit(f"[x] era {era_id!r} unknown ({', '.join(ERAS)})")
-    era = ERAS.get(era_id, {})
+    world = resolve_world(sb.get("world", sb.get("era")))
+    era = world or {}
     esound = era.get("sound", {})
-    for kind, name in esound.get("foley", {}).items():  # the era's own foley (typewriter for a 1940s FIG card...)
+    for kind, name in esound.get("foley", {}).items():  # the world's own foley (typewriter for a 1940s FIG card...)
         if SOUND.get(kind):
             SOUND[kind] = (name, SOUND[kind][1])
     al = read_json(ed / "build" / "alignment.json")
@@ -464,7 +491,7 @@ def main() -> None:
         "emphasis": sb.get("emphasis", []),
         "captions": ({"style": "paper"} if cap is True else cap) or None,
         "stutter": sb.get("stutter", era.get("stutter", 2)),
-        "era": era_id,
+        "world": world,
         "room": sfx_path(room) if room else None,
         "roomVolume": sb.get("room_volume", esound.get("roomVolume", 0.04)),
         "beds": beds,
@@ -480,7 +507,7 @@ def main() -> None:
     }
     write_json(pd / "episode.json", data)
     write_json(ed / "build" / "props.json", {"slug": slug})
-    print(f"[ok] episode.json: {len(out_scenes)} scenes ({len(map_scenes)} on the map), era {era_id or '-'}, {len(camera)} camera keys, {len(layers)} map layers, "
+    print(f"[ok] episode.json: {len(out_scenes)} scenes ({len(map_scenes)} on the map), world {world['id'] if world else '-'}, {len(camera)} camera keys, {len(layers)} map layers, "
           f"{len(overlays)} overlays, {len(sfx)} sounds, {total / FPS:.1f}s")
 
 

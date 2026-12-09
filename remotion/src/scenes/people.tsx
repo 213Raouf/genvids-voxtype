@@ -1,4 +1,4 @@
-// Period people: cut-paper silhouettes dressed by the era (top hats and crinolines in the 1860s, bowlers and long
+// Period people: cut-paper silhouettes dressed by the world's year (top hats and crinolines in the 1860s, bowlers and long
 // skirts around 1900, fedoras, trench coats and helmets in the 1940s, slim suits in the 1960s), walking on twos.
 // Silhouettes on purpose: a generic passer-by never gets an invented face (references/decors-sur-mesure.md).
 // Units: a grown-up is 520 tall, feet at (0, 0), facing right (flip to face left).

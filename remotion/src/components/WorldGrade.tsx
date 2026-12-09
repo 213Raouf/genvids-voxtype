@@ -1,11 +1,11 @@
-// Period grading laid over the whole picture (map, shots, collages; not the captions): the colour of the era's film
+// The world's grading laid over the whole picture (map, shots, collages; not the captions): the colour of the world's film
 // or print, its grain, the flicker of a projector, scratches and dust of a worn print, a vignette. Deterministic.
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { rand } from "../theme";
-import type { Grade } from "../eras";
+import type { Grade } from "../worlds";
 
-export const EraGrade: React.FC<{ grade: Grade }> = ({ grade }) => {
+export const WorldGrade: React.FC<{ grade: Grade }> = ({ grade }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const k = Math.floor(frame / 2); // a projected print changes on twos

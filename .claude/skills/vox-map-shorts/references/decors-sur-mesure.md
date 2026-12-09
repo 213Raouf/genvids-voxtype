@@ -1,8 +1,9 @@
 # Décors, époques, tableaux et têtes sur mesure (nouveau sujet)
 
-D'abord les plans d'époque génériques (`shot` : `desk`, `diorama`, `wall`, `scenes/PeriodShot.tsx`) : ils servent tous les
-sujets d'une époque sans rien dessiner. On n'ajoute du dessin que si le sujet a besoin d'un lieu, d'un costume ou d'un objet
-qu'ils n'ont pas.
+D'abord les plans génériques (`shot` : `desk`, `diorama`, `wall`, `scenes/PeriodShot.tsx`) habillés par le monde de l'épisode
+(`world`, composé dans le storyboard) : ils servent la plupart des sujets sans rien dessiner. On n'ajoute du dessin que si le
+sujet a besoin d'un lieu, d'un mur, d'un costume ou d'un objet qu'ils n'ont pas : c'est normal et prévu, chaque nouveau monde
+peut enrichir le moteur.
 
 Les décors (`set`), les scènes dessinées (`tableau`) et les têtes de portrait (`who`) existants viennent de la série
 Alger 1830. Un nouveau sujet réutilise ce qui convient (le décor `accounts` marche pour toute histoire d'argent qui change
@@ -18,16 +19,19 @@ des exceptions prévues à « ne pas toucher `remotion/src/` » : on ajoute, on 
 - **Jamais un visage réel inventé** : une tête dessinée s'inspire d'un portrait d'époque sourcé (domaine public) ; sans
   portrait connu, une silhouette ou une icône.
 
-## Ajouter ou régler un pack d'époque (`remotion/src/eras.json`)
-Une seule source de vérité, lue par le moteur (`eras.ts`) et par `build_timeline.py`. Un pack =
-`label`, `palette` (mêmes clés que `C` de `theme.ts`), `grade` (`filter` CSS, `tint` + `tintBlend` + `tintOpacity`, `grain`,
-`flicker`, `scratches`, `dust`, `vignette`, `warm`), `light` (candle, gas, lamp, fluorescent, daylight), `wall` (boiserie,
-wallpaper, plaster, panel, cork : le mur flou derrière le bureau), `props` (accessoires du bureau, composant `Prop` de
-`PeriodShot.tsx`), `fonts` (`head`, `tag`, `doc`, `display`, `hand` : polices locales de `theme.ts`, fichiers woff2 sous
-licence OFL dans `public/fonts` + `LICENSES.md`), `sound` (`ambient`, `room`, `roomVolume`, `foley` : remplacements de sons),
-`stutter` (2,5 = 12 i/s). L'année du pack (les 4 premiers chiffres de l'id) habille les silhouettes, le bois du bureau, les
-navires, les vitres et les lampadaires. Après un réglage : planches d'un plan `desk` (le surligneur jaune doit rester vif sous
-l'étalonnage), d'un `diorama` et d'une carte.
+## Ajouter ou régler un préréglage de monde (`remotion/src/worlds.json`)
+Pour un épisode, le storyboard compose son monde (`"world": {"base": ..., ...}`) sans toucher au moteur. Un préréglage s'ajoute
+quand un monde reviendra (une série, un thème récurrent). Une seule source de vérité, lue par le moteur (`worlds.ts`) et par
+`build_timeline.py` (qui résout le monde de l'épisode et l'écrit entier dans `episode.json`). Un préréglage = `label`, `year`,
+`palette` (mêmes clés que `C` de `theme.ts`), `grade` (`filter` CSS, `tint` + `tintBlend` + `tintOpacity`, `grain`, `flicker`,
+`scratches`, `dust`, `vignette`, `warm`), `light` (candle, gas, lamp, fluorescent, daylight, neon), `wall` (boiserie, wallpaper,
+plaster, panel, cork, brick, concrete, screens : `WallBack` de `PeriodShot.tsx`) + `wallColor`, `desk` + `deskTexture`, `sky`,
+`ground`, `props` (composant `Prop`), `fonts` (`head`, `tag`, `doc`, `display`, `hand` : polices locales de `theme.ts`,
+fichiers woff2 sous licence OFL dans `public/fonts` + `LICENSES.md`), `sound` (`ambient`, `room`, `roomVolume`, `foley`), `stutter`.
+`year` habille les silhouettes, le bois du bureau, les façades, les navires, les vitres et les lampadaires. Après un réglage :
+planches d'un plan `desk` (le surligneur doit rester vif sous l'étalonnage), d'un `diorama` et d'une carte.
+Un nouveau mur (`wall`) : une branche de `WallBack` (fond flou derrière le bureau et l'intérieur), plus l'union `WallKind` de
+`worlds.ts`. Un nouveau son d'ambiance : une boucle dans `build_period` de `scripts/sfx_library.py`.
 
 ## Ajouter un lieu de diorama, un costume, un accessoire
 - **Lieu** (`place`) : une branche dans `DioramaShot` (`scenes/PeriodShot.tsx`) avec les trois plans (fond dans un `Plane` de

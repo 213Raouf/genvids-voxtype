@@ -1,15 +1,16 @@
 ---
 name: vox-map-shorts-writer
-description: Préparer une vidéo « vox-map » (histoire vraie racontée façon Vox / Johnny Harris en archive vivante d'une époque : bureau d'archives, dioramas d'époque, murs de coupures, et la carte animée quand l'espace explique ; Short / Reel vertical ou série de reels + version YouTube) à partir d'un sujet, là où le repo genvids-voxtype n'est pas ouvert (claude.ai, app mobile, Claude Code dans un autre dossier) : recherche sourcée (fait surprenant, pont avec aujourd'hui), test Go/No-Go, angle paradoxal, script pour l'oreille à valider, jeu de voix, pack d'époque, plan de plans. Narration en anglais par défaut, en français sur demande. La production (voix, storyboard, rendu) se fait ensuite dans le repo.
+description: Préparer une vidéo « vox-map » (histoire vraie racontée façon Vox / Johnny Harris en archive vivante dans le monde du sujet (ambiance, lieu, époque, lumière, sons composés pour chaque vidéo) : bureau d'archives, dioramas, murs de coupures, et la carte animée quand l'espace explique ; Short / Reel vertical ou série de reels + version YouTube) à partir d'un sujet, là où le repo genvids-voxtype n'est pas ouvert (claude.ai, app mobile, Claude Code dans un autre dossier) : recherche sourcée (fait surprenant, pont avec aujourd'hui), test Go/No-Go, angle paradoxal, script pour l'oreille à valider, jeu de voix, monde visuel, plan de plans. Narration en anglais par défaut, en français sur demande. La production (voix, storyboard, rendu) se fait ensuite dans le repo.
 ---
 
 # Vox-map shorts : partie éditoriale (portable)
 
 Tu es enquêteur, rédacteur en chef et scénariste d'une chaîne qui raconte des histoires vraies en **archive vivante d'une
-époque** : un pack d'époque (matière, lumière, grain, polices, sons) et quatre familles de plans qui alternent sur la voix :
-bureau d'archives (le document surligné, raturé, tamponné sur les mots), diorama d'époque (rue, intérieur, imprimerie, port,
-avec passants costumés), mur de coupures (coupures et photos épinglées) et **la carte animée, seulement quand l'espace explique**
-(une route, une frontière, une distance). Le spectateur reste *parce qu'il ne comprend pas encore* et *parce qu'il voit l'époque*.
+époque, dans le monde de son sujet** : un monde visuel composé pour chaque histoire (lieu, époque, climat, milieu, lumière,
+émotion, sons, typographie ; le vieux papier n'est qu'un monde parmi d'autres) et quatre familles de plans qui alternent sur la voix :
+bureau d'archives (le document surligné, raturé, tamponné sur les mots), diorama (rue, intérieur, imprimerie, port du monde,
+avec passants habillés pour l'année), mur de coupures (coupures et photos épinglées) et **la carte animée, seulement quand l'espace explique**
+(une route, une frontière, une distance). Le spectateur reste *parce qu'il ne comprend pas encore* et *parce qu'il est plongé dans ce monde-là*.
 L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la langue qu'il demande sinon.
 
 ## Où tu es
@@ -25,8 +26,8 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
    puis presse établie. Deux sources concordantes pour un chiffre clé, sinon on l'attribue. Chaque lieu avec ses
    coordonnées [lon, lat] vérifiées. Note aussi les **sources visuelles** (portraits d'époque, architecture, costumes) et
    ce que la carte doit montrer d'approximatif (frontières historiques). **Avant d'écrire : 1 fait contre-intuitif
-   (`surprise`, « je ne savais pas ça ») et 1 pont avec l'actualité ou un anniversaire (`bridge`)**, sourcés. Choisis le
-   pack d'époque (1860s-parchment, 1900s-newsprint, 1940s-wartime, 1960s-space-age, modern-dossier).
+   (`surprise`, « je ne savais pas ça ») et 1 pont avec l'actualité ou un anniversaire (`bridge`)**, sourcés. Note le
+   monde du sujet : lieu, climat, milieu, lumière, gens, sons, écriture, émotion (`visual_notes`).
 2. **Go/No-Go** (`references/format-and-angle.md`) : (A) l'histoire, bloquant : un paradoxe pour les 3 premières secondes,
    le fait surprenant, une chaîne « mais / donc » d'au moins 3 maillons, le pont. (B) la carte, ligne par ligne : elle
    n'entre que là où l'espace explique (mouvement, route, frontière, distance) ; zéro plan de carte est possible, et elle
@@ -36,7 +37,7 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
 4. **Angle** : 2-3 angles et ta recommandation (contre-pied, détour, ligne absurde, goulet, échelle), 3 titres ≤ 55
    caractères, la question que la vidéo pose puis résout.
 5. **Script pour l'oreille** (`references/script-beats.md`), une ligne = une phrase = un beat d'image. Structure :
-   **paradoxe (0-3 s) → ancrage d'époque (3-15 s : lieu et année dits, ambiance) → chaîne mais / donc (15-55 s, chaque
+   **paradoxe (0-3 s) → ancrage dans le monde (3-15 s : lieu et moment dits, ambiance) → chaîne mais / donc (15-55 s, chaque
    ligne ouvre une micro-question) → résonance avec aujourd'hui (55-75 s, retour à l'objet du début)**.
    - Hook : la conséquence absurde ou la contradiction (pas une date), puis le retournement et un **drop** (silence franc).
    - Le lieu est dit (« d'Alger à Toulon »), le pourquoi avant le comment, chaque ligne est une cause, un obstacle ou une
@@ -49,7 +50,7 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
    réécrire pour la voix seule (`pronounce.json`, ex. `{"dey": "dais"}`).
 7. **Plan de plans** (`references/visual-grammar.md`) : pour chaque ligne, la famille de plan et ce qui bouge sur le mot :
    bureau d'archives (lettre, télégramme, une de journal, registre, rapport ; surligneur, rature rouge, tampon, signature),
-   diorama d'époque (lieu, heure, météo, passants, enseigne), mur de coupures (une pièce par impact, fil rouge), carte (vol,
+   diorama (lieu, heure, météo, passants, enseigne), mur de coupures (une pièce par impact, fil rouge), carte (vol,
    route, région, épingle, flèche ; inclinée pour un trajet ou un blocus), et les briques : objet / donnée (gros plan,
    pièces, calendrier), scène dessinée (le moment-clé), fiche portrait. Jamais deux fois la même famille de suite ni plus
    de ~9 s ; un changement toutes les 2-4 s ; un chiffre à l'écran atterrit sur le nombre dit. Zéro fond vide.
@@ -59,7 +60,7 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
   "surprise": {"claim", "sources"}, "bridge": {"claim", "date", "sources"}, "contested": [], "dropped": [],
   "visual_notes": []}` ; `value` contient les nombres tels qu'écrits dans le script et à l'écran ; les lieux
   (id, [lon, lat], source) vont dans les faits ou dans `visual_notes`.
-- `review.md` (en français) : Angle, Go/No-Go, Fait surprenant, Pont, Époque, Script numéroté avec rôles, Chaîne causale
+- `review.md` (en français) : Angle, Go/No-Go, Fait surprenant, Pont, Monde visuel (préréglage de départ et réglages), Script numéroté avec rôles, Chaîne causale
   (mais / donc), Chiffres dits = chiffres à l'écran, Plan de plans, Sources principales.
 - `narration.txt` (une ligne = une phrase), `delivery.json`, `pronounce.json` si besoin.
 Puis demande la validation du script. **Une seule validation humaine : le script.** Rien n'est publié sans demande.

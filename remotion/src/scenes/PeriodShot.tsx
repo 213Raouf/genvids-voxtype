@@ -6,18 +6,19 @@
 //             of the era, passers-by dressed for the period, weather (rain, fog, snow), day / dusk / night, 2.5D camera.
 //   wall      NEWSPAPER / MONTAGE WALL: clippings, archive photos with white or torn borders, telegrams and notes
 //             pinned one by one on the voice's impacts, the camera following the newest, a red thread between them.
-// The map is the fourth family (Episode.tsx). Graphics move on the era's stutter (12 images/s), the camera is smooth.
+// The map is the fourth family (Episode.tsx). Graphics move on the world's stutter (12 images/s), the camera is smooth.
+// Everything is dressed by the episode's world (worlds.ts): its year, wall, desk, light, sky, ground, props, fonts.
 import React from "react";
 import { Img, interpolate, staticFile } from "remotion";
 import { C, EASE, F, clamp, rand, stepped, type Layout } from "../theme";
-import { era as currentEra, eraYear, type EraPack, type LightKind } from "../eras";
+import { world as currentWorld, worldYear, type World, type LightKind } from "../worlds";
 import type { ShotDoc, ShotFigure, ShotOverlay, WallItem } from "../types";
 import { IconArt } from "../components/icons";
 import { BankerLamp, Candle, FitText, Fixing, H, Highlight, KitDefs, LightPool, Plane, Sheet, Signature, StampMark, Strike, camAt, jolt, type Box, type Cam } from "./kit";
 import { Crowd, Person } from "./people";
 
 // u: size of the paper things (documents, props, wall pieces) - 1 in 9:16, larger in 16:9 where the world is wider
-type SP = { o: ShotOverlay; f: number; fs: number; len: number; W: number; box: Box; id: string; cam: Cam; e: EraPack; year: number; u: number };
+type SP = { o: ShotOverlay; f: number; fs: number; len: number; W: number; box: Box; id: string; cam: Cam; e: World; year: number; u: number };
 
 // a newspaper is printed like a newspaper whatever the era of the episode: serif body, condensed headline
 const NEWS = "'Old Standard TT', 'Libre Caslon Text', serif";
@@ -35,8 +36,62 @@ const DESK_WOOD: [number, string][] = [
 ];
 const deskWood = (year: number) => DESK_WOOD.find(([y]) => year < y)?.[1] ?? "#6B4426";
 
-const WallBack: React.FC<{ kind: string; W: number; h: number; id: string; year: number; f: number }> = ({ kind, W, h, id, year, f }) => {
+const WallBack: React.FC<{ kind: string; W: number; h: number; id: string; year: number; f: number; color?: string }> = ({ kind, W, h, id, year, f, color }) => {
   const panels = Math.max(3, Math.round(W / 300));
+  if (kind === "screens") {
+    // a crisis room / trading floor / newsroom: a wall of glowing screens in the half-dark, out of focus
+    const cols = Math.max(3, Math.round(W / 330));
+    const sw = (W + 200) / cols;
+    return (
+      <g>
+        <rect x={-300} y={-300} width={W + 600} height={h + 300} fill={color ?? "#1A2430"} />
+        {Array.from({ length: cols * 2 }, (_, i) => {
+          const c = i % cols;
+          const r = Math.floor(i / cols);
+          const x = -100 + c * sw + 14;
+          const y = h * 0.08 + r * h * 0.36;
+          const w = sw - 28;
+          const hh = h * 0.32;
+          const kindOf = Math.floor(rand(`${id}scr${i}`) * 4);
+          const alert = kindOf === 3 && Math.floor(f / 20) % 2 === 0;
+          return (
+            <g key={i}>
+              <rect x={x - 6} y={y - 6} width={w + 12} height={hh + 12} fill="#0A0E13" />
+              <rect x={x} y={y} width={w} height={hh} fill={kindOf === 3 ? "#3A1418" : "#0F2A3A"} />
+              {kindOf === 0 ? (
+                <path d={`M${x + w * 0.1},${y + hh * 0.5} q${w * 0.15},${-hh * 0.3} ${w * 0.3},${-hh * 0.05} t${w * 0.25},${hh * 0.1} l${w * 0.15},${hh * 0.25} l${-w * 0.5},${hh * 0.15} z`} fill="#3E8FB0" opacity={0.7} />
+              ) : kindOf === 1 ? (
+                <polyline points={Array.from({ length: 9 }, (_, k) => `${x + (w * (k + 0.5)) / 9},${y + hh * (0.75 - 0.5 * rand(`${id}pt${i}-${k}`))}`).join(" ")} fill="none" stroke="#F0A020" strokeWidth={6} />
+              ) : kindOf === 2 ? (
+                Array.from({ length: 5 }, (_, k) => <rect key={k} x={x + w * 0.1} y={y + hh * (0.15 + k * 0.15)} width={w * (0.4 + 0.4 * rand(`${id}ln${i}-${k}`))} height={hh * 0.06} fill="#9FC7D9" opacity={0.6} />)
+              ) : (
+                <rect x={x + w * 0.1} y={y + hh * 0.4} width={w * 0.8} height={hh * 0.2} fill="#E5383B" opacity={alert ? 0.9 : 0.4} />
+              )}
+              <rect x={x} y={y} width={w} height={hh} fill="#7FD6FF" opacity={0.06 + 0.03 * Math.sin(f / 9 + i)} />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }
+  if (kind === "concrete") {
+    // a bare institutional wall: concrete or painted block, a strip light, a clock, a filing cabinet's edge
+    return (
+      <g>
+        <rect x={-300} y={-300} width={W + 600} height={h + 300} fill={color ?? "#8A8C86"} />
+        <rect x={-300} y={-300} width={W + 600} height={h + 300} filter={`url(#${id}blotch)`} opacity={0.55} />
+        {Array.from({ length: Math.round(h / 90) + 4 }, (_, i) => <line key={i} x1={-300} x2={W + 300} y1={-300 + i * 90} y2={-300 + i * 90} stroke="#000" strokeWidth={3} opacity={0.12} />)}
+        <rect x={W * 0.2} y={h * 0.06} width={W * 0.6} height={22} rx={8} fill="#EEF6F2" opacity={0.85} />
+        <g transform={`translate(${W * 0.8} ${h * 0.32})`}>
+          <circle r={70} fill="#F2F1EA" stroke="#2A2A2A" strokeWidth={10} />
+          <line x1={0} y1={0} x2={0} y2={-48} stroke="#1A1A1A" strokeWidth={6} transform={`rotate(${f * 0.2})`} />
+          <line x1={0} y1={0} x2={30} y2={0} stroke="#1A1A1A" strokeWidth={7} />
+        </g>
+        <rect x={-60} y={h * 0.3} width={W * 0.16} height={h} fill="#4E5650" />
+        {[0.42, 0.62, 0.82].map((p) => <rect key={p} x={-30} y={h * p} width={W * 0.1} height={12} fill="#2A2F2C" />)}
+      </g>
+    );
+  }
   if (kind === "boiserie" || kind === "panel") {
     const base = kind === "boiserie" ? "#4A2E1E" : "#8A5A32";
     return (
@@ -100,7 +155,7 @@ const WallBack: React.FC<{ kind: string; W: number; h: number; id: string; year:
   // plaster (1940s): a grey wall, a map pinned up, a calendar, the edge of a blackout curtain
   return (
     <g>
-      <rect x={-300} y={-300} width={W + 600} height={h + 300} fill="#8E8B82" />
+      <rect x={-300} y={-300} width={W + 600} height={h + 300} fill={color ?? "#8E8B82"} />
       <rect x={-300} y={-300} width={W + 600} height={h + 300} filter={`url(#${id}blotch)`} opacity={0.7} />
       <g transform={`translate(${W * 0.38} ${h * 0.34}) rotate(-2)`}>
         <rect x={-210} y={-140} width={420} height={280} fill="#D8D1BC" />
@@ -383,11 +438,11 @@ const DeskShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year, u }) => {
   return (
     <>
       <Plane d={0.25} cam={cam} cx={cx} cy={H / 2} filter={`url(#${id}far)`}>
-        <WallBack kind={e.id === "none" ? "boiserie" : e.wall} W={W} h={deskTop + 30} id={id} year={year} f={f} />
+        <WallBack kind={e.wall} W={W} h={deskTop + 30} id={id} year={year} f={f} color={e.wallColor} />
       </Plane>
       <Plane d={0.6} cam={cam} cx={cx} cy={H / 2}>
-        <rect x={-300} y={deskTop} width={W + 600} height={H} fill={deskWood(year)} />
-        <rect x={-300} y={deskTop} width={W + 600} height={H} filter={`url(#${id}wood)`} opacity={year >= 1990 ? 0.2 : 0.85} />
+        <rect x={-300} y={deskTop} width={W + 600} height={H} fill={e.desk ?? deskWood(year)} />
+        <rect x={-300} y={deskTop} width={W + 600} height={H} filter={`url(#${id}wood)`} opacity={e.deskTexture === "plain" ? 0.1 : e.deskTexture === "wood" ? 0.85 : year >= 1990 ? 0.2 : 0.85} />
         <rect x={-300} y={deskTop} width={W + 600} height={14} fill="#FFFFFF" opacity={0.18} />
         <rect x={-300} y={deskTop + 14} width={W + 600} height={60} fill="#000" opacity={0.25} filter={`url(#${id}soft)`} />
       </Plane>
@@ -581,7 +636,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
   const time = o.time ?? (place === "interior" || place === "printshop" ? "day" : "dusk");
   const weather = o.weather ?? "clear";
   const night = time !== "day";
-  const [skyTop, skyLow] = SKY[time];
+  const [skyTop, skyLow] = e.sky?.[time] ?? SKY[time];
   const G = box.y1; // feet of the nearest people
   const base = G - 170; // foot of the facades / back wall
   const cx = W / 2;
@@ -697,7 +752,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
       <g>
         <rect x={-400} y={base} width={W + 800} height={70} fill="#7C766C" />
         <line x1={-400} x2={W + 400} y1={base + 70} y2={base + 70} stroke="#2A2620" strokeWidth={6} />
-        <rect x={-400} y={base + 70} width={W + 800} height={H} fill={year < 1950 ? `url(#${id}cobble)` : "#3A3A3C"} />
+        <rect x={-400} y={base + 70} width={W + 800} height={H} fill={e.ground ?? (year < 1950 ? `url(#${id}cobble)` : "#3A3A3C")} />
         {wetGround ? <rect x={-400} y={base + 70} width={W + 800} height={H} fill="#9AB0C0" opacity={0.18} /> : null}
         <Lamppost x={W * 0.12} y={base + 40} year={year} on={night} />
         <Lamppost x={W * 0.88} y={base + 40} year={year} on={night} />
@@ -756,7 +811,7 @@ const DioramaShot: React.FC<SP> = ({ o, f, fs, W, box, id, cam, e, year }) => {
     const winW = Math.min(520, W * 0.45);
     back = (
       <g>
-        <WallBack kind={e.id === "none" ? "boiserie" : e.wall} W={W} h={base + 40} id={id} year={year} f={f} />
+        <WallBack kind={e.wall} W={W} h={base + 40} id={id} year={year} f={f} color={e.wallColor} />
         <g>
           <defs>
             <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
@@ -1139,7 +1194,7 @@ export const PeriodShot: React.FC<{ o: ShotOverlay; frame: number; step: number;
   const Z = H / L.h;
   const box: Box = { x0: L.focus.x0 * Z, y0: L.focus.y0 * Z, x1: L.focus.x1 * Z, y1: L.focus.y1 * Z, W };
   const id = `ps${o.id.replace(/[^a-zA-Z0-9]/g, "")}`;
-  const e = currentEra();
+  const e = currentWorld();
   const cam0 = camAt(f, len, o.move ?? (o.type === "diorama" ? "pan-right" : "push"), id);
   // impacts (stamps) jolt the whole shot
   const hits = [o.doc?.stampAt, ...(o.items ?? []).filter((it) => it.stamp).map((it) => (it.at ?? 0) + 10)];
@@ -1155,7 +1210,7 @@ export const PeriodShot: React.FC<{ o: ShotOverlay; frame: number; step: number;
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#120C08" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width={L.w} height={L.h} style={{ display: "block" }}>
         <KitDefs id={id} />
-        <Shot o={o} f={f} fs={fs} len={len} W={W} box={box} id={id} cam={cam} e={e} year={eraYear()} u={Math.min(1.8, (box.y1 - box.y0) / 640)} />
+        <Shot o={o} f={f} fs={fs} len={len} W={W} box={box} id={id} cam={cam} e={e} year={worldYear()} u={Math.min(1.8, (box.y1 - box.y0) / 640)} />
       </svg>
       <Img src={staticFile(`textures/paper_${L.h > L.w ? "v" : "h"}.jpg`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", mixBlendMode: "multiply", opacity: 0.28 }} />
     </div>

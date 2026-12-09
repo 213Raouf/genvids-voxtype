@@ -26,15 +26,16 @@ from common import FPS, ep_dir, load_env, pub_dir, read_json
 API = "https://generativelanguage.googleapis.com/v1beta"
 MODEL_CHAIN = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview"]
 
-CONTEXT = """You are the editorial challenger of a YouTube Shorts / TikTok channel of short history documentaries in the style of Vox /
-Johnny Harris ("vox-map"): a "living archive" look in an era pack (1860s parchment, 1900s newsprint, 1940s wartime 16 mm, 1960s
-Kodachrome, modern dossier) with four families of shots built in depth: the ARCHIVE DESK (a lit period desk, the document laid on it,
-highlighter, red-ink strike and stamp on the words), the PERIOD DIORAMA (a street, interior, print shop or harbour of the era, people
-dressed for the period, weather, 2.5D camera), the MONTAGE WALL (clippings and photos pinned on the voice's impacts) and the
+CONTEXT = """You are the editorial challenger of a YouTube Shorts / TikTok channel of short true-story documentaries in the style of Vox /
+Johnny Harris ("vox-map"): a "living archive" look in a visual WORLD composed for each subject (its period, place, climate, milieu,
+light, mood and sounds: a candle-lit 1860s desk, a 1962 classified file, a 2024 crisis room in the half-dark, a sun-bleached desert
+town...) with four families of shots built in depth: the ARCHIVE DESK (the desk of that world, the document laid on it,
+highlighter, red-ink strike and stamp on the words), the DIORAMA (a street, interior, print shop or harbour of that world, people
+dressed for its year, weather, 2.5D camera), the MONTAGE WALL (clippings and photos pinned on the voice's impacts) and the
 GEO / TACTICAL MAP (engraved paper map, camera flying between places, routes, regions), plus FIG. 01 cards, ransom-note numbers,
 captions on torn paper. Vertical 1080x1920. Formats: short (25-45 s), long (61-85 s), reel (75-100 s). The map is used ONLY when space
 explains the story (a movement, a route, a border, a distance); people and politics go to the desk, the diorama or the wall.
-Structure: a paradox before the chronology (0-3 s), the era anchored with its ambience (3-15 s), a chain of "but / therefore" where each
+Structure: a paradox before the chronology (0-3 s), the world anchored with its ambience (3-15 s), a chain of "but / therefore" where each
 line answers a micro-question, then the resonance with today (an anniversary, the week's news) that loops back to the hook.
 Hard rules: every fact and number comes from facts.json (with sources); a number on screen is the number said, and lands no later
 than the end of the spoken number; one idea per line; each transition is a cause, an obstacle or an answer; nothing new in the last
@@ -53,7 +54,7 @@ TASKS = {
     "plan": "TASK: review the PLAN on the real voice timing (nothing rendered). For each scene: does the camera show the place being "
             "said at that instant? Is every on-screen number spoken? Any run without camera move or new element over ~3.5 s? Too many "
             "layers at once? Is the key pivot drawn (route, arrow, region, highlighted line, stamp) rather than just said? Is the map used "
-            "only where space explains, with the period shots (desk, diorama, wall) alternating? Prefer json fixes.",
+            "only where space explains, with the desk, diorama and wall shots alternating? Does the world (look and sound) fit THIS subject? Prefer json fixes.",
     "stills": "TASK: look at the CONTACT SHEETS (labels fNNNN = frame, with the time). Report only defects a viewer would notice and "
               "that are cheap to fix: text cut or overlapping, labels covered by icons, unreadable on a phone, a number different "
               "from the words being said, an empty or confusing frame, two neighbouring frames that look the same. No taste critique.",

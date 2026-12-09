@@ -2,7 +2,7 @@
 
 Écrit par Claude **sur la voix existante** (`beats.py --words`). Compilé par `scripts/build_timeline.py` en
 `remotion/public/episodes/<slug>/episode.json` (frames absolues). Modèles : `episodes/000-demo-plans-epoque/storyboard.json`
-(les quatre familles de plans, pack d'époque) et `episodes/000-demo-boston-tea/storyboard.json` (la carte en détail).
+(les quatre familles de plans, un monde visuel) et `episodes/000-demo-boston-tea/storyboard.json` (la carte en détail).
 **La carte est une famille de plans parmi quatre, pas le fond permanent** : chaque scène déclare son plan (`shot`) ; `map`,
 `places`, `regions` et `camera` ne servent qu'aux scènes de carte. Un épisode peut n'avoir aucune scène de carte.
 
@@ -13,17 +13,20 @@
   "target": "short",                     // short | long | reel (~1 min 30, épisodes d'une série) | youtube : bornes de durée contrôlées
   "format": "9:16",                      // facultatif : 9:16 (défaut, 1080x1920) | 16:9 (1920x1080, version YouTube, combine.py)
   "lang": "fr",                          // facultatif, défaut "en" : nombres en toutes lettres, formules interdites (check_episode)
-  "era": "1940s-wartime",                // pack d'époque (remotion/src/eras.json) : 1860s-parchment | 1900s-newsprint | 1940s-wartime
-                                         // | 1960s-space-age | modern-dossier. Fixe palette, étalonnage, grain, polices, lumière,
-                                         // costumes, accessoires, nappe, ambiance de pièce, bruitages et stutter (references/visual-grammar.md)
-  "room": "teletype",                    // facultatif : ambiance de pièce en boucle sous tout l'épisode (défaut : celle du pack ; null = aucune)
+  "world": "ops-room",                   // le monde visuel du sujet (references/visual-grammar.md) : un préréglage de remotion/src/worlds.json
+                                         // (1860s-parchment, 1900s-newsprint, 1940s-wartime, 1960s-space-age, cold-war-files, modern-dossier,
+                                         // ops-room, sun-bleached) ou un monde composé dessus : {"base": "sun-bleached", "year": 1973,
+                                         // "grade": {...}, "props": [...], "sky": {...}, "sound": {...}}. Fixe palette, étalonnage, grain,
+                                         // polices, lumière, mur, bureau, ciel, sol, costumes (year), nappe, ambiance, bruitages, stutter.
+                                         // "era" est un ancien nom accepté.
+  "room": "hum",                         // facultatif : ambiance de pièce en boucle sous tout l'épisode (défaut : celle du monde ; null = aucune)
   "room_volume": 0.035,
-  "ambient": "pizz",                     // nappe en boucle : pizz (curieux) | drone (grave) | null ; défaut : celle du pack
+  "ambient": "pizz",                     // nappe en boucle : pizz (curieux) | drone (grave) | null ; défaut : celle du monde
   "ambient_volume": 0.09,
   "captions": {"style": "paper"},        // paper (bande déchirée, défaut) | bold | false
   "emphasis": ["342", "cheaper."],       // mots des sous-titres en rouge (avec la ponctuation telle que dite)
-  "stutter": 2.5,                        // graphismes par à-coups : 2.5 = 12 i/s (défaut des packs), 2 = 15 i/s ; caméra toujours fluide
-  "palette": {"ochre": "#D7A332"},       // facultatif, par-dessus celle du pack : paper sea land ink inkSoft ochre marker red blue green card seaLine seaInk gold
+  "stutter": 2.5,                        // graphismes par à-coups : 2.5 = 12 i/s (défaut de la plupart des mondes), 2 = 15 i/s ; caméra toujours fluide
+  "palette": {"ochre": "#D7A332"},       // facultatif, par-dessus celle du monde : paper sea land ink inkSoft ochre marker red blue green card seaLine seaInk gold
                                          // mer sombre (carte marine) : sea #264653 + seaLine #3A6073 (lignes gravées) + seaInk clair
   "map": { ... },                        // la carte (seulement s'il y a des scènes de carte)
   "places": { ... },                     // les lieux nommés (carte)
@@ -75,7 +78,7 @@ Partout où un lieu est attendu (`at`, `from`, `to`, `via`, `fit`, `center`, `ne
 - **`at` désigne toujours un LIEU**, jamais un temps.
 
 ## scenes
-Chaque scène est un plan d'une des quatre familles : `"shot": {"type": "desk" | "diorama" | "wall"}` (plan d'époque plein
+Chaque scène est un plan d'une des quatre familles : `"shot": {"type": "desk" | "diorama" | "wall"}` (plan plein
 cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `shot`, ou `{"type": "map"}`, avec `camera`).
 ```json
 {
@@ -89,15 +92,15 @@ cadre, la carte n'est pas dessinée dessous) ou une scène de carte (pas de `sho
 }
 ```
 
-### shot : les plans d'époque (`scenes/PeriodShot.tsx`)
+### shot : les plans hors carte (`scenes/PeriodShot.tsx`), habillés par le monde
 Trois plans en profondeur (fond flou en parallaxe, plan éclairé, premier plan actif + objet flou devant), caméra organique
 (`move`), graphismes à 12 i/s. Tous les temps (`markAt`, `items[].at`, `figures[].at`, `cues`) sont des mots de la voix.
 Clés communes : `type`, `move` (push, pull, pan-left, pan-right, rise, drift ; défaut push, pan-right pour un diorama),
-`light` (candle, gas, lamp, fluorescent, daylight, neon ; défaut celle du pack), `when` / `until` (défaut : toute la scène),
+`light` (candle, gas, lamp, fluorescent, daylight, neon ; défaut celle du monde), `when` / `until` (défaut : toute la scène),
 `sfx`, `ambience` (nappe en boucle sous ce plan : un nom de `sfx_library` ou `{"name", "vol"}`, `null` pour aucune ;
 défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `waves`).
 
-**`desk` : bureau d'archives.** Le bureau de l'époque (bois, lampe ou bougie, accessoires du pack, ou `props`) et un document.
+**`desk` : bureau d'archives.** Le bureau du monde (plateau, mur flou derrière, lumière, accessoires du monde, ou `props`) et un document.
 ```json
 "shot": {"type": "desk", "doc": {"look": "telegram", "head": "LONDON 14 JUNE 1940", "title": "MOST URGENT",
   "lines": ["PARIS DECLARED OPEN CITY", "GERMAN TROOPS ENTER THIS MORNING"],
@@ -113,9 +116,9 @@ défaut : pluie → `rain`, neige → `wind`, imprimerie → `press`, port → `
 | `stamp` + `stampAt` | tampon qui tombe (secousse) ; `sign` + `signAt` : signature tracée à l'encre |
 | `torn`, `rot`, `label` | bord déchiré (défaut oui), inclinaison, mention (défaut RECONSTITUTION) |
 `props` : accessoires du bureau (inkwell, quill, pen, watch, spectacles, telegram, typewriter, cigarette, phone, reel, coffee,
-folder, phone_modern) ; défaut : ceux du pack.
+folder, phone_modern) ; défaut : ceux du monde.
 
-**`diorama` : décor d'époque.** Un lieu vécu en 2.5D, costumes et objets de l'année du pack.
+**`diorama` : le lieu vécu.** En 2.5D, habillé par le monde : costumes, façades et navires de son `year`, ciel (`sky`), sol (`ground`).
 ```json
 "shot": {"type": "diorama", "place": "street", "time": "night", "weather": "rain", "sign": "TOBACCONIST",
   "figures": [{"who": "man", "x": 0.12, "depth": 0.9, "walk": 1},
@@ -152,7 +155,7 @@ Les silhouettes sont habillées par l'année (haut-de-forme, melon, fedora, casq
 | `when` | début du mouvement (défaut : début de scène) ; `dur` : frames ou `"auto"` (0,7-2,4 s selon la distance) |
 | `rotate` | rotation écran en degrés (léger, -3 à 3, pour la vie) ; `drift` : poussée lente après le mouvement (défaut 0,012/s) |
 | `tilt` | 2,5D : la carte se couche comme une feuille sur un bureau (degrés, 25-45 ; 0 = à plat). Interpolé pendant le mouvement. Pour un blocus, une campagne, un trajet ; jamais deux plans inclinés de suite |
-Chaque scène de carte commence par une clé de caméra (souvent `cut` quand on revient d'un plan d'époque). Sans aucune scène de
+Chaque scène de carte commence par une clé de caméra (souvent `cut` quand on revient d'un plan bureau, diorama ou mur). Sans aucune scène de
 carte, pas de caméra du tout. Un `fly` a un whoosh doux par défaut (`"sfx": false` pour l'enlever).
 
 ### map (couches dessinées SUR la carte, suivent le zoom)
@@ -203,7 +206,7 @@ encre typographique, zellige) où la caméra coupe depuis la carte. Il ne fige j
 | `split` | `labels` [haut, bas], cue `alger` (le bas entre en diagonale) | deux mondes face à face (le manque / l'abondance) |
 | `accounts` | `steps[]` `{at, landAt, v: [rangée, plateau gauche, plateau droit]}` (une pile = une unité), `lines[]` `{text, amount, at, strikeAt}` (registre, rayé à la plume rouge), `labels` [rangée, gauche, droite], `unit`, cue `zero` | argent qui change de mains : balance en laiton, compteur qui atterrit avec le nombre dit |
 | `blockade` | `text`, cues `fleet`, `close`, `port`, `blocus` | la baie d'Alger vue de la mer à 45° : flotte en croissant, ligne de blocus, caisses bloquées, sceau de cire qui se brise |
-Règle : pas plus de ~4 s sans élément nouveau ; dès qu'une idée se vit dans un lieu, couper vers un plan d'époque (`shot`) ou
+Règle : pas plus de ~4 s sans élément nouveau ; dès qu'une idée se vit dans un lieu, couper vers un plan `shot` ou
 un décor. Les plans de carte restent pour ce qui est géographique (distances, routes, frontières, qui fait face à qui).
 `pos` : `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right` (dans la zone de
 lecture), ou `[x, y]` en px (zone sûre contrôlée). `near` : un lieu de la carte (l'élément suit la caméra au moment de son entrée).

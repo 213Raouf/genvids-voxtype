@@ -1,17 +1,17 @@
 ---
 name: vox-map-shorts
-description: Produire une vidéo verticale (Short / TikTok / Reel) ou une série de reels avec version YouTube 16:9, qui raconte une histoire vraie façon Vox / Johnny Harris — archive vivante d'une époque (pack d'époque, bureau d'archives avec documents surlignés et tamponnés, dioramas d'époque en 2.5D avec passants costumés, murs de coupures, et la carte animée quand l'espace explique l'histoire : routes, régions, frontières) — à partir d'un sujet donné par l'utilisateur. Narration en anglais par défaut, en français (ou autre langue) sur demande. Recherche web sourcée (étape clé : fait surprenant et pont avec aujourd'hui), structure paradoxe d'abord, script à valider, voix (ElevenLabs ou locale gratuite au choix), storyboard monté sur la voix, contrôles automatiques, MP4. Publication uniquement sur demande.
+description: Produire une vidéo verticale (Short / TikTok / Reel) ou une série de reels avec version YouTube 16:9, qui raconte une histoire vraie façon Vox / Johnny Harris — archive vivante dans le monde du sujet (ambiance, lieu, époque, lumière et sons composés pour chaque vidéo ; bureau d'archives avec documents surlignés et tamponnés, dioramas en 2.5D avec passants habillés pour l'année, murs de coupures, et la carte animée quand l'espace explique l'histoire : routes, régions, frontières) — à partir d'un sujet donné par l'utilisateur. Narration en anglais par défaut, en français (ou autre langue) sur demande. Recherche web sourcée (étape clé : fait surprenant et pont avec aujourd'hui), structure paradoxe d'abord, script à valider, voix (ElevenLabs ou locale gratuite au choix), storyboard monté sur la voix, contrôles automatiques, MP4. Publication uniquement sur demande.
 ---
 
 # Vox-map shorts
 
-Une vidéo = **une archive vivante d'une époque** : un pack d'époque (matière, lumière, grain, polices, sons) et quatre
-familles de plans qui alternent au rythme de la voix : le **bureau d'archives** (le document posé, surligné, raturé, tamponné
-sur les mots), le **diorama d'époque** (une rue, un intérieur, une imprimerie, un port, en profondeur, avec ses passants), le
+Une vidéo = **une archive vivante, dans le monde de son sujet** : un monde visuel composé pour cette histoire (lieu,
+époque, climat, milieu, lumière, émotion, sons, typographie ; jamais un « vieux papier » par défaut) et quatre familles de plans qui alternent au rythme de la voix : le **bureau d'archives** (le document posé, surligné, raturé, tamponné
+sur les mots), le **diorama** (une rue, un intérieur, une imprimerie, un port du monde, en profondeur, avec ses passants), le
 **mur de coupures** (coupures et photos épinglées, fil rouge) et la **carte** (seulement quand l'espace explique : une route,
 une frontière, une distance). Chaque phrase du script fait faire quelque chose à l'image. Zéro fond vide, trois plans de
 profondeur, graphismes à 12 i/s sur une caméra fluide. Le spectateur reste *parce qu'il ne comprend pas encore* (le paradoxe)
-et *parce qu'il voit l'époque*.
+et *parce qu'il est plongé dans ce monde-là*.
 
 L'utilisateur parle français. **Langue de la vidéo** : anglais par défaut, celle que l'utilisateur demande sinon (français
 déjà rodé : `"lang": "fr"`, `references/voice.md`). **Une seule validation humaine : le script** (`review.md`).
@@ -28,7 +28,7 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    web, croisées, tout chiffre ou fait dans `episodes/<slug>/facts.json` avec ses URLs. **Avant d'écrire : 1 fait
    contre-intuitif (`surprise`, « je ne savais pas ça ») et 1 pont avec l'actualité ou un anniversaire (`bridge`)**, sourcés.
    Lieux avec coordonnées vérifiées. Sources visuelles (costumes, rues, objets, journaux) dans `visual_notes`. Aucun fait
-   inventé. Choisir le pack d'époque (`era`).
+   inventé. Noter le monde du sujet (lieu, climat, milieu, lumière, gens, sons, écriture, émotion).
 2. **Angle et Go/No-Go** (`references/format-and-angle.md`) : (A) l'histoire : un paradoxe pour les 3 premières secondes, le
    fait surprenant, une chaîne « mais / donc » d'au moins 3 maillons, le pont ; sans cela, NO-GO, on le dit et on propose un
    autre angle (ou le format `outlier-shorts` du repo genvids). (B) la carte ligne par ligne : elle n'entre que là où
@@ -36,10 +36,10 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    `short` (25-45 s), `long` (61-85 s, monétisable) ou, pour une histoire trop riche pour un seul Short, une **série** de
    `reel` (75-100 s chacun, plan dans `episodes/_serie-<sujet>.md`) puis la version `youtube` 16:9.
    Facultatif : `python3 scripts/gemini_review.py <slug> angle`.
-3. **Script pour l'oreille** (`references/script-beats.md`) : structure **paradoxe (0-3 s) → ancrage d'époque (3-15 s, lieu
-   et année dits, ambiance) → chaîne mais / donc (15-55 s) → résonance avec aujourd'hui (55-75 s, qui revient à l'objet du
+3. **Script pour l'oreille** (`references/script-beats.md`) : structure **paradoxe (0-3 s) → ancrage dans le monde (3-15 s, lieu
+   et moment dits, ambiance) → chaîne mais / donc (15-55 s) → résonance avec aujourd'hui (55-75 s, qui revient à l'objet du
    début)**. `narration.txt`, une ligne = un beat = une action d'image. `delivery.json` (rôles, drop après le hook, silences
-   avant les révélations). `review.md` : angle, Go/No-Go, fait surprenant, pont, époque, plan de plans, script numéroté,
+   avant les révélations). `review.md` : angle, Go/No-Go, fait surprenant, pont, monde visuel, plan de plans, script numéroté,
    chaîne causale, chiffres. Facultatif : `gemini_review.py <slug> script`.
    **Puis faire valider `review.md` par l'utilisateur.**
 4. **Voix** juste après la validation (`references/voice.md`) : demander A (ElevenLabs, payant) ou B (Kokoro, gratuit, anglais).
@@ -47,7 +47,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    « réessai ». Aperçu gratuit sans voix : `python3 scripts/tts.py <slug> --dry` (minutage estimé).
 5. **Carte des temps** : `python3 scripts/beats.py <slug> --words`.
 6. **Storyboard sur la voix** (`references/storyboard-schema.md`, `references/visual-grammar.md`, `references/geo-data.md`) :
-   `storyboard.json` = `era`, et une scène par ligne : un plan d'époque (`shot` desk / diorama / wall avec ses documents,
+   `storyboard.json` = `world` (le monde composé pour ce sujet : un préréglage de départ et ses réglages, `references/visual-grammar.md`),
+   et une scène par ligne : un plan hors carte (`shot` desk / diorama / wall avec ses documents,
    figurants, pièces) ou une scène de carte (`camera`, `map`, avec `places` et `regions`), plus `fig` et `overlays`, tout calé
    sur les mots (`@phrase`). Plan de plans d'abord : quelle famille pour chaque ligne, jamais deux fois la même de suite, la
    carte sous ~60 % de la durée. Lieu, costume ou décor qui manque : `references/decors-sur-mesure.md`.
@@ -74,8 +75,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
   distance (au plus ~60 % de la durée, contrôlé). Alterner les quatre familles, jamais deux fois la même de suite ni plus de
   ~9 s (contrôlé, `[montage]`).
 - **Zéro fond vide** : chaque image a une matière, une lumière et trois plans de profondeur (contrôlé, `[fond vide]`).
-- **L'époque se voit et s'entend** : un pack d'époque (`era`) par épisode ; ambiance de pièce, nappes de plan (pluie, presse,
-  port). Un chiffre devient matière (pièces, balance, calendrier) plutôt qu'un nombre
+- **Le monde du sujet se voit et s'entend** : un `world` par épisode, composé pour CE sujet (vibe, environnement, ambiance) ;
+  ambiance de pièce, nappes de plan (pluie, presse, port, serveurs, cigales). Le vieux papier n'est qu'un monde parmi d'autres. Un chiffre devient matière (pièces, balance, calendrier) plutôt qu'un nombre
   seul. Transitions physiques (déchirure `wipe`, tampon, iris de `tableau`, coupe franche vers un `set`). Tout plan bouge un
   peu ; un document dessiné porte « RECONSTITUTION » ; jamais un vrai titre de journal inventé.
 - **La caméra montre ce que la voix dit, au moment où elle le dit** (`when: "@mot"`), jamais l'idée précédente.
@@ -87,7 +88,7 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 - **Honnêteté des images** : jamais un visage réel inventé ; un geste ou un détail incertain dans les sources est montré
   comme le disent les sources (pas « pour l'effet »).
 - Ne pas modifier `remotion/src/` pour un épisode normal : tout passe par `storyboard.json`. Exceptions prévues : une icône,
-  une tête de portrait, un décor, un tableau, un lieu de diorama, un costume ou un pack d'époque pour un nouveau sujet
+  une tête de portrait, un décor, un tableau, un lieu de diorama, un mur, un costume ou un préréglage de monde pour un nouveau sujet
   (`references/decors-sur-mesure.md`), un nouveau type de couche, un réglage du moteur décidé avec l'utilisateur.
 
 ## Outils et fichiers
@@ -106,18 +107,18 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 | Avant publication | `python3 scripts/publish_check.py <slug> --trim` |
 Sur Windows : `python` au lieu de `python3` ; le navigateur de rendu est trouvé tout seul (cloud comme PC).
 
-Épisodes modèles : `episodes/000-demo-plans-epoque/` (démo du moteur : pack 1940, les quatre familles de plans, sans voix :
+Épisodes modèles : `episodes/000-demo-plans-epoque/` (démo du moteur : monde 1940, les quatre familles de plans, sans voix :
 `tts.py --dry`) ; `episodes/000-demo-boston-tea/` (court, anglais, toutes les briques de carte) ;
 `episodes/001-alger-1830-dette-du-ble/` (reel en français : palette « carte marine », décors, tableau, archives, pièces).
 
 ## Références
 - `references/format-and-angle.md` : formats, structure paradoxe → époque → mais/donc → résonance, test Go/No-Go, angles.
-- `references/research-protocol.md` : recherche web, les 6 verrous (fait surprenant, pont), `facts.json`, époque, coordonnées.
+- `references/research-protocol.md` : recherche web, les 6 verrous (fait surprenant, pont), `facts.json`, monde visuel, coordonnées.
 - `references/script-beats.md` : écrire pour l'oreille, beat = action d'image, micro-questions, `delivery.json`.
 - `references/storyboard-schema.md` : le format complet de `storyboard.json`.
-- `references/visual-grammar.md` : l'archive vivante, les packs d'époque, les quatre familles de plans, quelle brique pour
-  quel sens.
-- `references/decors-sur-mesure.md` : ajouter un pack d'époque, un lieu de diorama, un costume, un décor, une scène dessinée,
+- `references/visual-grammar.md` : l'archive vivante, composer le monde du sujet (préréglages et réglages), les quatre
+  familles de plans, quelle brique pour quel sens.
+- `references/decors-sur-mesure.md` : ajouter un préréglage de monde, un mur, un lieu de diorama, un costume, un décor, une scène dessinée,
   une tête, une icône.
 - `references/geo-data.md` : données géographiques, noms, régions historiques, projections, licences.
 - `references/voice.md`, `references/sound-design.md` : voix A/B, langue, prononciation, bruitages, sons d'époque, nappes, drop.

@@ -1,9 +1,10 @@
 # Vox-map Shorts (projet)
 
 Deuxième chaîne de l'atelier genvids : des Shorts / TikTok / Reels verticaux qui racontent une histoire vraie façon Vox /
-Johnny Harris, en **archive vivante d'une époque** : un pack d'époque (`era`) et quatre familles de plans qui alternent sur la
-voix : bureau d'archives (documents surlignés, raturés, tamponnés), diorama d'époque (rue, intérieur, imprimerie, port, passants
-costumés, 2.5D), mur de coupures, et **la carte animée seulement quand l'espace explique** (routes, régions, frontières). Plus
+Johnny Harris, en **archive vivante dans le monde du sujet** : un monde visuel (`world`) composé pour chaque vidéo (lieu, époque,
+climat, milieu, lumière, émotion, sons ; le vieux papier n'est qu'un exemple) et quatre familles de plans qui alternent sur la
+voix : bureau d'archives (documents surlignés, raturés, tamponnés), diorama (rue, intérieur, imprimerie, port, passants
+habillés pour l'année, 2.5D), mur de coupures, et **la carte animée seulement quand l'espace explique** (routes, régions, frontières). Plus
 cartes FIG., chiffres en lettres découpées, décors sur mesure et scènes dessinées. Formats :
 court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec version YouTube 16:9.
 
@@ -12,7 +13,7 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
   (`.claude/skills/vox-map-shorts/SKILL.md`) : règles, déroulé, références.
 - **La recherche web est l'étape clé** : sources lues (pas des extraits), recoupées, dans `episodes/<slug>/facts.json` ;
   lieux avec coordonnées vérifiées ; aucun chiffre ni fait inventé. Avant d'écrire : **1 fait contre-intuitif** (`surprise`)
-  et **1 pont avec l'actualité ou un anniversaire** (`bridge`), sourcés ; le pack d'époque choisi.
+  et **1 pont avec l'actualité ou un anniversaire** (`bridge`), sourcés ; le monde visuel du sujet noté (`visual_notes`).
 - **Test Go/No-Go** avant d'écrire : (A) l'histoire : un paradoxe pour l'accroche, le fait surprenant, une chaîne mais / donc,
   le pont ; sinon le dire et proposer un autre angle (ou le format outlier-shorts du repo genvids). (B) la carte, ligne par
   ligne : seulement pour un mouvement, une route, une frontière, une distance (0 plan de carte possible, ~60 % au plus).
@@ -24,16 +25,18 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
   `python3 scripts/produce.py <slug>` pour le MP4 (en arrière-plan).
 - Ne pas modifier `remotion/src/` pour un épisode normal : tout passe par `storyboard.json`. Exceptions prévues : une icône
   (`components/icons.tsx`), une tête de portrait, un décor (`set`), une scène dessinée (`tableau`), un lieu de diorama, un
-  costume ou un pack d'époque (`remotion/src/eras.json`) pour un nouveau sujet
+  costume, un mur ou un préréglage de monde (`remotion/src/worlds.json`) pour un nouveau sujet
   (`references/decors-sur-mesure.md`), un nouveau type de couche ou d'overlay, un réglage du moteur décidé avec l'utilisateur.
 - Environnement : Windows en local (`python`), session cloud Claude Code (Linux, `python3`), ou claude.ai sans shell (partie
   éditoriale seulement, skill portable `docs/vox-map-shorts-writer/SKILL.md`). Installation : `SETUP.md`.
 
 ## Ce que l'utilisateur exige
-- **Le paradoxe avant la chronologie** : paradoxe (0-3 s) → ancrage d'époque (3-15 s) → chaîne mais / donc (15-55 s) →
+- **Le paradoxe avant la chronologie** : paradoxe (0-3 s) → ancrage dans le monde (3-15 s) → chaîne mais / donc (15-55 s) →
   résonance avec aujourd'hui (55-75 s).
 - **Pas de piège du tout-carte** : la carte est une famille de plans parmi quatre ; zéro fond vide, trois plans de
-  profondeur, graphismes à 12 i/s sur caméra fluide ; l'époque se voit et s'entend (pack d'époque, ambiances).
+  profondeur, graphismes à 12 i/s sur caméra fluide.
+- **S'adapter à chaque sujet** : la vibe, l'environnement, l'ambiance (lumière, matières, sons, typo) se composent pour CE
+  sujet (`world`), jamais un style « vieux » par défaut ; un monde qui manque s'ajoute au moteur.
 - **Clarté** : chaque ligne se comprend du premier coup (qui, quoi, où, quand, combien) ; le lieu est dit et montré.
 - **Une chaîne, pas une frise** : chaque transition est une cause, un obstacle ou une réponse ; dates à l'écran (FIG).
 - **La caméra montre ce que dit la voix au moment où elle le dit.** Jamais plus de ~4 s sans mouvement ni nouvel élément.

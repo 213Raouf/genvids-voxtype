@@ -3,7 +3,7 @@
   "_note": "Engine demo of the period shots (desk, diorama, wall) and the map as one family among others. Not an episode: the narration describes the shots. Build with tts.py --dry, then qa_stills.py.",
   "target": "short",
   "lang": "en",
-  "era": "1940s-wartime",
+  "world": "1940s-wartime",
   "captions": {"style": "paper"},
   "emphasis": ["stamp", "rain,", "border."],
   "map": {"projection": "mercator", "graticule": 5},

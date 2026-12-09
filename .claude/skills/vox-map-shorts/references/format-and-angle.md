@@ -23,12 +23,12 @@
   l'étiquette du lieu central.
 
 ## La structure : le paradoxe avant la chronologie
-Les formats historiques qui retiennent (Vox, Johnny Harris, Cleo Abram, Fern / Lemmino en court) n'ouvrent jamais sur une date
+Les formats qui retiennent (Vox, Johnny Harris, Cleo Abram, Fern / Lemmino en court) n'ouvrent jamais sur une date
 et du contexte : ils ouvrent sur une conséquence absurde ou un contraste choc, puis remontent la chaîne. Quatre temps :
 | Temps | short (25-45 s) | long / reel (61-100 s) | Ce qu'il fait | Plan typique |
 |---|---|---|---|---|
 | **Le paradoxe** | 0-3 s | 0-3 s | une conséquence absurde ou un contraste choc, en une phrase (« En 1888, un homme lit sa propre nécrologie... et ça crée le prix le plus célèbre du monde »). Jamais une date seule ni un contexte lent. | le plan le plus fort : le document sur le bureau, le titre de journal, le diorama |
-| **L'ancrage d'époque** | 3-8 s | 3-15 s | on plonge dans le décor : qui, où, quand, dits et montrés, avec le son d'ambiance sous la voix (presse, pluie, téléscripteur) | diorama, bureau d'archives |
+| **L'ancrage dans le monde** | 3-8 s | 3-15 s | on plonge dans le monde du sujet : qui, où, quand, dits et montrés, avec le son d'ambiance sous la voix (presse, pluie, serveurs, cigales...) | diorama, bureau d'archives |
 | **La chaîne mais / donc** | 8-35 s | 15-55 s (reel : 15-75 s) | chaque ligne répond à la micro-question que la précédente a posée ; le spectateur se dit « attends, c'est vraiment à cause de ça ? ». Le fait « je ne savais pas ça » est ici (ou dans le paradoxe) | alternance bureau / mur / carte (si l'espace explique) / diorama |
 | **La résonance** | 35-45 s | 55-85 s | le pont avec aujourd'hui : pourquoi on en parle cette semaine (date anniversaire, actualité), qui **revient à l'objet du paradoxe** | le plan du début, aujourd'hui (rime, boucle) |
 La résonance n'est pas un nouveau cas : elle ramène l'objet, le lieu ou le chiffre du paradoxe au présent (règle « rien de nouveau
@@ -52,7 +52,7 @@ Pour chaque ligne : **l'espace explique-t-il ce que dit la voix ?** (un mouvemen
 une distance, un siège, une diffusion). Oui → plan carte (`references/visual-grammar.md`). Non (une personne, une décision, une
 loi, une émotion, un journal) → bureau d'archives, diorama, mur de coupures, scène dessinée.
 - Un épisode peut n'avoir **aucun** plan de carte (Alfred Nobel, un amendement signé par Lincoln).
-- Une histoire très géographique garde des plans d'époque pour l'humain : la carte ne dépasse pas ~60 % de la durée (contrôlé).
+- Une histoire très géographique garde des plans bureau / diorama / mur pour l'humain : la carte ne dépasse pas ~60 % de la durée (contrôlé).
 - Quand la carte sert, elle doit montrer quelque chose que les mots seuls ne rendent pas (une distance absurde, un détour, deux
   zones qui se touchent), avec au moins une route, région, flèche, ligne ou zone (bloquant).
 
