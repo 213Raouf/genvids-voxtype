@@ -72,3 +72,23 @@ Une entrée par épisode : sujet, format, ce qui a marché, ce qui a coûté du 
   inventé quand la source ne le dit pas (pas d'infirmière à Sanremo) ; la variante de fin d'une boucle arrive sur la
   première image de l'ouverture (même cadre, même instant).
 - Pas encore publié (vues, rétention : à remplir).
+
+## 006-mona-lisa-vanished (long, anglais, 78,4 s, voix locale Qwen3-TTS « ryan », tempo x1,19)
+- Angle : la Joconde n'est pas devenue célèbre accrochée à un mur mais en disparaissant (vol de Vincenzo Peruggia, lundi
+  21 août 1911 ; 28 h avant l'alerte ; les foules viennent voir les quatre crochets ; retrouvée à Florence le 11 décembre
+  1913, 113 ans le 11 décembre 2026 ; ~20 000 visiteurs par jour aujourd'hui).
+- Go/No-Go : GO, 0 plan de carte (aucune ligne n'est un mouvement qu'une carte expliquerait mieux qu'une scène).
+- Monde composé : zénithal gris du Louvre et ardoise de Paris (1911), ocre et lumière d'hiver de Florence (1913), LED froide
+  d'aujourd'hui ; cramoisi réservé à la soie rouge. Images uniquement en anglais ou sans mots (demande de l'utilisateur) :
+  une du Victoria Daily Times du 12 décembre 1913, fiche de police de 1909 recadrée sur le visage, légende française de la
+  photo du mur vide hors cadre ; journaux et affiches dessinés sans titres inventés (seulement son visage).
+- 20 plans `scene` dans 12 lieux dessinés (`remotion/src/tableaux/mona/`) : Louvre d'aujourd'hui, photo réelle du mur vide
+  (ouverture et boucle : le fantôme revient sur la dernière image), quai du Louvre, Salon Carré (vol, mur vide de nuit,
+  foules, retour 1914), escalier de service, rue de Paris (unes qui tournent, affiches), chambre de Peruggia (malle, police,
+  coincé), train de nuit (pensée « Napoléon » barrée), Léonard dans les Alpes (vers 1516), hôtel de Florence (révélation,
+  arrestation), procès de 1914.
+- Leçons : la boîte de caméra se loge dans la « scène » (sous la FIG, au-dessus des sous-titres, ≈ 1,2:1) : une boîte haute
+  dézoome tout le dessin ; une photo plein cadre se donne son propre `world` (le cadrage ne sort jamais du dessin) ; les
+  halos en cercles plats se voient (utiliser `url(#glowWarm)`) ; un objet tenu à hauteur de visage le cache ; le cartouche de
+  nom passe sous la FIG (supprimé, la photo de police porte le nom) ; un écu rouge à croix blanche se lit comme la Suisse.
+- Pas encore publié.

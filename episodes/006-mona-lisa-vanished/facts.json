@@ -179,6 +179,13 @@
     "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
     "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece"
    ]
+  },
+  {
+   "claim": "The closing scene is set at the Louvre now, December 2026 (the month of the 113th anniversary and of the BBC article).",
+   "value": "December 2026",
+   "sources": [
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa"
+   ]
   }
  ],
  "contested": [
@@ -199,12 +206,13 @@
   "French newspaper front pages (Excelsior, Le Petit Parisien) from the brief: not used, the user wants all on-screen text in English."
  ],
  "visual_notes": [
-  "LANGUAGE OF IMAGES: everything readable on screen is in English. Real English-language newspapers: Victoria Daily Times (Victoria, B.C.), 12 December 1913, front page 'VINCI'S MONA LISA IS FOUND IN FLORENCE / Famous Painting Stolen From Louvre in August, 1911, Recovered To-day' (Wikimedia Commons, public domain, from Internet Archive); the same paper's issues of 22-24 August 1911 for the theft. French labels on the 1909 police record card are cropped out (faces only). Drawn signs say LOUVRE / HOTEL (same word in English); no invented headline text: drawn newspapers carry only the real headlines above, or are labelled RECONSTRUCTION with headline shapes only.",
+  "LANGUAGE OF IMAGES: everything readable on screen is in English or has no words. The one real newspaper shown is English: Victoria Daily Times (Victoria, B.C.), 12 December 1913, front page column 'VINCI'S MONA LISA IS FOUND IN FLORENCE' (Wikimedia Commons, public domain). The French labels of the 1909 police card and the French caption above the 1911 photograph of the empty wall are cropped out. Drawn newspapers and posters carry only her face and grey blocks for text (no invented headlines); no shop signs.",
   "Real archive photos, public domain on Wikimedia Commons: the empty wall in the Salon Carré, August 1911, four hooks visible ('Mona Lisa stolen-1911.jpg'); Peruggia's police photos, 1909 ('Vincenzo Perugia.jpg', cropped to the two faces); Poggi inspecting the painting at the Uffizi, December 1913 ('Monalisa uffizi 1913.jpg'); the return to the Louvre, 4 January 1914; the painting itself (C2RMF scan).",
   "Salon Carré in 1911: overhead skylight, dark walls, dense two-tier hanging in heavy gilt frames, the Mona Lisa between Correggio's Mystic Marriage and Titian's Allegory (Wikipedia); wooden parquet; brass guard rail (photo). Louvre staff in white smocks. Monday closing: empty, quiet, morning grey light.",
   "Paris room: 5 rue de l'Hôpital-Saint-Louis, 10th arrondissement (Wikipedia); a single small room, iron bed, stove, table, white-wood trunk; police inspector in bowler hat and overcoat (1911).",
   "Florence, December 1913: Hotel Tripoli-Italia, via Panzani, a few blocks from the Duomo; small room on the third floor (room 20 in several sources); white-wood trunk under the bed, tools, broken shoes, a smock, brushes, a mandolin, false bottom, red silk (Geri via Vanity Fair). Geri and Poggi in dark overcoats and hats (Uffizi photo). Winter afternoon light.",
   "Today: the Salle des États, the painting behind glass, a crowd with phones held up (about 20,000 a day).",
-  "Coordinates: Louvre, Paris 48.8606 N, 2.3376 E; 5 rue de l'Hôpital-Saint-Louis, Paris 48.8722 N, 2.3672 E; Hotel La Gioconda (ex Tripoli-Italia), via dei Panzani, Florence 43.7741 N, 11.2516 E; Uffizi 43.7678 N, 11.2553 E. Only used if the Paris to Florence train is shown (optional, one map shot)."
+  "Coordinates: Louvre, Paris 48.8606 N, 2.3376 E; 5 rue de l'Hôpital-Saint-Louis, Paris 48.8722 N, 2.3672 E; Hotel La Gioconda (ex Tripoli-Italia), via dei Panzani, Florence 43.7741 N, 11.2516 E; Uffizi 43.7678 N, 11.2553 E. Only used if the Paris to Florence train is shown (optional, one map shot).",
+  "Files used (remotion/public/mona/, Wikimedia Commons thumbnails, public domain): mona_lisa.jpg ('Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg'), empty_wall_1911.jpg ('Mona Lisa stolen-1911.jpg'), peruggia_1909.jpg ('Vincenzo Perugia.jpg', frontal face only), vdt_1913-12-12.jpg (Victoria Daily Times, 1913-12-12, page 1), uffizi_1913.jpg ('Monalisa uffizi 1913.jpg', downloaded, not used in the cut). Drawn people are reconstructions, not portraits."
  ]
 }

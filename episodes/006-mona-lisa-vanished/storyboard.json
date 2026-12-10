@@ -1,0 +1,698 @@
+{
+ "slug": "006-mona-lisa-vanished",
+ "_note": "Mona Lisa: the theft that made her famous. Drawn animated scenes (remotion/src/tableaux/mona): the Louvre now, the real 1911 photograph of the empty wall, the Louvre quay at dawn, the Salon Carré (theft, empty wall, crowds, return), a service staircase, a Paris street (front pages, posters), Peruggia's room, a night train, Leonardo in the Alps, the Florence hotel room (reveal, arrest), the 1914 trial. Grey skylight and slate for Paris 1911, ochre and Sienna winter light for Florence, cold LED for today. Crimson only for the red silk. All images in English or without words.",
+ "target": "long",
+ "lang": "en",
+ "world": {
+  "base": "1900s-newsprint",
+  "label": "Mona Lisa : lumière zénithale du Louvre, ardoise de Paris, ocre de Florence (1911-1914), LED d'aujourd'hui",
+  "year": 1911,
+  "palette": {
+   "paper": "#EFE7D6",
+   "card": "#F4EEE0",
+   "land": "#EFEADB",
+   "sea": "#D9D3C0",
+   "ink": "#171717",
+   "inkSoft": "#55514A",
+   "ochre": "#C89D3C",
+   "red": "#B91C1C",
+   "blue": "#3E4A58",
+   "green": "#4D5A3E",
+   "marker": "#F0D04A",
+   "gold": "#C89D3C"
+  },
+  "grade": {
+   "filter": "saturate(0.95) contrast(1.06)",
+   "tint": "#7A8A9A",
+   "tintBlend": "soft-light",
+   "tintOpacity": 0.14,
+   "grain": 0.3,
+   "flicker": 0.01,
+   "scratches": 0,
+   "dust": 0.1,
+   "vignette": 0.4,
+   "warm": 0
+  },
+  "light": "daylight",
+  "wall": "plaster",
+  "fonts": {
+   "head": "'Anton', 'Bebas Neue', sans-serif",
+   "tag": "'Special Elite', 'Courier Prime', monospace",
+   "doc": "'IM Fell English', serif",
+   "display": "'Abril Fatface', Georgia, serif",
+   "hand": "'Special Elite', monospace"
+  },
+  "sound": {
+   "ambient": "drone",
+   "room": "hum",
+   "roomVolume": 0.0,
+   "foley": {}
+  }
+ },
+ "captions": {
+  "style": "paper"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "say": "The Mona Lisa didn't become famous by hanging on a wall.",
+   "shot": {
+    "type": "scene",
+    "art": "today",
+    "v": "open",
+    "cues": {
+     "wall": "@hanging"
+    },
+    "ambience": {
+     "name": "hum",
+     "vol": 0.05
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@wall",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "say": "She became famous by vanishing from one.",
+   "shot": {
+    "type": "scene",
+    "art": "wallphoto",
+    "v": "open",
+    "cues": {
+     "vanishing": "@vanishing"
+    },
+    "sfx": [
+     {
+      "name": "whoosh",
+      "when": "@vanishing",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "say": "Paris, Monday, August 21st, 1911. The Louvre is closed. In a white workers' smock, Vincenzo Peruggia slips inside.",
+   "shot": {
+    "type": "scene",
+    "art": "louvre1911",
+    "cues": {
+     "closed": "@closed",
+     "smock": "@In a",
+     "name": "@Vincenzo",
+     "inside": "@inside",
+     "year": "@1911"
+    },
+    "ambience": {
+     "name": "wind",
+     "vol": 0.03
+    },
+    "sfx": [
+     {
+      "name": "stamp",
+      "when": "@closed",
+      "vol": 0.35
+     }
+    ]
+   },
+   "fig": {
+    "text": "Paris, Monday 21 August 1911",
+    "sub": "the Louvre is closed",
+    "mark": [
+     "1911"
+    ]
+   },
+   "grade": {
+    "when": "@Paris",
+    "dur": 12,
+    "filter": "sepia(0.12) saturate(0.78) contrast(1.06)",
+    "tint": "#7A8A8E",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.2,
+    "grain": 0.5,
+    "flicker": 0.02,
+    "scratches": 0.15,
+    "dust": 0.25,
+    "vignette": 0.45,
+    "warm": 0.02
+   }
+  },
+  {
+   "id": "s5",
+   "say": "He once worked here. He helped build her glass case. He lifts her off four iron hooks,",
+   "shot": {
+    "type": "scene",
+    "art": "salon1911",
+    "v": "theft",
+    "cues": {
+     "inside": "@He once",
+     "glass": "@glass",
+     "lifts": "@lifts"
+    },
+    "sfx": [
+     {
+      "name": "tick",
+      "when": "@glass",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "say": "dumps the frame on a staircase, and walks out.",
+   "shot": {
+    "type": "scene",
+    "art": "stair1911",
+    "cues": {
+     "frame": "@frame",
+     "walks": "@walks"
+    },
+    "sfx": [
+     {
+      "name": "thud",
+      "when": "@frame",
+      "vol": 0.4
+     },
+     {
+      "name": "whoosh",
+      "when": "@walks",
+      "vol": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "say": "Nobody notices for 28 hours.",
+   "shot": {
+    "type": "scene",
+    "art": "salon1911",
+    "v": "empty",
+    "cues": {
+     "nobody": "@Nobody",
+     "hours": "@hours"
+    },
+    "sfx": [
+     {
+      "name": "tick",
+      "when": "@Nobody",
+      "vol": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "28",
+     "tones": "ink",
+     "sub": "HOURS",
+     "pos": [
+      515,
+      470
+     ],
+     "size": 150,
+     "when": "@for 28",
+     "landAt": "@28|end"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "say": "Then she's on front pages around the world.",
+   "shot": {
+    "type": "scene",
+    "art": "street1911",
+    "v": "papers",
+    "cues": {
+     "pages": "@front",
+     "world": "@world"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.05
+    },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": "@front",
+      "vol": 0.4
+     },
+     {
+      "name": "whoosh",
+      "when": "@world",
+      "vol": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "say": "Police print 6,500 posters of her face.",
+   "shot": {
+    "type": "scene",
+    "art": "street1911",
+    "v": "posters",
+    "cues": {
+     "posters": "@Police",
+     "face": "@posters"
+    },
+    "ambience": {
+     "name": "hooves",
+     "vol": 0.04
+    },
+    "sfx": [
+     {
+      "name": "brush",
+      "when": "@print",
+      "vol": 0.35
+     },
+     {
+      "name": "pin",
+      "when": "@face",
+      "vol": 0.3
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "6,500",
+     "tones": "ink",
+     "sub": "POSTERS",
+     "pos": [
+      515,
+      430
+     ],
+     "size": 140,
+     "count": true,
+     "when": "@print",
+     "landAt": "@6,500|end"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "say": "And crowds line up to stare at four empty hooks.",
+   "shot": {
+    "type": "scene",
+    "art": "salon1911",
+    "v": "crowd",
+    "cues": {
+     "crowds": "@crowds",
+     "stare": "@stare",
+     "hooks": "@empty"
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@hooks",
+      "vol": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "say": "She's in a trunk, in Peruggia's tiny Paris room.",
+   "shot": {
+    "type": "scene",
+    "art": "garret",
+    "v": "trunk",
+    "cues": {
+     "trunk": "@trunk",
+     "room": "@tiny"
+    },
+    "ambience": {
+     "name": "rain",
+     "vol": 0.04
+    },
+    "sfx": [
+     {
+      "name": "page",
+      "when": "@trunk",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "say": "Police even question him there. They never see her.",
+   "shot": {
+    "type": "scene",
+    "art": "garret",
+    "v": "police",
+    "cues": {
+     "question": "@question",
+     "never": "@never"
+    },
+    "ambience": {
+     "name": "rain",
+     "vol": 0.04
+    },
+    "sfx": [
+     {
+      "name": "thud",
+      "when": "@never",
+      "vol": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "say": "But now she's too famous to sell.",
+   "shot": {
+    "type": "scene",
+    "art": "garret",
+    "v": "stuck",
+    "cues": {
+     "famous": "@famous"
+    },
+    "ambience": {
+     "name": "rain",
+     "vol": 0.05
+    },
+    "sfx": [
+     {
+      "name": "paper",
+      "when": "@But",
+      "vol": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "say": "So he takes her home to Italy. He thinks Napoleon stole her. Wrong:",
+   "shot": {
+    "type": "scene",
+    "art": "train1913",
+    "cues": {
+     "napoleon": "@Napoleon",
+     "wrong": "@Wrong"
+    },
+    "sfx": [
+     {
+      "name": "whistle",
+      "when": "@So he",
+      "vol": 0.25
+     },
+     {
+      "name": "stamp",
+      "when": "@Wrong",
+      "vol": 0.45
+     }
+    ]
+   },
+   "fig": {
+    "text": "November 1913",
+    "sub": "Paris to Italy",
+    "mark": [
+     "1913"
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "say": "Leonardo brought her to France himself.",
+   "shot": {
+    "type": "scene",
+    "art": "leonardo1516",
+    "cues": {
+     "france": "@France"
+    },
+    "ambience": {
+     "name": "wind",
+     "vol": 0.05
+    }
+   },
+   "fig": {
+    "text": "c. 1516",
+    "sub": "Leonardo takes her to France",
+    "mark": [
+     "1516"
+    ]
+   },
+   "grade": {
+    "when": "@Leonardo",
+    "dur": 8,
+    "filter": "saturate(0.95) contrast(1.04) sepia(0.15)",
+    "tint": "#C98A4A",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.2,
+    "grain": 0.45,
+    "flicker": 0.02,
+    "scratches": 0.1,
+    "dust": 0.2,
+    "vignette": 0.45,
+    "warm": 0.14
+   }
+  },
+  {
+   "id": "s16",
+   "say": "December 11th, 1913. A Florence hotel room. He opens the trunk for an art dealer. Under a false bottom, wrapped in red silk: the Mona Lisa.",
+   "shot": {
+    "type": "scene",
+    "art": "hotel1913",
+    "v": "reveal",
+    "cues": {
+     "opens": "@opens",
+     "bottom": "@Under",
+     "silk": "@red silk",
+     "mona": "@the Mona",
+     "florence": "@Florence"
+    },
+    "ambience": {
+     "name": "hearth",
+     "vol": 0.03
+    },
+    "sfx": [
+     {
+      "name": "page",
+      "when": "@opens",
+      "vol": 0.35
+     },
+     {
+      "name": "thud",
+      "when": "@false",
+      "vol": 0.3
+     },
+     {
+      "name": "hit",
+      "when": "@Mona",
+      "vol": 0.35
+     }
+    ]
+   },
+   "fig": {
+    "text": "Florence, 11 December 1913",
+    "sub": "Hotel Tripoli-Italia, room 20",
+    "mark": [
+     "1913"
+    ]
+   },
+   "grade": {
+    "when": "@December",
+    "dur": 12,
+    "filter": "sepia(0.08) saturate(0.9) contrast(1.06)",
+    "tint": "#C8904A",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.18,
+    "grain": 0.45,
+    "flicker": 0.02,
+    "scratches": 0.12,
+    "dust": 0.2,
+    "vignette": 0.45,
+    "warm": 0.12
+   }
+  },
+  {
+   "id": "s18",
+   "say": "The next day, police knock on his door.",
+   "shot": {
+    "type": "scene",
+    "art": "hotel1913",
+    "v": "knock",
+    "cues": {
+     "knock": "@knock",
+     "door": "@door"
+    },
+    "sfx": [
+     {
+      "name": "thud",
+      "when": "@knock",
+      "vol": 0.45
+     },
+     {
+      "name": "thud",
+      "when": "@on his",
+      "vol": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "say": "Italy calls him a patriot. He serves just seven months.",
+   "shot": {
+    "type": "scene",
+    "art": "court1914",
+    "cues": {
+     "patriot": "@patriot",
+     "months": "@seven"
+    },
+    "sfx": [
+     {
+      "name": "applause",
+      "when": "@patriot",
+      "vol": 0.3
+     },
+     {
+      "name": "stamp",
+      "when": "@seven",
+      "vol": 0.4
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "7",
+     "tones": "ink",
+     "sub": "MONTHS",
+     "pos": [
+      800,
+      470
+     ],
+     "size": 160,
+     "when": "@just",
+     "landAt": "@seven|end"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "say": "And she goes back to Paris more famous than ever.",
+   "shot": {
+    "type": "scene",
+    "art": "salon1911",
+    "v": "back",
+    "cues": {
+     "back": "@back",
+     "famous": "@famous"
+    },
+    "sfx": [
+     {
+      "name": "applause",
+      "when": "@famous",
+      "vol": 0.3
+     }
+    ]
+   },
+   "fig": {
+    "text": "Paris, 4 January 1914",
+    "sub": "back at the Louvre",
+    "mark": [
+     "1914"
+    ]
+   },
+   "grade": {
+    "when": "@And she",
+    "dur": 10,
+    "filter": "sepia(0.12) saturate(0.8) contrast(1.06)",
+    "tint": "#B89A6A",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.2,
+    "grain": 0.5,
+    "flicker": 0.02,
+    "scratches": 0.15,
+    "dust": 0.25,
+    "vignette": 0.45,
+    "warm": 0.08
+   }
+  },
+  {
+   "id": "s21",
+   "say": "113 years later, about 20,000 people a day crowd in front of her.",
+   "shot": {
+    "type": "scene",
+    "art": "today",
+    "v": "now",
+    "cues": {
+     "crowd": "@years",
+     "day": "@day"
+    },
+    "ambience": {
+     "name": "hum",
+     "vol": 0.06
+    },
+    "sfx": [
+     {
+      "name": "hit",
+      "when": "@20,000",
+      "vol": 0.3
+     }
+    ]
+   },
+   "fig": {
+    "text": "The Louvre, December 2026",
+    "mark": [
+     "2026"
+    ]
+   },
+   "overlays": [
+    {
+     "kind": "ransom",
+     "text": "20,000",
+     "tones": "ink",
+     "sub": "PEOPLE A DAY",
+     "pos": [
+      515,
+      430
+     ],
+     "size": 130,
+     "count": true,
+     "when": "@about",
+     "landAt": "@20,000|end"
+    }
+   ],
+   "grade": {
+    "reset": true,
+    "dur": 10
+   }
+  },
+  {
+   "id": "s22",
+   "say": "All because, for two years, she wasn't there.",
+   "shot": {
+    "type": "scene",
+    "art": "wallphoto",
+    "v": "end",
+    "cues": {
+     "there": "@there"
+    }
+   },
+   "grade": {
+    "when": "@All",
+    "dur": 10,
+    "filter": "sepia(0.2) saturate(0.7) contrast(1.06)",
+    "tint": "#B89A6A",
+    "tintBlend": "soft-light",
+    "tintOpacity": 0.2,
+    "grain": 0.55,
+    "flicker": 0.03,
+    "scratches": 0.2,
+    "dust": 0.3,
+    "vignette": 0.5,
+    "warm": 0.08
+   }
+  }
+ ]
+}

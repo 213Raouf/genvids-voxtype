@@ -14,6 +14,16 @@ import { vault } from "./nobel/Vault";
 import { sanremo } from "./nobel/Sanremo";
 import { cab } from "./nobel/Cab";
 import { station } from "./nobel/Station";
+import { salon1911 } from "./mona/Salon";
+import { louvre1911 } from "./mona/Louvre";
+import { stair1911 } from "./mona/Stair";
+import { street1911 } from "./mona/Street";
+import { garret } from "./mona/Garret";
+import { train1913 } from "./mona/Train";
+import { leonardo1516 } from "./mona/Leonardo";
+import { hotel1913 } from "./mona/Hotel";
+import { court1914 } from "./mona/Court";
+import { today, wallphoto } from "./mona/Today";
 
 export type Box = [number, number, number, number]; // x0, y0, x1, y1 in world units
 
@@ -50,4 +60,15 @@ export const SCENES: Record<string, TableauScene> = {
   sanremo,
   cab,
   station,
+  salon1911,
+  louvre1911,
+  stair1911,
+  street1911,
+  garret,
+  train1913,
+  leonardo1516,
+  hotel1913,
+  court1914,
+  today,
+  wallphoto,
 };
