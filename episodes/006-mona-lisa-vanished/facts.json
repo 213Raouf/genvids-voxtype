@@ -1,0 +1,210 @@
+{
+ "topic": "The 1911 theft of the Mona Lisa by Vincenzo Peruggia, the two years it spent hidden in Paris, and its reappearance in a Florence hotel room on 11 December 1913: the theft that made the painting world-famous",
+ "convicted": true,
+ "lang": "en",
+ "surprise": {
+  "claim": "With the painting gone, more visitors than usual came to the Louvre to stare at the empty space and the four bare hooks where it had hung (some even laid flowers); Kafka, visiting in 1911, noted the excitement and the knots of people. Before the theft it was celebrated but 'not yet a household image', and arguably not even the most famous painting in its own room.",
+  "sources": [
+   "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905",
+   "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+   "https://www.latimes.com/entertainment/la-xpm-2011-aug-17-la-et-mona-lisa-20110817-story.html",
+   "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece"
+  ]
+ },
+ "bridge": {
+  "claim": "11 December 2026 is 113 years since the painting reappeared in Florence (11 December 1913); the BBC retold the story this month (4 December 2026). Today about 20,000 people a day come to the Louvre to see it, behind protective glass, and it is to get a room of its own in the Louvre renovation.",
+  "date": "2026-12-11",
+  "sources": [
+   "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+   "https://www.theguardian.com/artanddesign/2024/apr/27/mona-lisa-louvre-move-own-room",
+   "https://www.cnn.com/2025/01/28/style/mona-lisa-own-room-louvre-intl"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "The theft happened on Monday 21 August 1911, the Louvre's weekly closing day, in the early morning (around 7 am by Peruggia's later account).",
+   "value": "Monday, August 21st, 1911",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905"
+   ]
+  },
+  {
+   "claim": "Peruggia, an Italian house painter and decorator, had briefly worked at the Louvre (as a glazier, for a firm) and had helped make / install the protective glass case of the Mona Lisa; he wore the white smock that Louvre workers wore.",
+   "value": "white workers' smock; helped build her glass case",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece"
+   ],
+   "note": "BBC Magazine (quoted by BBC Culture 2026): 'had installed the glass door that was protecting the masterpiece. He had the white outfit Louvre workers wore'. NPR: 'worked for the Louvre to install the very same protective glass cases'."
+  },
+  {
+   "claim": "He lifted the painting off the four iron hooks/pegs that held it in the Salon Carré, took it to a service staircase, removed the frame and glass case there and left them, then left the museum (a plumber, Sauvet, opened a locked door for him).",
+   "value": "four iron hooks; frame left on a staircase",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905"
+   ]
+  },
+  {
+   "claim": "It took about 28 hours before anyone realised the painting had been stolen rather than removed for photography; a painter who came to copy it on Tuesday raised the alarm.",
+   "value": "28 hours",
+   "sources": [
+    "https://www.latimes.com/entertainment/la-xpm-2011-aug-17-la-et-mona-lisa-20110817-story.html",
+    "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece"
+   ],
+   "note": "Laura Cumming (BBC) says 'It took 24 hours'; theft ~7 am Monday, alarm around midday Tuesday: 28 h is the figure given by LA Times and NPR (Hoobler)."
+  },
+  {
+   "claim": "The theft made headline news around the world (London Times, New York Times...).",
+   "value": "front pages around the world",
+   "sources": [
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa"
+   ]
+  },
+  {
+   "claim": "The French police printed the painting's reproduction on 6,500 fliers/posters.",
+   "value": "6,500 posters",
+   "sources": [
+    "https://www.latimes.com/entertainment/la-xpm-2011-aug-17-la-et-mona-lisa-20110817-story.html",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa"
+   ],
+   "note": "BBC (Cumming): 'sent out 6,500 copies of a photograph of this painting'."
+  },
+  {
+   "claim": "Crowds queued to see the blank space on the wall where the painting had hung (four bare hooks); some left flowers.",
+   "value": "four empty hooks",
+   "sources": [
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg"
+   ]
+  },
+  {
+   "claim": "Peruggia kept the painting hidden in his small room in Paris (rue de l'Hôpital-Saint-Louis, 10th arrondissement) in a wooden trunk he had made, with a false bottom.",
+   "value": "a trunk, in his tiny Paris room",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.latimes.com/entertainment/la-xpm-2011-aug-17-la-et-mona-lisa-20110817-story.html",
+    "https://www.cnn.com/2013/11/18/world/europe/mona-lisa-the-theft/index.html"
+   ],
+   "note": "Accounts differ on the exact spot (trunk with false bottom; box under the stove, Cumming/BBC; cavity under the table, Merola via Wikipedia). The script says 'a trunk', the trunk that later went to Florence."
+  },
+  {
+   "claim": "Police came to his room and questioned him in 1911 but did not see the painting and believed his explanations.",
+   "value": "police question him there, never see her",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.cnn.com/2013/11/18/world/europe/mona-lisa-the-theft/index.html"
+   ]
+  },
+  {
+   "claim": "The theft got so much attention that the painting became impossible to sell ('too hot to hock'); his approach to the dealer Duveen in London went nowhere.",
+   "value": "too famous to sell",
+   "sources": [
+    "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+   ]
+  },
+  {
+   "claim": "In November 1913 he wrote to the Florence dealer Alfredo Geri, signing 'Leonard V.', saying he wanted to return to Italy a treasure stolen 'especially in the Napoleonic era', and asked 500,000 lire.",
+   "value": "Napoleon; Leonard V.; 500,000 lire",
+   "sources": [
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905",
+    "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/vincenzo-peruggia",
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+   ],
+   "note": "Letter dated 24 November 1913 (Archivio di Stato di Firenze); BBC says 11 November. The date is not said."
+  },
+  {
+   "claim": "The painting had not been taken by Napoleon: Leonardo took it with him to France around 1516-1517 at the invitation of King Francis I, and it entered the French royal collection.",
+   "value": "Leonardo brought her to France himself",
+   "sources": [
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905",
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://en.wikipedia.org/wiki/Mona_Lisa"
+   ]
+  },
+  {
+   "claim": "Peruggia arrived in Florence on 10 December 1913 and took a room at the Hotel Tripoli-Italia, via Panzani. On the afternoon of 11 December, in his room, he opened a white-wood trunk full of tools, clothes and a mandolin, lifted a false bottom and took out the painting wrapped in red silk in front of Alfredo Geri and Giovanni Poggi, director of the Uffizi; they took it to the Uffizi 'for tests'.",
+   "value": "December 11th, 1913; a Florence hotel room; false bottom; red silk",
+   "sources": [
+    "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/vincenzo-peruggia",
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905"
+   ]
+  },
+  {
+   "claim": "Peruggia was arrested by the police on the afternoon of Friday 12 December 1913.",
+   "value": "the next day",
+   "sources": [
+    "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/vincenzo-peruggia",
+    "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/io-sono-e-mi-chiamo-peruggia-vincenzo/le-indagini",
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia"
+   ]
+  },
+  {
+   "claim": "Tried in Florence in June 1914, he was sentenced to one year and 15 days, reduced on appeal to seven months, already served; he was hailed as a patriot in Italy.",
+   "value": "seven months; patriot",
+   "sources": [
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://en.wikipedia.org/wiki/Vincenzo_Peruggia",
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905"
+   ]
+  },
+  {
+   "claim": "After a tour of Italy, the painting was back in the Salon Carré on 4 January 1914; over 100,000 people filed past in the next two days.",
+   "value": "back to Paris more famous than ever",
+   "sources": [
+    "https://www.vanityfair.com/culture/2009/05/mona-lisa-excerpt200905",
+    "https://commons.wikimedia.org/wiki/File:After_photo_for_the_return_of_Gioconda_at_the_Louvre_Museum_1914.jpg"
+   ]
+  },
+  {
+   "claim": "About 20,000 people a day visit the Louvre to see the Mona Lisa, shown behind protective (bulletproof) glass.",
+   "value": "113 years later; about 20,000 people a day",
+   "sources": [
+    "https://www.theguardian.com/artanddesign/2024/apr/27/mona-lisa-louvre-move-own-room",
+    "https://www.cnn.com/2025/01/28/style/mona-lisa-own-room-louvre-intl"
+   ],
+   "note": "113 = 2026 - 1913 (the painting reappeared in Florence on 11 December 1913)."
+  },
+  {
+   "claim": "The painting was missing for 28 months, a little over two years.",
+   "value": "two years",
+   "sources": [
+    "https://www.bbc.com/culture/article/20261204-the-story-behind-the-most-famous-art-heist-in-european-history-mona-lisa",
+    "https://www.npr.org/2011/07/30/138800110/the-theft-that-made-the-mona-lisa-a-masterpiece"
+   ]
+  }
+ ],
+ "contested": [
+  "Fame before 1911: the painting was already celebrated by critics and art lovers (Wikipedia: 'had been famous before the theft'); what it was not is a household image (LA Times) or the star of its room (NPR, James Zug). The hook says it 'didn't become famous by hanging on a wall' and the closing says 'more famous than ever': no claim that nobody knew it.",
+  "How he got in and out: by his own account he came in at 7 am through the workers' door; the Paris police reconstruction (Hoobler, Vanity Fair) has him hiding overnight in a storage room, perhaps with two accomplices (the Lancelotti brothers). Script: 'slips inside', alone, as the court found. Under the smock or wrapped in white cloth: the video shows a package wrapped in white cloth (Vanity Fair, witness), not the painting under his clothes.",
+  "Date of the meeting in Florence: 11 December 1913 (Archivio di Stato di Firenze, BBC); some sources say 10 December (CNN, Edsel) or 12 December (the day the news broke, Victoria Daily Times, La Nazione). Arrest: 12 December (Archivio di Stato di Firenze, Wikipedia), not 'hours later' as in the brief.",
+  "Hiding place in Paris: trunk with false bottom, box under the kitchen stove, or cavity under the table, depending on the source: the video shows the trunk only.",
+  "Sentence: 7 months on appeal (BBC, Wikipedia, Vanity Fair); NPR says 8 months. Script: 'just seven months'."
+ ],
+ "dropped": [
+  "The Mona Lisa postcard on his mantelpiece (only one oral source, Laura Cumming, BBC Witness History): not said, not shown.",
+  "'Walked straight out the front door' (brief): he left through a service door and the Cour du Sphinx.",
+  "'Most visitors walked right past it' (brief): no source for a count; replaced by the sourced 'not yet a household image'.",
+  "'Gritty Paris flat', '32-year-old' (he was 29 in August 1911 and 32 in December 1913): not said.",
+  "Picasso and Apollinaire questioned: true and sourced, cut for length (pinned comment).",
+  "Hotel renamed Hotel La Gioconda: true and sourced, cut for length (pinned comment).",
+  "The thumbprint on the glass that police could not match (LA Times): cut for length (pinned comment).",
+  "French newspaper front pages (Excelsior, Le Petit Parisien) from the brief: not used, the user wants all on-screen text in English."
+ ],
+ "visual_notes": [
+  "LANGUAGE OF IMAGES: everything readable on screen is in English. Real English-language newspapers: Victoria Daily Times (Victoria, B.C.), 12 December 1913, front page 'VINCI'S MONA LISA IS FOUND IN FLORENCE / Famous Painting Stolen From Louvre in August, 1911, Recovered To-day' (Wikimedia Commons, public domain, from Internet Archive); the same paper's issues of 22-24 August 1911 for the theft. French labels on the 1909 police record card are cropped out (faces only). Drawn signs say LOUVRE / HOTEL (same word in English); no invented headline text: drawn newspapers carry only the real headlines above, or are labelled RECONSTRUCTION with headline shapes only.",
+  "Real archive photos, public domain on Wikimedia Commons: the empty wall in the Salon Carré, August 1911, four hooks visible ('Mona Lisa stolen-1911.jpg'); Peruggia's police photos, 1909 ('Vincenzo Perugia.jpg', cropped to the two faces); Poggi inspecting the painting at the Uffizi, December 1913 ('Monalisa uffizi 1913.jpg'); the return to the Louvre, 4 January 1914; the painting itself (C2RMF scan).",
+  "Salon Carré in 1911: overhead skylight, dark walls, dense two-tier hanging in heavy gilt frames, the Mona Lisa between Correggio's Mystic Marriage and Titian's Allegory (Wikipedia); wooden parquet; brass guard rail (photo). Louvre staff in white smocks. Monday closing: empty, quiet, morning grey light.",
+  "Paris room: 5 rue de l'Hôpital-Saint-Louis, 10th arrondissement (Wikipedia); a single small room, iron bed, stove, table, white-wood trunk; police inspector in bowler hat and overcoat (1911).",
+  "Florence, December 1913: Hotel Tripoli-Italia, via Panzani, a few blocks from the Duomo; small room on the third floor (room 20 in several sources); white-wood trunk under the bed, tools, broken shoes, a smock, brushes, a mandolin, false bottom, red silk (Geri via Vanity Fair). Geri and Poggi in dark overcoats and hats (Uffizi photo). Winter afternoon light.",
+  "Today: the Salle des États, the painting behind glass, a crowd with phones held up (about 20,000 a day).",
+  "Coordinates: Louvre, Paris 48.8606 N, 2.3376 E; 5 rue de l'Hôpital-Saint-Louis, Paris 48.8722 N, 2.3672 E; Hotel La Gioconda (ex Tripoli-Italia), via dei Panzani, Florence 43.7741 N, 11.2516 E; Uffizi 43.7678 N, 11.2553 E. Only used if the Paris to Florence train is shown (optional, one map shot)."
+ ]
+}

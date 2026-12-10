@@ -1,0 +1,28 @@
+{
+  "lang": "en",
+  "_note": "beat = role of the line (common.BEATS: pauses, gain, pace); instruct = extra acting note for Qwen3-TTS (tts_local.py --engine qwen)",
+  "lines": {
+    "1": {"beat": "hook", "instruct": "Confident and intriguing, like letting the viewer in on a secret everyone gets wrong."},
+    "2": {"beat": "punch", "drop": {"silence": 0.6}, "instruct": "Slower, a sly half-smile, land hard on 'vanishing'."},
+    "3": {"beat": "setup", "instruct": "Hushed and precise, a heist movie opening: early morning, an empty museum."},
+    "4": {"beat": "setup", "instruct": "Low and quiet, almost whispering 'slips inside'."},
+    "5": {"beat": "reveal", "instruct": "Knowing and amused: he built the very case he will open."},
+    "6": {"beat": "turn", "delivery": {"speed": 1.04}, "instruct": "Quick and smooth, three moves in one breath, casual on 'walks out'."},
+    "7": {"beat": "punch", "pause_after": 0.45, "instruct": "Deadpan disbelief on '28 hours'."},
+    "8": {"beat": "figure", "instruct": "Sudden energy: the story explodes across the world."},
+    "9": {"beat": "figure", "instruct": "Crisp and fast, the number stated with punch."},
+    "10": {"beat": "reveal", "delivery": {"pause_before": 0.35}, "instruct": "Slow down, amazed and a little ironic on 'four empty hooks'."},
+    "11": {"beat": "turn", "delivery": {"pause_before": 0.4}, "instruct": "Back to a whisper, close to the mic: where she really is."},
+    "12": {"beat": "punch", "instruct": "Tense, then a dry little laugh in the voice on 'They never see her'."},
+    "13": {"beat": "turn", "instruct": "The trap closes: simple, slower, ironic."},
+    "14": {"beat": "setup", "instruct": "Matter-of-fact, a touch of pity for his mistaken belief."},
+    "15": {"beat": "punch", "pause_after": 0.4, "instruct": "Correcting him firmly: 'Wrong' short and sharp."},
+    "16": {"beat": "setup", "delivery": {"pause_before": 0.4}, "instruct": "Slow and suspenseful, setting the scene in Florence, a hush before the reveal."},
+    "17": {"beat": "reveal", "drop": {"silence": 0.5}, "instruct": "Build slowly, then wonder on 'the Mona Lisa'."},
+    "18": {"beat": "punch", "instruct": "Dry and quick, like a knock on the door."},
+    "19": {"beat": "turn", "instruct": "Ironic and warm: a thief turned hero, 'just seven months' with a smile."},
+    "20": {"beat": "reveal", "instruct": "Triumphant and bright."},
+    "21": {"beat": "bridge", "instruct": "Present day, energetic, the number stated clearly."},
+    "22": {"beat": "close", "instruct": "Quiet and knowing, slow, the last words almost whispered."}
+  }
+}
