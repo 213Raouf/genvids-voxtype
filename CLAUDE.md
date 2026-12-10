@@ -38,8 +38,10 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
   à la place.
 - **Pas de piège du tout-carte** : la carte est une famille de plans parmi quatre ; zéro fond vide, trois plans de
   profondeur, graphismes à 12 i/s sur caméra fluide.
-- **S'adapter à chaque sujet** : la vibe, l'environnement, l'ambiance (lumière, matières, sons, typo) se composent pour CE
-  sujet (`world`), jamais un style « vieux » par défaut ; un monde qui manque s'ajoute au moteur.
+- **Chaque vidéo est une création neuve** : son émotion, son énergie et son identité visuelle (palette, lumière, matières,
+  sons, typo, costumes, décors) se composent pour SON thème, SON époque, SON ambiance (section « Identité de la vidéo » de
+  `review.md`, puis `world` et des scènes dessinées pour elle) ; jamais un style « vieux » par défaut ni le style d'un
+  épisode précédent ; un monde ou un lieu qui manque s'ajoute au moteur.
 - **Clarté** : chaque ligne se comprend du premier coup (qui, quoi, où, quand, combien) ; le lieu est dit et montré.
 - **Une chaîne, pas une frise** : chaque transition est une cause, un obstacle ou une réponse ; dates à l'écran (FIG).
 - **La caméra montre ce que dit la voix au moment où elle le dit.** Jamais plus de ~4 s sans mouvement ni nouvel élément.
@@ -75,7 +77,5 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
   (et `episodes/<slug>/build/voice*.mp3`, `words*.json`).
 - `references/cloud-session.md`.
 
-## Noms de branches
-- Une seule branche par travail, avec un nom clair dès le départ : `<type>/<sujet>` en minuscules et tirets.
-  `episode/<slug>`, `feat/<sujet>`, `fix/<sujet>`, `docs/<sujet>`. Si la session impose un nom générique, ne pas le pousser :
-  créer la branche bien nommée et ne pousser qu'elle. Une branche fusionnée dans `main` se supprime.
+## Branche
+- Tout se fait et se pousse sur `main` (demande de l'utilisateur) : pas de branche à part, pas de PR.

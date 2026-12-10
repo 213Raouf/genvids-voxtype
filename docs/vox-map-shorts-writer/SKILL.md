@@ -1,6 +1,6 @@
 ---
 name: vox-map-shorts-writer
-description: Préparer une vidéo « vox-map » (histoire vraie racontée façon Vox / Johnny Harris en archive vivante dans le monde du sujet (ambiance, lieu, époque, lumière, sons composés pour chaque vidéo) : bureau d'archives, dioramas, murs de coupures, et la carte animée quand l'espace explique ; Short / Reel vertical ou série de reels + version YouTube) à partir d'un sujet, là où le repo genvids-voxtype n'est pas ouvert (claude.ai, app mobile, Claude Code dans un autre dossier) : recherche sourcée (fait surprenant, pont avec aujourd'hui), test Go/No-Go, angle paradoxal, script pour l'oreille à valider, jeu de voix, monde visuel, plan de plans. Narration en anglais par défaut, en français sur demande. La production (voix, storyboard, rendu) se fait ensuite dans le repo.
+description: Préparer une vidéo « vox-map » (histoire vraie racontée façon Vox / Johnny Harris ; chaque vidéo est une création neuve avec sa propre émotion, son énergie et son identité visuelle composées pour son thème, son époque et son ambiance ; des scènes animées où les personnages jouent les événements, plus documents, dioramas, murs et la carte quand l'espace explique ; Short / Reel vertical ou série de reels + version YouTube) à partir d'un sujet, là où le repo genvids-voxtype n'est pas ouvert (claude.ai, app mobile, Claude Code dans un autre dossier) : recherche sourcée (fait surprenant, pont avec aujourd'hui), test Go/No-Go, angle paradoxal, script pour l'oreille à valider, jeu de voix, monde visuel, plan de plans. Narration en anglais par défaut, en français sur demande. La production (voix, storyboard, rendu) se fait ensuite dans le repo.
 ---
 
 # Vox-map shorts : partie éditoriale (portable)
@@ -12,6 +12,23 @@ bureau d'archives (le document surligné, raturé, tamponné sur les mots), dior
 avec passants habillés pour l'année), mur de coupures (coupures et photos épinglées) et **la carte animée, seulement quand l'espace explique**
 (une route, une frontière, une distance). Le spectateur reste *parce qu'il ne comprend pas encore* et *parce qu'il est plongé dans ce monde-là*.
 L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la langue qu'il demande sinon.
+
+## Chaque vidéo est une création neuve
+Rien ne se recopie d'une vidéo à l'autre, sauf le moteur et les règles. Pour chaque sujet, on compose **son identité** à
+partir de son thème, de son époque, de ses lieux et de ce qu'il doit faire ressentir, et on la note dans `review.md`
+(section « Identité de la vidéo ») avant le storyboard :
+- **Émotion** dominante et sa courbe (ex. stupeur → deuil → audace → triomphe → ironie), une par acte.
+- **Énergie** : rythme des coupes, vitesse de la caméra, jeu de la voix (`delivery.json` : calme grave, casse nerveuse,
+  enquête, épopée…), silences, ambiance sonore et nappes propres au sujet.
+- **Identité visuelle** : palette (2-3 couleurs de fond, 1-2 accents réservés à des moments précis), lumière (heure,
+  saison, source : gaz, néon, soleil d'hiver, écran), matières, étalonnage (`world`, `grade`), typographie, costumes et
+  décors de l'époque, sons.
+- **Époque et lieux** : ce qu'on voit, porte, entend dans ce monde-là (sources dans `visual_notes`) ; un monde ou un lieu
+  qui manque se dessine pour ce sujet (`references/decors-sur-mesure.md`).
+Les scènes d'un épisode passé (`remotion/src/tableaux/nobel/`) sont des **modèles de technique**, pas un style à réemployer :
+deux vidéos ne doivent pas se ressembler (une histoire de guerre froide, une ruée vers l'or, une start-up des années 2000 ou
+une épidémie au Moyen Âge n'ont ni la même lumière, ni la même énergie, ni le même son). Jamais de « vieux papier » par
+défaut.
 
 ## Où tu es
 - **Avec un shell et GitHub** (Claude Code ailleurs que dans le repo) : clone `213Raouf/genvids-voxtype`
@@ -27,7 +44,8 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
    coordonnées [lon, lat] vérifiées. Note aussi les **sources visuelles** (portraits d'époque, architecture, costumes) et
    ce que la carte doit montrer d'approximatif (frontières historiques). **Avant d'écrire : 1 fait contre-intuitif
    (`surprise`, « je ne savais pas ça ») et 1 pont avec l'actualité ou un anniversaire (`bridge`)**, sourcés. Note le
-   monde du sujet : lieu, climat, milieu, lumière, gens, sons, écriture, émotion (`visual_notes`).
+   monde du sujet : lieu, climat, milieu, lumière, gens, sons, écriture, émotion (`visual_notes`) : la matière de
+   l'identité de la vidéo.
 2. **Go/No-Go** (`references/format-and-angle.md`) : (A) l'histoire, bloquant : un paradoxe pour les 3 premières secondes,
    le fait surprenant, une chaîne « mais / donc » d'au moins 3 maillons, le pont. (B) la carte, ligne par ligne : elle
    n'entre que là où l'espace explique (mouvement, route, frontière, distance) ; zéro plan de carte est possible, et elle
@@ -60,7 +78,8 @@ L'utilisateur parle français ; la vidéo est en anglais par défaut, dans la la
   "surprise": {"claim", "sources"}, "bridge": {"claim", "date", "sources"}, "contested": [], "dropped": [],
   "visual_notes": []}` ; `value` contient les nombres tels qu'écrits dans le script et à l'écran ; les lieux
   (id, [lon, lat], source) vont dans les faits ou dans `visual_notes`.
-- `review.md` (en français) : Angle, Go/No-Go, Fait surprenant, Pont, Monde visuel (préréglage de départ et réglages), Script numéroté avec rôles, Chaîne causale
+- `review.md` (en français) : Angle, Go/No-Go, Fait surprenant, Pont, **Identité de la vidéo** (émotion et sa courbe, énergie,
+  palette et accents réservés, lumière, époque, lieux, sons, typo), Script numéroté avec rôles, Chaîne causale
   (mais / donc), Chiffres dits = chiffres à l'écran, Plan de plans, Sources principales.
 - `narration.txt` (une ligne = une phrase), `delivery.json`, `pronounce.json` si besoin.
 Puis demande la validation du script. **Une seule validation humaine : le script.** Rien n'est publié sans demande.

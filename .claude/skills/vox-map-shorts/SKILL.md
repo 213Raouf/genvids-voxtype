@@ -1,6 +1,6 @@
 ---
 name: vox-map-shorts
-description: Produire une vidéo verticale (Short / TikTok / Reel) ou une série de reels avec version YouTube 16:9, qui raconte une histoire vraie façon Vox / Johnny Harris — archive vivante dans le monde du sujet (ambiance, lieu, époque, lumière et sons composés pour chaque vidéo ; bureau d'archives avec documents surlignés et tamponnés, dioramas en 2.5D avec passants habillés pour l'année, murs de coupures, et la carte animée quand l'espace explique l'histoire : routes, régions, frontières) — à partir d'un sujet donné par l'utilisateur. Narration en anglais par défaut, en français (ou autre langue) sur demande. Recherche web sourcée (étape clé : fait surprenant et pont avec aujourd'hui), structure paradoxe d'abord, script à valider, voix (ElevenLabs ou locale gratuite au choix), storyboard monté sur la voix, contrôles automatiques, MP4. Publication uniquement sur demande.
+description: Produire une vidéo verticale (Short / TikTok / Reel) ou une série de reels avec version YouTube 16:9, qui raconte une histoire vraie façon Vox / Johnny Harris — chaque vidéo est une création neuve avec sa propre émotion, son énergie et son identité visuelle composées pour son thème, son époque et son ambiance ; des scènes animées où les personnages jouent les événements, plus (quand ils servent) des documents, dioramas, murs et la carte quand l'espace explique (routes, régions, frontières) — à partir d'un sujet donné par l'utilisateur. Narration en anglais par défaut, en français (ou autre langue) sur demande. Recherche web sourcée (étape clé : fait surprenant et pont avec aujourd'hui), structure paradoxe d'abord, script à valider, voix (ElevenLabs ou locale gratuite au choix), storyboard monté sur la voix, contrôles automatiques, MP4. Publication uniquement sur demande.
 ---
 
 # Vox-map shorts
@@ -16,11 +16,28 @@ et *parce qu'il est plongé dans ce monde-là*.
 L'utilisateur parle français. **Langue de la vidéo** : anglais par défaut, celle que l'utilisateur demande sinon (français
 déjà rodé : `"lang": "fr"`, `references/voice.md`). **Une seule validation humaine : le script** (`review.md`).
 
+## Chaque vidéo est une création neuve
+Rien ne se recopie d'une vidéo à l'autre, sauf le moteur et les règles. Pour chaque sujet, on compose **son identité** à
+partir de son thème, de son époque, de ses lieux et de ce qu'il doit faire ressentir, et on la note dans `review.md`
+(section « Identité de la vidéo ») avant le storyboard :
+- **Émotion** dominante et sa courbe (ex. stupeur → deuil → audace → triomphe → ironie), une par acte.
+- **Énergie** : rythme des coupes, vitesse de la caméra, jeu de la voix (`delivery.json` : calme grave, casse nerveuse,
+  enquête, épopée…), silences, ambiance sonore et nappes propres au sujet.
+- **Identité visuelle** : palette (2-3 couleurs de fond, 1-2 accents réservés à des moments précis), lumière (heure,
+  saison, source : gaz, néon, soleil d'hiver, écran), matières, étalonnage (`world`, `grade`), typographie, costumes et
+  décors de l'époque, sons.
+- **Époque et lieux** : ce qu'on voit, porte, entend dans ce monde-là (sources dans `visual_notes`) ; un monde ou un lieu
+  qui manque se dessine pour ce sujet (`references/decors-sur-mesure.md`).
+Les scènes d'un épisode passé (`remotion/src/tableaux/nobel/`) sont des **modèles de technique**, pas un style à réemployer :
+deux vidéos ne doivent pas se ressembler (une histoire de guerre froide, une ruée vers l'or, une start-up des années 2000 ou
+une épidémie au Moyen Âge n'ont ni la même lumière, ni la même énergie, ni le même son). Jamais de « vieux papier » par
+défaut.
+
 ## Où travailler
 Dans le repo `genvids-voxtype` (GitHub `213Raouf/genvids-voxtype`, branche `main`). Si la session n'y est pas : le cloner
 (`gh repo clone 213Raouf/genvids-voxtype` ou `add_repo` en session cloud) et travailler dedans. Sans shell (claude.ai) :
 seulement la partie éditoriale, avec le skill portable `docs/vox-map-shorts-writer/SKILL.md`.
-Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom générique imposé par la session.
+Tout se fait et se pousse sur `main` (demande de l'utilisateur) ; pas de branche à part.
 
 ## Déroulé (dans cet ordre)
 
@@ -28,7 +45,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    web, croisées, tout chiffre ou fait dans `episodes/<slug>/facts.json` avec ses URLs. **Avant d'écrire : 1 fait
    contre-intuitif (`surprise`, « je ne savais pas ça ») et 1 pont avec l'actualité ou un anniversaire (`bridge`)**, sourcés.
    Lieux avec coordonnées vérifiées. Sources visuelles (costumes, rues, objets, journaux) dans `visual_notes`. Aucun fait
-   inventé. Noter le monde du sujet (lieu, climat, milieu, lumière, gens, sons, écriture, émotion).
+   inventé. Noter le monde du sujet (lieu, climat, milieu, lumière, gens, sons, écriture, émotion) : c'est la matière de
+   l'identité de la vidéo.
 2. **Angle et Go/No-Go** (`references/format-and-angle.md`) : (A) l'histoire : un paradoxe pour les 3 premières secondes, le
    fait surprenant, une chaîne « mais / donc » d'au moins 3 maillons, le pont ; sans cela, NO-GO, on le dit et on propose un
    autre angle (ou le format `outlier-shorts` du repo genvids). (B) la carte ligne par ligne : elle n'entre que là où
@@ -39,7 +57,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 3. **Script pour l'oreille** (`references/script-beats.md`) : structure **paradoxe (0-3 s) → ancrage dans le monde (3-15 s, lieu
    et moment dits, ambiance) → chaîne mais / donc (15-55 s) → résonance avec aujourd'hui (55-75 s, qui revient à l'objet du
    début)**. `narration.txt`, une ligne = un beat = une action d'image. `delivery.json` (rôles, drop après le hook, silences
-   avant les révélations). `review.md` : angle, Go/No-Go, fait surprenant, pont, monde visuel, plan de plans, script numéroté,
+   avant les révélations), joués avec l'énergie choisie pour CE sujet. `review.md` : angle, Go/No-Go, fait surprenant, pont,
+   **identité de la vidéo** (émotion, énergie, palette, lumière, époque, sons), plan de plans, script numéroté,
    chaîne causale, chiffres. Facultatif : `gemini_review.py <slug> script`.
    **Puis faire valider `review.md` par l'utilisateur.**
 4. **Voix** juste après la validation (`references/voice.md`) : demander A (ElevenLabs, payant) ou B (locale, gratuite, anglais :
@@ -48,7 +67,8 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
    « réessai ». Aperçu gratuit sans voix : `python3 scripts/tts.py <slug> --dry` (minutage estimé).
 5. **Carte des temps** : `python3 scripts/beats.py <slug> --words`.
 6. **Storyboard sur la voix** (`references/storyboard-schema.md`, `references/visual-grammar.md`, `references/geo-data.md`) :
-   `storyboard.json` = `world` (le monde composé pour ce sujet : un préréglage de départ et ses réglages, `references/visual-grammar.md`),
+   `storyboard.json` = `world` (l'identité de la vidéo traduite en réglages : étalonnage, teinte, grain, sons ; pas un
+   préréglage recopié, `references/visual-grammar.md`), des scènes animées dessinées pour ce sujet (`"shot": {"type": "scene"}`),
    et une scène par ligne : un plan hors carte (`shot` desk / diorama / wall avec ses documents,
    figurants, pièces) ou une scène de carte (`camera`, `map`, avec `places` et `regions`), plus `fig` et `overlays`, tout calé
    sur les mots (`@phrase`). Plan de plans d'abord : quelle famille pour chaque ligne, jamais deux fois la même de suite, la
@@ -59,7 +79,7 @@ Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom géné
 8. **Rendu** : `python3 scripts/produce.py <slug>` en arrière-plan (~1 s par image en cloud : ~20-25 min pour 90 s).
    Le son sort à -14 LUFS. Envoyer le MP4 à l'utilisateur. Plusieurs épisodes : à la suite dans une seule commande.
    Série : `combine.py` pour la version YouTube 16:9 (`references/format-and-angle.md`).
-9. **Journal et git** : une entrée dans `episodes/_log.md` (ce qui a marché, ce qui a coûté). Commit de l'épisode ; la voix
+9. **Journal et git** : une entrée dans `episodes/_log.md` (ce qui a marché, ce qui a coûté). Commit sur `main` et push ; la voix
    et l'alignement avec `git add -f` (une autre session refait le rendu sans refaire la voix).
 10. **Publication** seulement si l'utilisateur la demande (`references/publishing.md`).
 
