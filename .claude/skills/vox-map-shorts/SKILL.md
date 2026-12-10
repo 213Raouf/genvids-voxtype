@@ -37,7 +37,8 @@ défaut.
 Dans le repo `genvids-voxtype` (GitHub `213Raouf/genvids-voxtype`, branche `main`). Si la session n'y est pas : le cloner
 (`gh repo clone 213Raouf/genvids-voxtype` ou `add_repo` en session cloud) et travailler dedans. Sans shell (claude.ai) :
 seulement la partie éditoriale, avec le skill portable `docs/vox-map-shorts-writer/SKILL.md`.
-Tout se fait et se pousse sur `main` (demande de l'utilisateur) ; pas de branche à part.
+Une branche par travail (`episode/<slug>`, `feat/<sujet>`), jamais le nom générique imposé par la session ; on ne fusionne
+sur `main` que quand l'utilisateur le demande.
 
 ## Déroulé (dans cet ordre)
 
@@ -79,7 +80,7 @@ Tout se fait et se pousse sur `main` (demande de l'utilisateur) ; pas de branche
 8. **Rendu** : `python3 scripts/produce.py <slug>` en arrière-plan (~1 s par image en cloud : ~20-25 min pour 90 s).
    Le son sort à -14 LUFS. Envoyer le MP4 à l'utilisateur. Plusieurs épisodes : à la suite dans une seule commande.
    Série : `combine.py` pour la version YouTube 16:9 (`references/format-and-angle.md`).
-9. **Journal et git** : une entrée dans `episodes/_log.md` (ce qui a marché, ce qui a coûté). Commit sur `main` et push ; la voix
+9. **Journal et git** : une entrée dans `episodes/_log.md` (ce qui a marché, ce qui a coûté). Commit sur la branche du travail et push (fusion sur `main` seulement sur demande) ; la voix
    et l'alignement avec `git add -f` (une autre session refait le rendu sans refaire la voix).
 10. **Publication** seulement si l'utilisateur la demande (`references/publishing.md`).
 

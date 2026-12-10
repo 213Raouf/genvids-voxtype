@@ -77,5 +77,9 @@ court (25-45 s), long monétisable (61-85 s), série de reels (75-100 s) avec ve
   (et `episodes/<slug>/build/voice*.mp3`, `words*.json`).
 - `references/cloud-session.md`.
 
-## Branche
-- Tout se fait et se pousse sur `main` (demande de l'utilisateur) : pas de branche à part, pas de PR.
+## Branches
+- Par défaut, une branche par travail avec un nom clair : `<type>/<sujet>` en minuscules et tirets (`episode/<slug>`,
+  `feat/<sujet>`, `fix/<sujet>`, `docs/<sujet>`). Si la session impose un nom générique, ne pas le pousser : créer la branche
+  bien nommée et ne pousser qu'elle.
+- **Ne rien mettre sur `main` sans que l'utilisateur le demande** : attendre sa demande pour fusionner. Une branche fusionnée
+  dans `main` se supprime.
